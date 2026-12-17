@@ -1,4 +1,3 @@
-import { Inter, Geist_Mono, Antonio } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server';
@@ -10,27 +9,10 @@ import GoogleTagManager from '@/components/layout/GoogleTagManager';
 import LocaleHtmlLang from '@/components/layout/LocaleHtmlLang';
 import PostHogAnalytics from '@/components/layout/PostHogAnalytics';
 import { siteConfig } from '@/lib/site-config';
+import { fontVariables } from '@/lib/fonts';
 import '../globals.css';
 
 const SITE_URL = siteConfig.siteUrl;
-
-const inter = Inter({
-  variable: '--font-sans',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
-const antonio = Antonio({
-  variable: '--font-display',
-  subsets: ['latin'],
-  display: 'swap',
-});
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -114,7 +96,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${inter.variable} ${geistMono.variable} ${antonio.variable} font-sans bg-[#ffffff] text-[#000000] antialiased min-h-screen flex flex-col selection:bg-black selection:text-white`}
+        className={`${fontVariables} font-sans bg-[#ffffff] text-[#000000] antialiased min-h-screen flex flex-col selection:bg-black selection:text-white`}
       >
         <BrandNoise />
         <NextIntlClientProvider messages={messages}>

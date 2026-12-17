@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Inter, Geist_Mono, Antonio } from 'next/font/google';
+import { fontVariables } from '@/lib/fonts';
 import { ArrowLeft, Terminal } from 'lucide-react';
 import './globals.css';
-
-const inter = Inter({ variable: '--font-sans', subsets: ['latin'], display: 'swap' });
-const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'], display: 'swap' });
-const antonio = Antonio({ variable: '--font-display', subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Page introuvable — Lonside Studio',
@@ -19,7 +15,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <html lang="fr" className="h-full">
-      <body className={`${inter.variable} ${geistMono.variable} ${antonio.variable} font-sans bg-[#ffffff] text-[#000000] antialiased min-h-screen flex flex-col`}>
+      <body className={`${fontVariables} font-sans bg-[#ffffff] text-[#000000] antialiased min-h-screen flex flex-col`}>
         <div className="relative min-h-screen bg-white text-black flex items-center justify-center overflow-hidden p-6">
           <div className="relative z-10 flex flex-col items-center text-center gap-8 max-w-md w-full">
             <div className="p-4 rounded-xl border border-black/[0.08] bg-zinc-50 text-black">
