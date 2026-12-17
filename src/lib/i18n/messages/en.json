@@ -1213,5 +1213,27 @@
     "ctaTitle": "Launching a web app, SaaS, or Shopify store from Bordeaux?",
     "ctaDescription": "Book 15 minutes directly with our Lead Architect to validate feasibility, confirm your fixed price, and lock your delivery date.",
     "ctaAbout": "Meet the studio"
+  },
+  "engagements": {
+    "title": "Our contractual commitments",
+    "items": [
+      {
+        "label": "Deadlines",
+        "title": "Late delivery penalty: 10% per 48 hours",
+        "desc": "Every delivery date is written into the contract. If a delay is our fault, a 10% reduction applies for each 48-hour period."
+      },
+      {
+        "label": "After delivery",
+        "title": "30-day corrective warranty",
+        "desc": "For 30 days after going live, any defect against the agreed scope is fixed at no extra cost."
+      }
+    ]
+  },
+  "caeBlock": {
+    "nameLabel": "Cooperative",
+    "legalFormLabel": "Legal form",
+    "siretLabel": "SIRET",
+    "addressLabel": "Address",
+    "missing": "CAE block hidden in production. Fields to fill in src/lib/cae.ts: {fields}."
   }
 }

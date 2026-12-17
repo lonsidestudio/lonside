@@ -1213,5 +1213,27 @@
     "ctaTitle": "Un projet web, SaaS ou Shopify à lancer depuis Bordeaux ?",
     "ctaDescription": "Échangez 15 minutes en direct avec notre Lead Architect pour valider la faisabilité, le forfait ferme et votre date de livraison.",
     "ctaAbout": "Découvrir le studio"
+  },
+  "engagements": {
+    "title": "Nos engagements contractuels",
+    "items": [
+      {
+        "label": "Délais",
+        "title": "Pénalité de retard : 10 % par tranche de 48 h",
+        "desc": "Chaque date de livraison est inscrite au contrat. Si un retard nous est imputable, une réduction de 10 % s’applique par tranche de 48 heures."
+      },
+      {
+        "label": "Après la livraison",
+        "title": "Garantie corrective de 30 jours",
+        "desc": "Pendant 30 jours après la mise en production, toute anomalie par rapport au périmètre validé est corrigée sans frais."
+      }
+    ]
+  },
+  "caeBlock": {
+    "nameLabel": "Coopérative",
+    "legalFormLabel": "Forme juridique",
+    "siretLabel": "SIRET",
+    "addressLabel": "Adresse",
+    "missing": "Bloc CAE masqué en production. Champs à remplir dans src/lib/cae.ts : {fields}."
   }
 }
