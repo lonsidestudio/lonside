@@ -43,7 +43,7 @@
     "studio": "Studio",
     "backToStudio": "Retour au studio",
     "breadcrumbAria": "Fil d’Ariane",
-    "bookScoping15min": "Réserver un cadrage (15 min)",
+    "bookScoping15min": "Appel 15 min",
     "book15min": "Réserver 15 min"
   },
   "navbar": {
@@ -373,7 +373,7 @@
     "readDossier": "Lire le dossier →",
     "ctaTitle": "Un produit à livrer en 14 à 30 jours ?",
     "ctaDescription": "Forfait ferme, délai de livraison garanti et 100 % du code source cédé sur votre dépôt GitHub privé.",
-    "ctaButton": "Échanger sur votre projet (15 min)",
+    "ctaButton": "Réserver 15 min",
     "detail": {
       "notFoundTitle": "Étude de cas introuvable — Lonside Studio",
       "fallbackTitle": "{client} — Étude de cas {industry}",

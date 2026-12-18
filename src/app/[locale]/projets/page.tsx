@@ -195,7 +195,7 @@ export default async function PortfolioPage({ params }: PortfolioHubProps) {
               </div>
               <Link
                 href={{ pathname: '/', hash: 'contact' }}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-xs uppercase tracking-[0.16em] transition-colors min-h-[48px] whitespace-nowrap shrink-0"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-4 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-xs uppercase tracking-[0.14em] transition-colors min-h-[48px] text-center sm:whitespace-nowrap shrink-0"
               >
                 <span>{t('ctaButton')}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -195,7 +195,7 @@ export default function Navbar() {
             <Link
               href={{ pathname: '/', hash: 'contact' }}
               onClick={() => setIsMobileOpen(false)}
-              className="w-full flex items-center justify-center py-4 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.18em] min-h-[48px] whitespace-nowrap hover:bg-zinc-800 transition-colors"
+              className="w-full flex items-center justify-center px-5 py-4 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.16em] min-h-[48px] text-center hover:bg-zinc-800 transition-colors"
             >
               <span>{t("bookDiagnostic")}</span>
             </Link>

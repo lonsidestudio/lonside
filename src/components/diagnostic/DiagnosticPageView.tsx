@@ -208,7 +208,7 @@ export default function DiagnosticPageView({
                     rel="noopener noreferrer"
                     event={reserveEvent}
                     eventProperties={{ diagnostic: diagnosticKey, price_ht: String(price.currentHt), mode: 'stripe_link' }}
-                    className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-[0.16em] hover:bg-zinc-200 transition-colors min-h-[48px] whitespace-nowrap shrink-0 font-semibold"
+                    className="group w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-[0.14em] hover:bg-zinc-200 transition-colors min-h-[48px] text-center sm:whitespace-nowrap shrink-0 font-semibold"
                   >
                     <span>{copy.cta}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -218,7 +218,7 @@ export default function DiagnosticPageView({
                     href={{ pathname: '/', query: { sujet: offer.contactSubject }, hash: 'contact' }}
                     event={reserveEvent}
                     eventProperties={{ diagnostic: diagnosticKey, price_ht: String(price.currentHt), mode: 'contact' }}
-                    className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-[0.16em] hover:bg-zinc-200 transition-colors min-h-[48px] whitespace-nowrap shrink-0 font-semibold"
+                    className="group w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-[0.14em] hover:bg-zinc-200 transition-colors min-h-[48px] text-center sm:whitespace-nowrap shrink-0 font-semibold"
                   >
                     <span>{copy.cta}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

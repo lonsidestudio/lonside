@@ -34,7 +34,7 @@ export default function NotFound() {
             </div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-black hover:bg-zinc-800 text-xs font-mono uppercase tracking-[0.14em] text-white rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-none min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 bg-black hover:bg-zinc-800 text-xs font-mono uppercase tracking-[0.12em] text-white rounded-xl transition-colors cursor-pointer max-w-full text-center sm:whitespace-nowrap min-h-[44px]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Retour à l&apos;accueil / Back to home</span>
