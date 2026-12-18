@@ -282,13 +282,13 @@ export default async function HomePage({ params }: PageProps) {
               {tHero("subtitle")}
             </p>
 
-            {/* Deux boutons courts, même poids */}
+            {/* Deux boutons courts au contraste monochrome distinct */}
             <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-md">
               <TrackedLink
                 href="/prototype"
                 event="porte_prototype_clic"
                 eventProperties={{ source: "home_hero" }}
-                className="group w-full px-6 py-4 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.16em] hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 min-h-[52px]"
+                className="group w-full px-6 py-4 rounded-xl bg-black text-white border border-black font-mono text-xs uppercase tracking-[0.16em] hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 min-h-[52px]"
               >
                 <span>{tHero("doorPrototype")}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -298,7 +298,7 @@ export default async function HomePage({ params }: PageProps) {
                 href="/ia"
                 event="porte_ia_clic"
                 eventProperties={{ source: "home_hero" }}
-                className="group w-full px-6 py-4 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.16em] hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 min-h-[52px]"
+                className="group w-full px-6 py-4 rounded-xl bg-white text-black border border-black font-mono text-xs uppercase tracking-[0.16em] font-medium hover:bg-zinc-100 transition-colors flex items-center justify-center gap-2 min-h-[52px]"
               >
                 <span>{tHero("doorIa")}</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -378,7 +378,7 @@ export default async function HomePage({ params }: PageProps) {
                   <span className="font-mono text-[11px] text-zinc-500">
                     {tHome("doorPrototype.note")}
                   </span>
-                  <span className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-black text-white group-hover:bg-zinc-800 font-mono text-xs uppercase tracking-[0.14em] transition-colors whitespace-nowrap min-h-[44px]">
+                  <span className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-black text-white group-hover:bg-zinc-800 font-mono text-xs uppercase tracking-[0.14em] transition-colors text-center sm:whitespace-nowrap min-h-[44px]">
                     <span>{tHome("doorPrototype.cta")}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                   </span>
@@ -436,7 +436,7 @@ export default async function HomePage({ params }: PageProps) {
                   <span className="font-mono text-[11px] text-zinc-500">
                     {tHome("doorIa.note")}
                   </span>
-                  <span className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-black text-white group-hover:bg-zinc-800 font-mono text-xs uppercase tracking-[0.14em] transition-colors whitespace-nowrap min-h-[44px]">
+                  <span className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-black text-white group-hover:bg-zinc-800 font-mono text-xs uppercase tracking-[0.14em] transition-colors text-center sm:whitespace-nowrap min-h-[44px]">
                     <span>{tHome("doorIa.cta")}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                   </span>

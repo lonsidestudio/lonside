@@ -186,7 +186,7 @@ export default function DemoToProdInteractive({ copy }: { copy: DemoToProdCopy }
           >
             {copy.stageDetails[activeStage]}
           </p>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 whitespace-nowrap shrink-0">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 sm:whitespace-nowrap shrink-0">
             {copy.stageHint}
           </span>
         </div>
