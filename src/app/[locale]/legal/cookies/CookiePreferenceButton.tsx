@@ -7,8 +7,9 @@ interface CookiePreferenceButtonProps {
 export default function CookiePreferenceButton({ label }: CookiePreferenceButtonProps) {
   return (
     <button
+      type="button"
       onClick={() => window.dispatchEvent(new Event('open-cookie-consent'))}
-      className="px-5 py-2.5 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer shadow-none focus:outline-none"
+      className="w-full sm:w-auto max-w-full min-h-[44px] px-5 py-3 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.12em] transition-colors text-center sm:whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
     >
       {label}
     </button>

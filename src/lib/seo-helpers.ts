@@ -62,33 +62,64 @@ export function buildLegalMetadata(
 ): Metadata {
   const { canonical, alternates } = getLegalCanonicalAndAlternates(key, locale);
   const isEn = locale === 'en';
+  const fullTitle = `${title} — Lonside Studio`;
+  const ogImage = `${siteConfig.siteUrl}/og?locale=${locale}&title=${encodeURIComponent(fullTitle)}`;
 
   return {
     title,
     description,
     alternates,
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: canonical,
       siteName: 'Lonside Studio',
       locale: isEn ? 'en_US' : 'fr_FR',
+      alternateLocale: [isEn ? 'fr_FR' : 'en_US'],
       type: 'website',
       images: [
         {
-          url: `${siteConfig.siteUrl}/og?locale=${locale}`,
+          url: ogImage,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: fullTitle,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: fullTitle,
       description,
-      images: [`${siteConfig.siteUrl}/og?locale=${locale}`],
+      images: [ogImage],
     },
+  };
+}
+
+/**
+ * Construit le schéma WebPage (Schema.org) lié au WebSite et à l'Organization Lonside Studio.
+ */
+export function buildLegalWebPageJsonLd(
+  name: string,
+  description: string,
+  canonicalUrl: string,
+  locale: string
+) {
+  const isEn = locale === 'en';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: `${name} — Lonside Studio`,
+    description,
+    isPartOf: {
+      '@id': `${siteConfig.siteUrl}/#website`,
+    },
+    about: {
+      '@id': `${siteConfig.siteUrl}/#organization`,
+    },
+    inLanguage: isEn ? 'en-US' : 'fr-FR',
   };
 }
 

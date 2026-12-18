@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowLeft, ArrowUpRight, Calendar } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import Engagements from '@/components/engagements/Engagements';
+import Reveal from '@/components/ui/Reveal';
 import { Link } from '@/lib/i18n/navigation';
 import { siteConfig } from '@/lib/site-config';
 import type { Locale } from '@/lib/keystatic/reader';
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }: MethodPageProps): Promise<Met
       url: canonical,
       siteName: 'Lonside Studio',
       locale: locale === 'en' ? 'en_US' : 'fr_FR',
+      alternateLocale: [locale === 'en' ? 'fr_FR' : 'en_US'],
       type: 'website',
       images: [
         {
@@ -66,18 +69,14 @@ export default async function MethodPage({ params }: MethodPageProps) {
     getTranslations({ locale: currentLocale, namespace: 'common' }),
   ]);
 
-  const guarantees = t.raw('guarantees') as Array<{ num: string; title: string; desc: string }>;
-  const protocolSteps = t.raw('protocolSteps') as Array<{ window: string; title: string; desc: string }>;
+  const diagnosticSteps = t.raw('diagnosticSteps') as Array<{ num: string; title: string; desc: string }>;
+  const sprintSteps = t.raw('sprintSteps') as Array<{ num: string; title: string; desc: string }>;
   const scopeChangeOptions = t.raw('scopeChangeOptions') as Array<{ badge: string; title: string; desc: string }>;
-  const comparisonRows = t.raw('comparisonRows') as Array<{
-    criterion: string;
-    lonside: string;
-    freelance: string;
-    esn: string;
-  }>;
+  const exclusions = t.raw('exclusions') as string[];
 
   const homeUrl = currentLocale === 'en' ? `${siteConfig.siteUrl}/en` : `${siteConfig.siteUrl}/`;
-  const canonicalUrl = currentLocale === 'en' ? `${siteConfig.siteUrl}/en/method` : `${siteConfig.siteUrl}/methode`;
+  const canonicalUrl =
+    currentLocale === 'en' ? `${siteConfig.siteUrl}/en/method` : `${siteConfig.siteUrl}/methode`;
 
   const webPageJsonLd = {
     '@context': 'https://schema.org',
@@ -94,12 +93,12 @@ export default async function MethodPage({ params }: MethodPageProps) {
   const howToJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: t('protocolTitle'),
+    name: t('h1'),
     description: t('intro'),
-    step: protocolSteps.map((step, idx) => ({
+    step: [...diagnosticSteps, ...sprintSteps].map((step, idx) => ({
       '@type': 'HowToStep',
       position: idx + 1,
-      name: `${step.window} — ${step.title}`,
+      name: step.title,
       text: step.desc,
     })),
   };
@@ -123,69 +122,91 @@ export default async function MethodPage({ params }: MethodPageProps) {
       />
       <Navbar />
       <main className="flex-1 bg-white text-black pt-28 sm:pt-36 pb-20 sm:pb-28">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-20">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-zinc-500 hover:text-black transition-colors min-h-[44px]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{tCommon('backToStudio')}</span>
-          </Link>
-
-          <header className="space-y-6 border-b border-black/[0.08] pb-12">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 space-y-14 sm:space-y-20">
+          <header className="space-y-5 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] text-zinc-500 uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-black" />
               <span>{t('eyebrow')}</span>
             </div>
-            <h1 className="font-display uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-black font-normal">
-              {t('h1Prefix')}{' '}
-              <span className="text-zinc-500">{t('h1Highlight')}</span>
+            <h1 className="font-display uppercase text-3xl sm:text-5xl lg:text-[3.5rem] tracking-tight leading-[1.03] text-black font-normal">
+              {t('h1')}
             </h1>
-            <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-3xl">
-              {t('intro')}
-            </p>
+            <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">{t('intro')}</p>
           </header>
 
-          <section className="space-y-6">
-            <h2 className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal">
-              {t('guaranteesTitle')}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              {guarantees.map((item) => (
-                <div
-                  key={item.num}
-                  className="p-6 sm:p-7 rounded-xl border border-black/[0.1] bg-zinc-50/40 flex flex-col justify-start gap-4"
-                >
-                  <div className="flex items-center justify-between border-b border-black/[0.06] pb-3">
-                    <span className="font-mono text-xl text-zinc-400 font-medium">{item.num}</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-black/30" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-display uppercase text-xl text-black tracking-tight leading-snug font-medium">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-zinc-600 leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
+          {/* Phase 1 : Le diagnostic à prix fixe (bloc obsidienne) */}
+          <section
+            className="rounded-2xl bg-zinc-950 text-white border border-black p-7 sm:p-10 lg:p-12 space-y-8 relative overflow-hidden"
+            aria-labelledby="method-diagnostic-heading"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.12]"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px)',
+                backgroundSize: '22px 22px',
+              }}
+            />
+            <div className="relative z-10 space-y-3 max-w-3xl">
+              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
+                {t('diagnosticEyebrow')}
+              </p>
+              <h2
+                id="method-diagnostic-heading"
+                className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-white font-normal"
+              >
+                {t('diagnosticTitle')}
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                {t('diagnosticIntro')}
+              </p>
             </div>
+
+            <ol className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {diagnosticSteps.map((step) => (
+                <li
+                  key={step.num}
+                  className="p-6 rounded-xl border border-white/12 bg-white/[0.04] space-y-3"
+                >
+                  <span className="font-mono text-lg text-white font-medium block">{step.num}</span>
+                  <h3 className="font-display uppercase text-xl text-white font-normal leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed">{step.desc}</p>
+                </li>
+              ))}
+            </ol>
           </section>
 
-          <section className="space-y-6">
-            <h2 className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal">
-              {t('protocolTitle')}
-            </h2>
+          {/* Phase 2 : Le sprint de mise en production */}
+          <Reveal>
+            <section className="space-y-8" aria-labelledby="method-sprint-heading">
+            <div className="space-y-3 max-w-3xl">
+              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                {t('sprintEyebrow')}
+              </p>
+              <h2
+                id="method-sprint-heading"
+                className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal"
+              >
+                {t('sprintTitle')}
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                {t('sprintIntro')}
+              </p>
+            </div>
+
             <ol className="space-y-4">
-              {protocolSteps.map((step, idx) => (
+              {sprintSteps.map((step) => (
                 <li
-                  key={idx}
-                  className="p-6 rounded-xl border border-black/[0.08] bg-white flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8"
+                  key={step.num}
+                  className="p-6 sm:p-7 rounded-2xl border border-black/[0.08] bg-white flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8"
                 >
-                  <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-xl bg-black text-white font-medium whitespace-nowrap self-start shrink-0">
-                    {step.window}
+                  <span className="font-mono text-sm px-3 py-1 rounded-lg bg-black text-white whitespace-nowrap self-start shrink-0">
+                    {step.num}
                   </span>
                   <div className="space-y-2">
-                    <h3 className="font-display uppercase text-xl text-black tracking-tight font-medium">
+                    <h3 className="font-display uppercase text-xl text-black font-normal">
                       {step.title}
                     </h3>
                     <p className="text-sm text-zinc-600 leading-relaxed">{step.desc}</p>
@@ -193,9 +214,12 @@ export default async function MethodPage({ params }: MethodPageProps) {
                 </li>
               ))}
             </ol>
-          </section>
+            </section>
+          </Reveal>
 
-          <section className="space-y-6">
+          {/* Gestion des évolutions hors périmètre */}
+          <Reveal>
+            <section className="space-y-6">
             <div className="space-y-2 max-w-3xl">
               <h2 className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal">
                 {t('scopeChangeTitle')}
@@ -205,9 +229,9 @@ export default async function MethodPage({ params }: MethodPageProps) {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              {scopeChangeOptions.map((option, idx) => (
+              {scopeChangeOptions.map((option) => (
                 <div
-                  key={idx}
+                  key={option.title}
                   className="p-6 sm:p-7 rounded-xl border border-black/[0.1] bg-zinc-50/40 flex flex-col justify-start gap-4"
                 >
                   <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] pb-3">
@@ -217,7 +241,7 @@ export default async function MethodPage({ params }: MethodPageProps) {
                     <span className="w-1.5 h-1.5 rounded-full bg-black shrink-0" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-display uppercase text-xl text-black tracking-tight leading-snug font-medium">
+                    <h3 className="font-display uppercase text-xl text-black tracking-tight leading-snug font-normal">
                       {option.title}
                     </h3>
                     <p className="text-sm text-zinc-600 leading-relaxed">{option.desc}</p>
@@ -225,62 +249,46 @@ export default async function MethodPage({ params }: MethodPageProps) {
                 </div>
               ))}
             </div>
-          </section>
+            </section>
+          </Reveal>
 
-          <section className="space-y-6">
-            <h2 className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal">
-              {t('comparisonTitle')}
-            </h2>
-            <div className="overflow-x-auto rounded-xl border border-black/[0.08]">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-black/[0.08] bg-zinc-50 font-mono uppercase text-[11px] text-zinc-500">
-                    <th className="p-4">{t('comparisonHeaders.criterion')}</th>
-                    <th className="p-4 text-black font-semibold">{t('comparisonHeaders.lonside')}</th>
-                    <th className="p-4">{t('comparisonHeaders.freelance')}</th>
-                    <th className="p-4">{t('comparisonHeaders.esn')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-black/[0.06]">
-                  {comparisonRows.map((row, idx) => (
-                    <tr key={idx} className="bg-white">
-                      <td className="p-4 font-medium text-black">{row.criterion}</td>
-                      <td className="p-4 font-medium text-black bg-zinc-50/50">{row.lonside}</td>
-                      <td className="p-4 text-zinc-600">{row.freelance}</td>
-                      <td className="p-4 text-zinc-600">{row.esn}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          {/* Ce qui est exclu */}
+          <Reveal>
+            <section className="rounded-2xl border border-black/[0.08] bg-white p-7 sm:p-9 space-y-4">
+            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+              {t('exclusionsLabel')}
+            </p>
+            <ul className="space-y-2.5 text-sm text-zinc-700">
+              {exclusions.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="font-mono text-xs text-zinc-400 mt-0.5">—</span>
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+            </section>
+          </Reveal>
 
-          <section className="rounded-2xl border border-black/[0.08] bg-zinc-50/50 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <h2 className="font-display uppercase text-2xl sm:text-3xl tracking-tight text-black font-normal">
-                {t('ctaTitle')}
-              </h2>
-              <p className="text-sm text-zinc-600 leading-relaxed">{t('ctaDescription')}</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <a
-                href={siteConfig.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.15em] transition-colors min-h-[48px] whitespace-nowrap"
-              >
-                <Calendar className="w-4 h-4 shrink-0" />
-                <span>{tCommon('book15min')}</span>
-              </a>
-              <Link
-                href="/estimation"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-black/[0.15] hover:border-black bg-white text-black font-mono text-xs uppercase tracking-[0.15em] transition-colors min-h-[48px] whitespace-nowrap"
-              >
-                <span>{t('ctaEstimator')}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
-              </Link>
-            </div>
-          </section>
+          {/* Engagements contractuels (masqués par défaut tant que la CAE ne les a pas validés) */}
+          <Engagements locale={currentLocale} />
+
+          {/* Orientation discrète vers les deux portes */}
+          <div className="border-t border-black/[0.08] pt-8 flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.14em]">
+            <Link
+              href="/prototype"
+              className="inline-flex items-center gap-1.5 text-black underline underline-offset-4 hover:text-zinc-600 min-h-[44px]"
+            >
+              <span>{t('linkPrototype')}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/ia"
+              className="inline-flex items-center gap-1.5 text-black underline underline-offset-4 hover:text-zinc-600 min-h-[44px]"
+            >
+              <span>{t('linkIa')}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </main>
       <Footer />

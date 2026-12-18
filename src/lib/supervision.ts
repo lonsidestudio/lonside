@@ -106,12 +106,11 @@ export async function getSupervisionReport(): Promise<SupervisionReport> {
     name: 'Moteurs de Recherche & Indexation IA',
     category: 'seo',
     status: 'operational',
-    description: '40 routes canoniques 200 OK directes (accueil, services, Bordeaux, méthode, simulateur, études de cas, à propos, légal), hreflang bidirectionnel, IndexNow et llms.txt',
+    description: 'Routes canoniques 200 OK directes (accueil, prototype, IA, méthode, projets, à propos, légal), hreflang bidirectionnel, IndexNow et llms.txt',
     details: {
       canonicalBase: 'https://www.lonside.com',
-      sitemapUrls: 40,
+      sitemapUrls: 28,
       aiCrawlersAllowed: true,
-      zeroHopRedirects: true,
     },
   };
 

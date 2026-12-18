@@ -1,245 +1,378 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { useTranslations } from "next-intl";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Calendar, Loader2 } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
-import { captureLeadEvent } from "@/lib/posthog";
+import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { ArrowUpRight, Calendar, CheckCircle2, Loader2, Mail } from 'lucide-react';
+import { Link } from '@/lib/i18n/navigation';
+import MonochromeSelect, { type MonochromeSelectOption } from '@/components/ui/MonochromeSelect';
+import Reveal from '@/components/ui/Reveal';
+import {
+  DEFAULT_OFFERS_CONFIG,
+  formatEuros,
+  getDiagnosticPrice,
+  isContactSubject,
+  type ContactSubject,
+  type OffersConfig,
+} from '@/lib/offers';
+import { captureLeadEvent } from '@/lib/posthog';
+import { siteConfig } from '@/lib/site-config';
+
+type FormSubject = ContactSubject | 'general';
 
 interface ContactSectionProps {
-  locale?: string;
+  offersConfig?: OffersConfig;
 }
 
-export default function ContactSection({ locale }: ContactSectionProps) {
-  void locale;
-  const [formData, setFormData] = useState({ name: "", email: "", message: "", _trap: "" });
-  const [hasStartedTyping, setHasStartedTyping] = useState(false);
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-  const t = useTranslations("contact");
+export default function ContactSection({ offersConfig = DEFAULT_OFFERS_CONFIG }: ContactSectionProps) {
+  const searchParams = useSearchParams();
+  const rawSubject = searchParams.get('sujet');
+  const initialSubject: FormSubject = isContactSubject(rawSubject) ? rawSubject : 'general';
 
-  const notifyFormStarted = () => {
-    if (!hasStartedTyping) {
-      setHasStartedTyping(true);
-      captureLeadEvent("contact_form_started");
+  const locale = useLocale();
+  const t = useTranslations('contact');
+  const [subject, setSubject] = useState<FormSubject>(initialSubject);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+  const [contextLink, setContextLink] = useState('');
+  const [message, setMessage] = useState('');
+  const [gdprConsent, setGdprConsent] = useState(false);
+  const [trap, setTrap] = useState('');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const prototypePrice = formatEuros(getDiagnosticPrice('prototype', offersConfig).currentHt, locale);
+  const iaPrice = formatEuros(getDiagnosticPrice('ia', offersConfig).currentHt, locale);
+  const prototypeDays = offersConfig.diagnosticPrototype.deliveryBusinessDays;
+  const iaDays = offersConfig.diagnosticIa.deliveryBusinessDays;
+
+  const subjectOptions: ReadonlyArray<MonochromeSelectOption<FormSubject>> = [
+    {
+      value: 'diagnostic-prototype',
+      label: t('subjects.diagnostic-prototype', { price: prototypePrice }),
+      meta: t('subjectDays', { days: prototypeDays }),
+    },
+    {
+      value: 'diagnostic-ia',
+      label: t('subjects.diagnostic-ia', { price: iaPrice }),
+      meta: t('subjectDays', { days: iaDays }),
+    },
+    { value: 'launch', label: t('subjects.launch') },
+    { value: 'embarque', label: t('subjects.embarque') },
+    { value: 'general', label: t('subjects.general') },
+  ];
+
+  const getSubjectLabel = (value: FormSubject): string => {
+    if (value === 'diagnostic-prototype') return t('subjects.diagnostic-prototype', { price: prototypePrice });
+    if (value === 'diagnostic-ia') return t('subjects.diagnostic-ia', { price: iaPrice });
+    return t(`subjects.${value}`);
+  };
+
+  const getSubjectHint = (value: FormSubject): string => {
+    if (value === 'diagnostic-prototype') {
+      return t('subjectHints.diagnostic-prototype', { price: prototypePrice, days: prototypeDays });
     }
+    if (value === 'diagnostic-ia') {
+      return t('subjectHints.diagnostic-ia', { price: iaPrice, days: iaDays });
+    }
+    return t(`subjectHints.${value}`);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setErrorMessage(t("form.validationError"));
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setErrorMessage(t('form.validationError'));
+      return;
+    }
+    if (!gdprConsent) {
+      setErrorMessage(t('form.gdprError'));
       return;
     }
 
-    setStatus("loading");
-    setErrorMessage("");
+    setStatus('loading');
+    setErrorMessage('');
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const subjectLabel = getSubjectLabel(subject);
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          subject: t("form.defaultSubject"),
-          _trap: formData._trap,
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim(),
+          contextLink: contextLink.trim(),
+          subject: subjectLabel,
+          message: message.trim(),
+          gdprConsent: true,
+          _trap: trap,
         }),
       });
 
       if (!res.ok) {
-        const json = await res.json();
-        throw new Error(json.error || t("form.networkError", { email: siteConfig.contactEmail }));
+        const json = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(json.error || t('form.networkError', { email: siteConfig.contactEmail }));
       }
 
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "", _trap: "" });
-      captureLeadEvent("contact_form_submitted");
+      setStatus('success');
+      captureLeadEvent('contact_envoye', { sujet: subject });
+      setName('');
+      setEmail('');
+      setCompany('');
+      setContextLink('');
+      setMessage('');
+      setGdprConsent(false);
     } catch (err: unknown) {
-      const reason = err instanceof Error ? err.message : "unknown";
-      setStatus("error");
+      const reason = err instanceof Error ? err.message : 'unknown';
+      setStatus('error');
       setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : t("form.networkError", { email: siteConfig.contactEmail })
+        err instanceof Error ? err.message : t('form.networkError', { email: siteConfig.contactEmail })
       );
-      captureLeadEvent("contact_form_failed", { reason });
+      captureLeadEvent('contact_form_failed', { reason });
     }
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24 lg:py-28 bg-white border-t border-black/[0.06] scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Colonne Gauche : Pitch Chaleureux & Noble */}
-          <div className="space-y-6 sm:space-y-8">
-            <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] text-zinc-400 uppercase mb-3">
+    <section
+      id="contact"
+      className="relative bg-white scroll-mt-20 py-14 sm:py-20"
+    >
+      <Reveal className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Colonne gauche : titre + rendez-vous 15 min Cal.com */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] text-zinc-500 uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                <span>{t("label")}</span>
+                <span>{t('label')}</span>
               </div>
-              <h2 className="font-display uppercase text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-black leading-[1.08] font-normal">
-                {t("title")} <br />
-                <span className="text-zinc-500">{t("titleHighlight")}</span>
+              <h2 className="font-display uppercase text-3xl sm:text-4xl lg:text-5xl tracking-tight text-black leading-[1.06] font-normal">
+                {t('title')}
               </h2>
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base text-zinc-600 font-normal leading-relaxed">
-                {t("description")}
+              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                {t('description')}
               </p>
             </div>
 
-            {/* Direct Booking Card (rounded-xl) */}
-            <div className="p-5 sm:p-7 rounded-xl bg-zinc-50/50 border border-black/[0.08] space-y-3.5">
-              <div className="flex items-center space-x-3 text-black">
-                <div className="p-2 rounded-lg bg-white border border-black/[0.08]">
-                  <Calendar className="w-4 h-4 text-black" />
-                </div>
-                <div>
-                  <h3 className="font-display uppercase text-base sm:text-lg md:text-xl text-black tracking-tight font-medium">
-                    {t("scopingCall.title")}
-                  </h3>
-                  <p className="text-[11px] text-zinc-500 font-mono">
-                    {t("scopingCall.host")}
-                  </p>
-                </div>
+            <div className="rounded-2xl bg-zinc-950 text-white border border-black p-6 sm:p-7 space-y-4">
+              <div className="flex items-center gap-2.5 text-white">
+                <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="font-display uppercase text-xl tracking-tight font-normal">
+                  {t('scopingCall.title')}
+                </span>
               </div>
-              <p className="text-xs sm:text-sm text-zinc-600 font-normal leading-relaxed">
-                {t("scopingCall.desc")}
-              </p>
+              <p className="text-sm text-zinc-300 leading-relaxed">{t('scopingCall.desc')}</p>
               <a
                 href={siteConfig.calendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1.5 text-xs font-mono uppercase tracking-wider text-black underline underline-offset-4 hover:text-zinc-600 transition-colors pt-0.5 font-medium whitespace-nowrap"
+                className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-[0.15em] hover:bg-zinc-200 transition-colors min-h-[48px] font-semibold"
               >
-                <span>{t("scopingCall.cta")}</span>
+                <span>{t('scopingCall.cta')}</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </a>
             </div>
 
-            {/* Garanties immédiates */}
-            <div className="space-y-2.5 pt-1 text-xs sm:text-sm text-zinc-600 font-normal">
-              <div className="flex items-center space-x-2.5">
-                <ShieldCheck className="w-4 h-4 text-black shrink-0" />
-                <span>{t("scopingCall.benefit1")}</span>
-              </div>
-              <div className="flex items-center space-x-2.5">
-                <span className="text-black font-mono">/</span>
-                <span>{t("scopingCall.benefit2")}</span>
-              </div>
-            </div>
+            <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 hover:text-black transition-colors min-h-[44px]"
+            >
+              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{siteConfig.contactEmail}</span>
+            </a>
           </div>
 
-          {/* Colonne Droite : Formulaire Épuré (rounded-xl) */}
-          <div className="rounded-xl bg-white border border-black/[0.08] p-6 sm:p-8 shadow-[0_1px_8px_rgba(0,0,0,0.02)]">
-            {status === "success" ? (
-              <div className="py-10 text-center space-y-3.5">
-                <div className="w-10 h-10 rounded-full bg-zinc-100 border border-black/[0.1] text-black flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg sm:text-xl font-display uppercase tracking-tight text-black font-medium">
-                  {t("form.sentTitle")}
+          {/* Colonne droite : formulaire unique prérempli par ?sujet= */}
+          <div className="lg:col-span-7">
+            {status === 'success' ? (
+              <div className="rounded-2xl border border-black/[0.1] bg-zinc-50/50 p-8 sm:p-10 space-y-5 animate-[contentSwap_260ms_cubic-bezier(0.22,1,0.36,1)]">
+                <CheckCircle2 className="w-8 h-8 text-black" aria-hidden="true" />
+                <h3 className="font-display uppercase text-2xl sm:text-3xl text-black font-normal">
+                  {t('form.sentTitle')}
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-600 max-w-sm mx-auto leading-relaxed font-normal">
-                  {t("form.sentDesc")}
+                <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                  {t('form.sentDesc')}
                 </p>
                 <button
                   type="button"
-                  onClick={() => setStatus("idle")}
-                  className="mt-3 text-xs font-mono text-black underline underline-offset-4 cursor-pointer"
+                  onClick={() => setStatus('idle')}
+                  className="inline-flex items-center px-5 py-3 rounded-xl border border-black/[0.15] hover:border-black text-xs font-mono uppercase tracking-[0.14em] text-black transition-colors min-h-[44px] cursor-pointer"
                 >
-                  {t("form.sendAnother")}
+                  {t('form.sendAnother')}
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Honeypot anti-bot */}
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-2xl border border-black/[0.1] bg-white p-6 sm:p-8 space-y-5"
+                noValidate
+              >
                 <input
                   type="text"
                   name="_trap"
-                  value={formData._trap}
-                  onChange={(e) => setFormData({ ...formData, _trap: e.target.value })}
-                  className="hidden"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
                   tabIndex={-1}
                   autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
                 />
 
-                <div className="space-y-1">
-                  <label htmlFor="name" className="text-[11px] font-mono text-zinc-600 uppercase tracking-wider block">
-                    {t("form.nameLabel")}
+                <div className="space-y-2">
+                  <label
+                    id="contact-subject-label"
+                    htmlFor="contact-subject"
+                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600"
+                  >
+                    {t('form.subjectLabel')}
+                  </label>
+                  <MonochromeSelect
+                    id="contact-subject"
+                    labelId="contact-subject-label"
+                    value={subject}
+                    options={subjectOptions}
+                    onChange={setSubject}
+                  />
+                  <p
+                    key={subject}
+                    className="text-xs font-mono text-zinc-500 leading-relaxed pt-0.5 animate-[contentSwap_220ms_cubic-bezier(0.22,1,0.36,1)]"
+                  >
+                    {getSubjectHint(subject)}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600"
+                    >
+                      {t('form.nameLabel')}
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={t('form.namePlaceholder')}
+                      className="w-full px-4 py-3 rounded-xl border border-black/[0.14] bg-white text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black min-h-[46px]"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600"
+                    >
+                      {t('form.emailLabel')}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t('form.emailPlaceholder')}
+                      className="w-full px-4 py-3 rounded-xl border border-black/[0.14] bg-white text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black min-h-[46px]"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-company"
+                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600"
+                  >
+                    {t('form.companyLabel')}
                   </label>
                   <input
-                    id="name"
+                    id="contact-company"
                     type="text"
-                    required
-                    value={formData.name}
-                    onFocus={notifyFormStarted}
-                    onChange={(e) => {
-                      notifyFormStarted();
-                      setFormData({ ...formData, name: e.target.value });
-                    }}
-                    placeholder={t("form.namePlaceholder")}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-50/50 border border-black/[0.08] text-black placeholder:text-zinc-400 text-base sm:text-sm focus:outline-none focus:border-black/60 transition-colors"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder={t('form.companyPlaceholder')}
+                    className="w-full px-4 py-3 rounded-xl border border-black/[0.14] bg-white text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black min-h-[46px]"
                   />
                 </div>
 
-                <div className="space-y-1">
-                  <label htmlFor="email" className="text-[11px] font-mono text-zinc-600 uppercase tracking-wider block">
-                    {t("form.emailLabel")}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-context"
+                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600"
+                  >
+                    {t('form.contextLabel')}
                   </label>
                   <input
-                    id="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onFocus={notifyFormStarted}
-                    onChange={(e) => {
-                      notifyFormStarted();
-                      setFormData({ ...formData, email: e.target.value });
-                    }}
-                    placeholder={t("form.emailPlaceholder")}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-50/50 border border-black/[0.08] text-black placeholder:text-zinc-400 text-base sm:text-sm focus:outline-none focus:border-black/60 transition-colors"
+                    id="contact-context"
+                    type="text"
+                    value={contextLink}
+                    onChange={(e) => setContextLink(e.target.value)}
+                    placeholder={t('form.contextPlaceholder')}
+                    className="w-full px-4 py-3 rounded-xl border border-black/[0.14] bg-white text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black min-h-[46px]"
                   />
                 </div>
 
-                <div className="space-y-1">
-                  <label htmlFor="message" className="text-[11px] font-mono text-zinc-600 uppercase tracking-wider block">
-                    {t("form.projectLabel")}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-600"
+                  >
+                    {t('form.messageLabel')}
                   </label>
                   <textarea
-                    id="message"
-                    required
+                    id="contact-message"
                     rows={4}
-                    value={formData.message}
-                    onFocus={notifyFormStarted}
-                    onChange={(e) => {
-                      notifyFormStarted();
-                      setFormData({ ...formData, message: e.target.value });
-                    }}
-                    placeholder={t("form.projectPlaceholder")}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-50/50 border border-black/[0.08] text-black placeholder:text-zinc-400 text-base sm:text-sm focus:outline-none focus:border-black/60 transition-colors resize-none"
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={t('form.messagePlaceholder')}
+                    className="w-full px-4 py-3 rounded-xl border border-black/[0.14] bg-white text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black resize-y"
                   />
+                </div>
+
+                <div className="flex items-start gap-3 pt-1">
+                  <input
+                    id="contact-gdpr"
+                    type="checkbox"
+                    required
+                    checked={gdprConsent}
+                    onChange={(e) => setGdprConsent(e.target.checked)}
+                    className="mt-1 h-4 w-4 rounded border-black/30 accent-black cursor-pointer shrink-0"
+                  />
+                  <label htmlFor="contact-gdpr" className="text-xs text-zinc-600 leading-relaxed cursor-pointer">
+                    {t('form.gdprLabel')}{' '}
+                    <Link
+                      href="/legal/politique-confidentialite"
+                      className="text-black underline underline-offset-2 hover:text-zinc-600"
+                    >
+                      {t('form.privacyLink')}
+                    </Link>
+                    .
+                  </label>
                 </div>
 
                 {errorMessage && (
-                  <p className="text-xs text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-lg">
+                  <p role="alert" className="text-xs font-mono text-black bg-zinc-100 border border-black/15 rounded-xl px-4 py-3">
                     {errorMessage}
                   </p>
                 )}
 
                 <button
                   type="submit"
-                  disabled={status === "loading"}
-                  className="w-full py-3.5 px-6 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.14em] flex items-center justify-center space-x-2 hover:bg-zinc-800 transition-all cursor-pointer disabled:opacity-50 min-h-[46px] whitespace-nowrap"
+                  disabled={status === 'loading'}
+                  className="group w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.16em] hover:bg-zinc-800 disabled:opacity-60 transition-colors min-h-[48px] cursor-pointer"
                 >
-                  {status === "loading" ? (
+                  {status === 'loading' ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                      <span className="whitespace-nowrap">{t("form.submitting")}</span>
+                      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                      <span>{t('form.submitting')}</span>
                     </>
                   ) : (
                     <>
-                      <span className="whitespace-nowrap">{t("form.submit")}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t('form.submit')}</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -247,7 +380,7 @@ export default function ContactSection({ locale }: ContactSectionProps) {
             )}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

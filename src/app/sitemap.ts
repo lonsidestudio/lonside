@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/site-config';
 const BASE_URL = siteConfig.siteUrl;
 
 // Date de mise à jour stable et fiable pour éviter la falsification de lastmod à chaque build
-const LAST_MODIFIED = new Date('2026-11-21T00:00:00.000Z');
+const LAST_MODIFIED = new Date('2026-12-18T00:00:00.000Z');
 
 interface SitemapRouteDef {
   fr: string;
@@ -23,44 +23,20 @@ const ROUTES: SitemapRouteDef[] = [
     changeFrequency: 'weekly',
   },
   {
-    fr: '/services/sprint-mvp-14-jours',
-    en: '/en/services/14-day-mvp-sprint',
+    fr: '/prototype',
+    en: '/en/prototype',
     priority: 0.9,
     changeFrequency: 'monthly',
   },
   {
-    fr: '/services/application-web-nextjs',
-    en: '/en/services/nextjs-web-application',
+    fr: '/ia',
+    en: '/en/ai',
     priority: 0.9,
     changeFrequency: 'monthly',
   },
   {
-    fr: '/services/plateforme-saas-sur-mesure',
-    en: '/en/services/custom-saas-platform',
-    priority: 0.9,
-    changeFrequency: 'monthly',
-  },
-  {
-    fr: '/services/regie-tech-senior',
-    en: '/en/services/senior-engineering-squad',
-    priority: 0.8,
-    changeFrequency: 'monthly',
-  },
-  {
-    fr: '/services/boutique-shopify-sur-mesure',
-    en: '/en/services/custom-shopify-store',
-    priority: 0.9,
-    changeFrequency: 'monthly',
-  },
-  {
-    fr: '/estimation',
-    en: '/en/estimate',
-    priority: 0.8,
-    changeFrequency: 'monthly',
-  },
-  {
-    fr: '/portfolio',
-    en: '/en/portfolio',
+    fr: '/projets',
+    en: '/en/projects',
     priority: 0.8,
     changeFrequency: 'monthly',
   },
@@ -74,12 +50,6 @@ const ROUTES: SitemapRouteDef[] = [
     fr: '/a-propos',
     en: '/en/about',
     priority: 0.7,
-    changeFrequency: 'monthly',
-  },
-  {
-    fr: '/bordeaux',
-    en: '/en/bordeaux',
-    priority: 0.85,
     changeFrequency: 'monthly',
   },
   {
@@ -121,8 +91,8 @@ function getPortfolioSlugs(): string[] {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   const portfolioRoutes: SitemapRouteDef[] = getPortfolioSlugs().map((slug) => ({
-    fr: `/portfolio/${slug}`,
-    en: `/en/portfolio/${slug}`,
+    fr: `/projets/${slug}`,
+    en: `/en/projects/${slug}`,
     priority: 0.8,
     changeFrequency: 'monthly',
   }));

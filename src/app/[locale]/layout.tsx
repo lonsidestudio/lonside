@@ -8,6 +8,7 @@ import CookieConsent from '@/components/layout/CookieConsent';
 import GoogleTagManager from '@/components/layout/GoogleTagManager';
 import LocaleHtmlLang from '@/components/layout/LocaleHtmlLang';
 import PostHogAnalytics from '@/components/layout/PostHogAnalytics';
+import RouteTransitionBar from '@/components/layout/RouteTransitionBar';
 import { siteConfig } from '@/lib/site-config';
 import { fontVariables } from '@/lib/fonts';
 import '../globals.css';
@@ -101,6 +102,7 @@ export default async function LocaleLayout({
         <BrandNoise />
         <NextIntlClientProvider messages={messages}>
           <LocaleHtmlLang locale={locale} />
+          <RouteTransitionBar />
           {children}
           <CookieConsent />
         </NextIntlClientProvider>

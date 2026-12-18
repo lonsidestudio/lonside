@@ -62,7 +62,7 @@ export default function LiveTelemetryConsole() {
           <button
             type="button"
             onClick={handleEmitTestEvent}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-black text-white hover:bg-zinc-800 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer min-h-[44px] shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-black text-white hover:bg-zinc-800 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer min-h-[44px]"
           >
             <Play className="w-3.5 h-3.5" />
             <span>{t('emitTest')}</span>

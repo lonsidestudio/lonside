@@ -1,26 +1,30 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { useParams } from "next/navigation";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
-  const locale = useLocale();
   const t = useTranslations("footer");
+  const locale = useLocale();
   const pathname = usePathname();
+  const params = useParams();
   const isHome = pathname === "/";
 
-  const getSectionHref = (id: string) => {
-    return isHome ? `#${id}` : (locale === "en" ? `/en#${id}` : `/#${id}`);
-  };
-
   const currentYear = new Date().getFullYear();
+  const slug = typeof params?.slug === "string" ? params.slug : undefined;
+  const localeLinkHref = (
+    pathname === "/projets/[slug]" && slug
+      ? { pathname: "/projets/[slug]" as const, params: { slug } }
+      : pathname
+  ) as Parameters<typeof Link>[0]["href"];
 
   return (
     <footer className="bg-white border-t border-black/[0.08] pt-16 pb-12 text-zinc-600">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-12 sm:mb-16">
           {/* Brand */}
           <div className="space-y-4 sm:col-span-2 lg:col-span-2">
             <Link
@@ -34,23 +38,20 @@ export default function Footer() {
                   }
                 }
               }}
-              className="text-base font-semibold tracking-[0.25em] text-black uppercase block hover:text-zinc-600 transition-colors cursor-pointer"
+              className="font-display text-lg tracking-[0.22em] text-black uppercase block hover:text-zinc-600 transition-colors cursor-pointer"
             >
               LONSIDE
             </Link>
-            <p className="text-xs sm:text-sm text-zinc-500 max-w-sm leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-zinc-600 max-w-sm leading-relaxed font-normal">
               {t("tagline")}
             </p>
-            <Link
-              href="/bordeaux"
-              className="text-[11px] font-mono text-zinc-500 hover:text-black underline underline-offset-4 transition-colors inline-flex items-center py-2 min-h-[44px]"
-            >
+            <p className="text-[11px] font-mono text-zinc-500 pt-1">
               {t("headquartersLine", {
                 locality: siteConfig.legal.addressLocality,
                 postalCode: siteConfig.legal.postalCode,
                 siret: siteConfig.legal.siret,
               })}
-            </Link>
+            </p>
           </div>
 
           {/* Quick links */}
@@ -58,10 +59,15 @@ export default function Footer() {
             <p className="text-xs font-mono uppercase tracking-wider text-black font-semibold">
               {t("navigation")}
             </p>
-            <ul className="space-y-1.5 text-xs font-mono">
+            <ul className="space-y-1 text-xs font-mono">
               <li>
-                <Link href="/portfolio" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("projects")}
+                <Link href="/prototype" className="hover:text-black transition-colors py-1 inline-block">
+                  {t("prototype")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/ia" className="hover:text-black transition-colors py-1 inline-block">
+                  {t("ia")}
                 </Link>
               </li>
               <li>
@@ -70,62 +76,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/projets" className="hover:text-black transition-colors py-1 inline-block">
+                  {t("projects")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/a-propos" className="hover:text-black transition-colors py-1 inline-block">
                   {t("about")}
                 </Link>
               </li>
               <li>
-                <Link href="/estimation" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("estimator")}
-                </Link>
-              </li>
-              <li>
-                <a href={getSectionHref("tarifs")} className="hover:text-black transition-colors py-1 inline-block">
-                  {t("pricing")}
-                </a>
-              </li>
-              <li>
-                <a href={getSectionHref("faq")} className="hover:text-black transition-colors py-1 inline-block">
-                  {t("faq")}
-                </a>
-              </li>
-              <li>
-                <a href={getSectionHref("contact")} className="hover:text-black transition-colors py-1 inline-block">
+                <Link href={{ pathname: '/', hash: 'contact' }} className="hover:text-black transition-colors py-1 inline-block">
                   {t("contact")}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Expertises SEO */}
-          <div className="space-y-3">
-            <p className="text-xs font-mono uppercase tracking-wider text-black font-semibold">
-              {t("capabilities")}
-            </p>
-            <ul className="space-y-1.5 text-xs font-mono">
-              <li>
-                <Link href="/services/sprint-mvp-14-jours" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("mvpSprint")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/application-web-nextjs" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("nextjsApps")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/plateforme-saas-sur-mesure" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("saasPlatforms")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/regie-tech-senior" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("seniorSquad")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/boutique-shopify-sur-mesure" className="hover:text-black transition-colors py-1 inline-block">
-                  {t("shopifyStores")}
                 </Link>
               </li>
             </ul>
@@ -220,6 +182,32 @@ export default function Footer() {
             <Link href="/legal/cookies" className="hover:text-black transition-colors py-2 min-h-[44px] inline-flex items-center whitespace-nowrap">
               {t("cookies")}
             </Link>
+            <span aria-hidden="true" className="text-zinc-300">·</span>
+            <div className="inline-flex items-center gap-1.5">
+              <Link
+                href={localeLinkHref}
+                locale="fr"
+                hrefLang="fr"
+                aria-current={locale === "fr" ? "page" : undefined}
+                className={`py-2 px-1 min-h-[44px] inline-flex items-center transition-colors ${
+                  locale === "fr" ? "text-black font-semibold" : "hover:text-black"
+                }`}
+              >
+                FR
+              </Link>
+              <span aria-hidden="true" className="text-zinc-300">/</span>
+              <Link
+                href={localeLinkHref}
+                locale="en"
+                hrefLang="en"
+                aria-current={locale === "en" ? "page" : undefined}
+                className={`py-2 px-1 min-h-[44px] inline-flex items-center transition-colors ${
+                  locale === "en" ? "text-black font-semibold" : "hover:text-black"
+                }`}
+              >
+                EN
+              </Link>
+            </div>
           </div>
         </div>
       </div>

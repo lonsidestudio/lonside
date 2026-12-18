@@ -9,9 +9,9 @@ function loadModule(filePath) {
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   });
-  const module = { exports: {} };
-  vm.runInNewContext(outputText, { module, exports: module.exports, process, Intl });
-  return module.exports;
+  const cjs = { exports: {} };
+  vm.runInNewContext(outputText, { module: cjs, exports: cjs.exports, process, Intl, URL });
+  return cjs.exports;
 }
 
 function withEnv(name, value, fn) {
@@ -26,13 +26,13 @@ function withEnv(name, value, fn) {
   }
 }
 
-test('diagnostics v2 : prix et délais validés dans le brief', () => {
+test('diagnostics v2 : prix et délais validés', () => {
   const { DIAGNOSTICS } = loadModule('src/lib/offers.ts');
-  assert.equal(DIAGNOSTICS.prototype.priceHt, 890);
+  assert.equal(DIAGNOSTICS.prototype.priceHt, 1290);
   assert.equal(DIAGNOSTICS.prototype.launchPriceHt, 490);
   assert.equal(DIAGNOSTICS.prototype.deliveryBusinessDays, 3);
   assert.equal(DIAGNOSTICS.prototype.route, '/prototype');
-  assert.equal(DIAGNOSTICS.ia.priceHt, 2900);
+  assert.equal(DIAGNOSTICS.ia.priceHt, 4900);
   assert.equal(DIAGNOSTICS.ia.deliveryBusinessDays, 5);
   assert.equal(DIAGNOSTICS.ia.route, '/ia');
   assert.equal(DIAGNOSTICS.ia.launchPriceHt, undefined, 'Pas de prix de lancement pour le Diagnostic IA');
@@ -41,12 +41,56 @@ test('diagnostics v2 : prix et délais validés dans le brief', () => {
 test('prix de lancement : inactif par défaut, activé seulement par la variable dédiée', () => {
   withEnv('NEXT_PUBLIC_DIAGNOSTIC_PROTOTYPE_LAUNCH_PRICE', undefined, () => {
     const { getDiagnosticPrice } = loadModule('src/lib/offers.ts');
-    assert.deepEqual({ ...getDiagnosticPrice('prototype') }, { currentHt: 890, regularHt: 890, isLaunchPrice: false });
+    assert.deepEqual({ ...getDiagnosticPrice('prototype') }, { currentHt: 1290, regularHt: 1290, isLaunchPrice: false });
   });
   withEnv('NEXT_PUBLIC_DIAGNOSTIC_PROTOTYPE_LAUNCH_PRICE', 'true', () => {
     const { getDiagnosticPrice } = loadModule('src/lib/offers.ts');
-    assert.deepEqual({ ...getDiagnosticPrice('prototype') }, { currentHt: 490, regularHt: 890, isLaunchPrice: true });
-    assert.equal(getDiagnosticPrice('ia').currentHt, 2900, 'Le Diagnostic IA ne change jamais de prix');
+    assert.deepEqual({ ...getDiagnosticPrice('prototype') }, { currentHt: 490, regularHt: 1290, isLaunchPrice: true });
+    assert.equal(getDiagnosticPrice('ia').currentHt, 4900, 'Le Diagnostic IA ne change jamais de prix');
+  });
+});
+
+test('liens Stripe : absents par défaut, acceptent uniquement https://', () => {
+  withEnv('NEXT_PUBLIC_STRIPE_LINK_PROTOTYPE', undefined, () => {
+    const { getDiagnosticStripeLink } = loadModule('src/lib/offers.ts');
+    assert.equal(getDiagnosticStripeLink('prototype'), null);
+  });
+  withEnv('NEXT_PUBLIC_STRIPE_LINK_PROTOTYPE', 'http://insecure.example.com', () => {
+    const { getDiagnosticStripeLink } = loadModule('src/lib/offers.ts');
+    assert.equal(getDiagnosticStripeLink('prototype'), null);
+  });
+  withEnv('NEXT_PUBLIC_STRIPE_LINK_PROTOTYPE', 'https://buy.stripe.com/test_123', () => {
+    const { getDiagnosticStripeLink } = loadModule('src/lib/offers.ts');
+    assert.equal(getDiagnosticStripeLink('prototype'), 'https://buy.stripe.com/test_123');
+  });
+});
+
+test('configuration tarifaire Keystatic : fichier YAML présent et surcharges prises en compte', () => {
+  assert.ok(fs.existsSync('content/offers/config.yaml'), 'content/offers/config.yaml doit exister');
+  const yaml = fs.readFileSync('content/offers/config.yaml', 'utf8');
+  for (const field of ['priceHt: 1290', 'priceHt: 4900', 'startingPriceHt: 7900', 'startingPriceHt: 14900', 'maintenanceMonthlyHt: 190', 'retainerMonthlyHt: 1900']) {
+    assert.ok(yaml.includes(field), `content/offers/config.yaml doit contenir ${field}`);
+  }
+
+  const keystaticSrc = fs.readFileSync('keystatic.config.ts', 'utf8');
+  assert.ok(keystaticSrc.includes('offersConfig: singleton('), 'offersConfig doit être déclaré dans keystatic.config.ts');
+
+  withEnv('NEXT_PUBLIC_DIAGNOSTIC_PROTOTYPE_LAUNCH_PRICE', undefined, () => {
+    withEnv('NEXT_PUBLIC_STRIPE_LINK_PROTOTYPE', undefined, () => {
+      const { DEFAULT_OFFERS_CONFIG, getDiagnosticPrice, getDiagnosticStripeLink } = loadModule('src/lib/offers.ts');
+      const custom = {
+        ...DEFAULT_OFFERS_CONFIG,
+        diagnosticPrototype: {
+          ...DEFAULT_OFFERS_CONFIG.diagnosticPrototype,
+          priceHt: 1490,
+          launchPriceHt: 590,
+          launchPriceActive: true,
+          stripePaymentLink: 'https://buy.stripe.com/custom_proto',
+        },
+      };
+      assert.deepEqual({ ...getDiagnosticPrice('prototype', custom) }, { currentHt: 590, regularHt: 1490, isLaunchPrice: true });
+      assert.equal(getDiagnosticStripeLink('prototype', custom), 'https://buy.stripe.com/custom_proto');
+    });
   });
 });
 

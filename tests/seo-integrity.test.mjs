@@ -79,41 +79,29 @@ test('siteConfig points to official Lonside domain, email, calendar, SIRET and G
 
 test('sitemap generates strictly 200 OK canonical URLs with valid hreflang', async () => {
   const entries = await sitemap();
-  assert.equal(entries.length, 40, 'Sitemap must contain exactly 40 URLs (20 FR, 20 EN)');
+  assert.equal(entries.length, 28, 'Sitemap must contain exactly 28 URLs (14 FR, 14 EN)');
 
   const expectedUrls = [
     'https://www.lonside.com/',
     'https://www.lonside.com/en',
-    'https://www.lonside.com/services/sprint-mvp-14-jours',
-    'https://www.lonside.com/en/services/14-day-mvp-sprint',
-    'https://www.lonside.com/services/application-web-nextjs',
-    'https://www.lonside.com/en/services/nextjs-web-application',
-    'https://www.lonside.com/services/plateforme-saas-sur-mesure',
-    'https://www.lonside.com/en/services/custom-saas-platform',
-    'https://www.lonside.com/services/regie-tech-senior',
-    'https://www.lonside.com/en/services/senior-engineering-squad',
-    'https://www.lonside.com/services/boutique-shopify-sur-mesure',
-    'https://www.lonside.com/en/services/custom-shopify-store',
-    'https://www.lonside.com/estimation',
-    'https://www.lonside.com/en/estimate',
-    'https://www.lonside.com/portfolio',
-    'https://www.lonside.com/en/portfolio',
+    'https://www.lonside.com/prototype',
+    'https://www.lonside.com/en/prototype',
+    'https://www.lonside.com/ia',
+    'https://www.lonside.com/en/ai',
+    'https://www.lonside.com/projets',
+    'https://www.lonside.com/en/projects',
     'https://www.lonside.com/methode',
     'https://www.lonside.com/en/method',
     'https://www.lonside.com/a-propos',
     'https://www.lonside.com/en/about',
-    'https://www.lonside.com/bordeaux',
-    'https://www.lonside.com/en/bordeaux',
-    'https://www.lonside.com/portfolio/bely',
-    'https://www.lonside.com/en/portfolio/bely',
-    'https://www.lonside.com/portfolio/eunice-km',
-    'https://www.lonside.com/en/portfolio/eunice-km',
-    'https://www.lonside.com/portfolio/michi',
-    'https://www.lonside.com/en/portfolio/michi',
-    'https://www.lonside.com/portfolio/weedin',
-    'https://www.lonside.com/en/portfolio/weedin',
-    'https://www.lonside.com/portfolio/welqo',
-    'https://www.lonside.com/en/portfolio/welqo',
+    'https://www.lonside.com/projets/bely',
+    'https://www.lonside.com/en/projects/bely',
+    'https://www.lonside.com/projets/michi',
+    'https://www.lonside.com/en/projects/michi',
+    'https://www.lonside.com/projets/weedin',
+    'https://www.lonside.com/en/projects/weedin',
+    'https://www.lonside.com/projets/welqo',
+    'https://www.lonside.com/en/projects/welqo',
     'https://www.lonside.com/legal/mentions-legales',
     'https://www.lonside.com/en/legal/legal-notice',
     'https://www.lonside.com/legal/politique-confidentialite',
@@ -123,6 +111,11 @@ test('sitemap generates strictly 200 OK canonical URLs with valid hreflang', asy
     'https://www.lonside.com/legal/cookies',
     'https://www.lonside.com/en/legal/cookie-policy',
   ];
+
+  const removedPaths = ['/services', '/estimation', '/estimate'];
+  for (const entry of entries) {
+    assert.ok(!removedPaths.some((p) => new URL(entry.url).pathname.startsWith(p)), `Removed v1 page must not be in sitemap: ${entry.url}`);
+  }
 
   for (const expected of expectedUrls) {
     const match = entries.find((e) => e.url === expected);
@@ -204,12 +197,20 @@ test('legal canonical and breadcrumbs helpers generate valid Schema.org structur
   assert.equal(breadcrumbs.itemListElement.length, 2);
   assert.equal(breadcrumbs.itemListElement[0].item, 'https://www.lonside.com/en');
   assert.equal(breadcrumbs.itemListElement[1].item, canonical);
+
+  const webPage = seoHelpers.buildLegalWebPageJsonLd('Legal Notice', 'Official legal disclosures.', canonical, 'en');
+  assert.equal(webPage['@type'], 'WebPage');
+  assert.equal(webPage['@id'], `${canonical}#webpage`);
+  assert.equal(webPage.isPartOf['@id'], 'https://www.lonside.com/#website');
+  assert.equal(webPage.about['@id'], 'https://www.lonside.com/#organization');
 });
 
-test('not-found page explicitly defines noindex metadata for search crawlers', () => {
-  const notFoundContent = fs.readFileSync('src/app/not-found.tsx', 'utf8');
-  assert.ok(notFoundContent.includes('index: false'), 'NotFound must declare index: false');
-  assert.ok(notFoundContent.includes('follow: false'), 'NotFound must declare follow: false');
+test('not-found pages explicitly define noindex metadata for search crawlers', () => {
+  for (const file of ['src/app/not-found.tsx', 'src/app/[locale]/not-found.tsx']) {
+    const content = fs.readFileSync(file, 'utf8');
+    assert.ok(content.includes('index: false'), `${file} must declare index: false`);
+    assert.ok(content.includes('follow: false'), `${file} must declare follow: false`);
+  }
 });
 
 test('brand identity integrity: strictly zero occurrences of taboo word "agence" in src and content', () => {
@@ -349,4 +350,23 @@ test('IndexNow verification key file exists in public/ and matches its filename'
   const keyFilePath = path.join('public', `${key}.txt`);
   assert.ok(fs.existsSync(keyFilePath), 'IndexNow key file must exist in public/');
   assert.equal(fs.readFileSync(keyFilePath, 'utf8').trim(), key, 'IndexNow key file content must match key');
+});
+
+test('metadata quality: no stale v1 sprint ranges and clean description lengths', () => {
+  for (const localeFile of ['src/lib/i18n/messages/fr.json', 'src/lib/i18n/messages/en.json']) {
+    const dict = JSON.parse(fs.readFileSync(localeFile, 'utf8'));
+    const descriptions = [
+      dict.metadata.description,
+      dict.prototypePage.metaDescription,
+      dict.iaPage.metaDescription,
+      dict.methodPage.metaDescription,
+      dict.portfolio.hubMetaDescription,
+      dict.about.metaDescription,
+    ];
+    for (const desc of descriptions) {
+      assert.ok(desc.length >= 110 && desc.length <= 165, `Meta description length out of SEO bounds (${desc.length}): ${desc}`);
+      assert.doesNotMatch(desc, /(14\s*[àa-]\s*35|14 to 35)/i, `Stale v1 sprint duration found in ${localeFile}`);
+    }
+    assert.ok(dict.metadata.titleTemplate.includes('— Lonside Studio'), `titleTemplate must use "— Lonside Studio" in ${localeFile}`);
+  }
 });

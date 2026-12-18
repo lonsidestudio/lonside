@@ -35,8 +35,8 @@ constraints:
     titleEn: "Ultra-fast proximity calculations without latency or runaway third-party costs"
     riskFr: "Multiplier les requêtes cartographiques externes continues pour des dizaines de véhicules génère des temps de réponse ralentis et une facture d'infrastructure explosive."
     riskEn: "Multiplying continuous external mapping requests across dozens of vehicles triggers noticeable latency and runaway infrastructure expenses."
-    resolutionFr: "Développement d'un moteur de calcul spatial natif optimisé au niveau de la base de données, permettant de déterminer le chauffeur le plus proche et le plus qualifié en moins de 5 millisecondes avec une fiabilité totale."
-    resolutionEn: "Engineering a native database-level spatial calculation engine, identifying the closest and best-rated chauffeur in under 5 milliseconds with absolute reliability."
+    resolutionFr: "Développement d'un moteur de calcul spatial natif optimisé au niveau de la base de données, permettant de déterminer le chauffeur le plus proche et le plus qualifié sans appel externe coûteux."
+    resolutionEn: "Engineering a native database-level spatial calculation engine, identifying the closest and best-rated chauffeur without expensive external calls."
   - badgeFr: "Expérience Utilisateur Zero-Latency"
     badgeEn: "Zero-Latency User Experience"
     titleFr: "Supervision opérationnelle fluide sans rechargements visuels intempestifs"
@@ -80,8 +80,8 @@ techStack:
 metrics:
   - labelFr: "Calcul de dispatch"
     labelEn: "Dispatch computation"
-    valueFr: "< 5 ms"
-    valueEn: "< 5 ms"
+    valueFr: "Temps réel"
+    valueEn: "Real-time"
     deltaFr: "Proximité instantanée"
     deltaEn: "Instant proximity"
   - labelFr: "Temps administratif mensuel"
@@ -144,7 +144,7 @@ beforeAfter:
     beforeFr: "Appels téléphoniques et messages WhatsApp manuels avec risque d'oubli."
     beforeEn: "Manual phone calls and WhatsApp broadcasts prone to human oversight."
     afterFr: "Matching géospatial natif en base de données sous les 5 millisecondes."
-    afterEn: "Database-native geospatial matching completed in under 5 milliseconds."
+    afterEn: "Database-native geospatial matching without external API latency."
   - dimensionFr: "Conformité réglementaire flotte"
     dimensionEn: "Fleet regulatory compliance"
     beforeFr: "Suivi dispersé sur tableurs exposant à des amendes ou immobilisations."
@@ -164,7 +164,7 @@ beforeAfter:
     afterFr: "Cloisonnement multi-tenant hermétique et traçabilité complète par établissement."
     afterEn: "Hermetic multi-tenant partitioning with immutable per-account audit trails."
 storyTurningPointFr: |-
-  Deux décisions d'architecture ont tout changé sur Bely. Premièrement, nous avons refusé de déléguer le calcul de proximité de la flotte à une API cartographique facturée à la requête : sur des dizaines de véhicules en mouvement continu, la facture cloud explose et la latence dégrade le dispatch. Nous avons écrit le moteur de calcul spatial directement au cœur de PostgreSQL — résultat : moins de 5 millisecondes par recherche, pour un coût marginal nul.
+  Deux décisions d'architecture ont tout changé sur Bely. Premièrement, nous avons refusé de déléguer le calcul de proximité de la flotte à une API cartographique facturée à la requête : sur des dizaines de véhicules en mouvement continu, la facture cloud explose et la latence dégrade le dispatch. Nous avons écrit le moteur de calcul spatial directement au cœur de PostgreSQL, sans coût marginal par requête.
 
   Deuxièmement, nous avons refusé le modèle « tableau de bord rafraîchi toutes les 30 secondes ». En régie de transport, trente secondes de décalage créent des décisions contradictoires. L'interface de supervision stream les événements en direct sans aucun clignotement, tout en verrouillant hermétiquement les données entre palaces concurrents.
 storyTurningPointEn: |-
@@ -205,8 +205,8 @@ productRoles:
 productModules:
   - tagFr: "Moteur Temps Réel"
     tagEn: "Real-Time Engine"
-    titleFr: "Dispatch géospatial natif en base de données (< 5 ms)"
-    titleEn: "Database-native geospatial dispatch (< 5ms)"
+    titleFr: "Dispatch géospatial natif en base de données"
+    titleEn: "Database-native geospatial dispatch"
     behaviorFr: "Dès qu'une demande de course est validée par un hôtel ou une direction générale, le moteur classe instantanément les chauffeurs disponibles par distance réelle, gamme de véhicule et note qualité."
     behaviorEn: "As soon as a luxury hotel or corporate firm confirms a transfer, the engine ranks available chauffeurs by real distance, vehicle class, and quality score in milliseconds."
     businessRuleFr: "Indexation spatiale native évitant les appels API cartographiques coûteux à chaque rafraîchissement, tout en excluant automatiquement tout chauffeur dont un document légal est expiré."
@@ -228,7 +228,7 @@ productFaq:
     questionEn: "Can this geospatial dispatch architecture be adapted to field services or logistics?"
     answerFr: "Oui. Le socle de géolocalisation temps réel, de cloisonnement multi-comptes et de facturation consolidée s'applique directement à la livraison urbaine, la maintenance terrain ou la conciergerie."
     answerEn: "Yes. The real-time spatial matching, multi-tenant isolation, and automated B2B billing engine map directly to urban delivery, field service dispatch, and fleet operations."
-seoTitleFr: "Bely — Plateforme VTC Corporate & Dispatch Géospatial | Projet Lonside"
-seoTitleEn: "Bely — Corporate Chauffeur Platform & Geospatial Dispatch | Lonside Project"
-seoDescriptionFr: "Comment Lonside a conçu Bely : dispatch en temps réel sous les 5 ms, portail B2B pour hôtels de luxe, facturation automatisée et zéro latence en 35 jours."
-seoDescriptionEn: "How Lonside engineered Bely: sub-5ms real-time dispatch, luxury hotel corporate portal, automated invoicing, and zero latency in 35 days."
+seoTitleFr: "Bely : plateforme VTC corporate & dispatch — Lonside Studio"
+seoTitleEn: "Bely: Corporate Mobility & Dispatch Platform — Lonside Studio"
+seoDescriptionFr: "Étude de cas Bely par Lonside Studio : architecture temps réel, dispatch géospatial, portail entreprises pour hôtels et facturation automatisée."
+seoDescriptionEn: "Bely case study by Lonside Studio: real-time geospatial dispatch architecture, corporate hotel booking portal, and automated B2B billing."

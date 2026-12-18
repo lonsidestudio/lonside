@@ -110,7 +110,7 @@ export default function CookieConsent() {
   if (!mounted || !showBanner) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 left-6 md:left-auto md:w-[460px] z-[100] max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] border border-black/[0.08] flex flex-col gap-4 animate-in slide-in-from-bottom duration-300 text-black">
+    <div className="fixed bottom-4 right-4 left-4 sm:bottom-6 sm:right-6 sm:left-auto sm:w-[440px] z-[100] max-h-[88vh] overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 border border-black/20 flex flex-col gap-4 animate-[contentSwap_240ms_cubic-bezier(0.22,1,0.36,1)] text-black">
       
       {/* Header */}
       <div className="flex items-start gap-3">
@@ -219,43 +219,53 @@ export default function CookieConsent() {
       ) : null}
 
       {/* Button Controls */}
-      <div className="flex flex-col gap-2 mt-2">
+      <div className="flex flex-col gap-2 mt-1">
         {isCustomizing ? (
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
+              type="button"
               onClick={handleSavePreferences}
-              className="py-2.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-none whitespace-nowrap"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
             >
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t('save')}</span>
             </button>
             <button
-              onClick={() => setIsCustomizing(false)}
-              className="py-2.5 px-4 rounded-xl bg-transparent border border-black/[0.12] hover:border-black text-black font-mono text-xs uppercase tracking-[0.14em] hover:bg-zinc-50 transition-colors cursor-pointer flex items-center justify-center shadow-none whitespace-nowrap"
+              type="button"
+              onClick={() => {
+                setIsCustomizing(false);
+                if (typeof window !== 'undefined' && localStorage.getItem(CONSENT_KEY)) {
+                  setShowBanner(false);
+                }
+              }}
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-transparent border border-black/[0.14] hover:border-black text-black font-mono text-xs uppercase tracking-[0.12em] hover:bg-zinc-50 transition-colors cursor-pointer flex items-center justify-center text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
             >
               {t('close')}
             </button>
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
+                type="button"
                 onClick={handleAcceptAll}
-                className="py-2.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-none whitespace-nowrap"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
               >
-                <Shield className="w-3.5 h-3.5" />
+                <Shield className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{t('acceptAll')}</span>
               </button>
               <button
+                type="button"
                 onClick={handleDeclineAll}
-                className="py-2.5 px-4 rounded-xl bg-transparent border border-black/[0.12] hover:border-black text-black font-mono text-xs uppercase tracking-[0.14em] hover:bg-zinc-50 transition-colors cursor-pointer flex items-center justify-center shadow-none whitespace-nowrap"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-transparent border border-black/[0.14] hover:border-black text-black font-mono text-xs uppercase tracking-[0.12em] hover:bg-zinc-50 transition-colors cursor-pointer flex items-center justify-center text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
               >
                 {t('declineAll')}
               </button>
             </div>
             <button
+              type="button"
               onClick={() => setIsCustomizing(true)}
-              className="py-2 text-zinc-500 hover:text-black font-mono text-xs uppercase tracking-[0.12em] underline underline-offset-4 cursor-pointer transition-colors text-center focus:outline-none whitespace-nowrap"
+              className="min-h-[44px] py-2 text-zinc-500 hover:text-black font-mono text-xs uppercase tracking-[0.12em] underline underline-offset-4 cursor-pointer transition-colors text-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
             >
               {t('customize')}
             </button>

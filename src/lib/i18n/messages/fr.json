@@ -1,28 +1,28 @@
 {
   "metadata": {
-    "defaultTitle": "Lonside - Studio de Développement Web & Produits Digitaux",
-    "titleTemplate": "%s | Lonside Studio",
-    "description": "Applications web et plateformes sur-mesure livrées dès 14 jours. Forfait ferme garanti, zéro surprise et 100% du code source sur votre GitHub.",
-    "keywords": "studio développement web, application web sur-mesure, sprint MVP 14 jours, développement Next.js, cession code source, régie tech senior",
+    "defaultTitle": "Lonside — De la démo à la production",
+    "titleTemplate": "%s — Lonside Studio",
+    "description": "Prototype IA (Lovable, Bolt, Cursor, no-code) ou projet IA sur votre SI : Lonside audite, sécurise, teste et livre en production, à prix fixe.",
+    "keywords": "studio développement sur mesure, mise en production prototype IA, diagnostic prototype Lovable Bolt Cursor Bubble, intégration IA ERP CRM Java Spring",
     "mentionsLegales": {
       "title": "Mentions Légales",
-      "description": "Informations légales, éditeur du site et hébergement du studio d'ingénierie Lonside."
+      "description": "Informations légales officielles, identité de l'éditeur, coordonnées, numéro SIRET et hébergement technique du studio indépendant Lonside."
     },
     "politiqueConfidentialite": {
       "title": "Politique de Confidentialité",
-      "description": "Protection des données personnelles, conformité RGPD et politique de sécurité Lonside."
+      "description": "Protection des données personnelles, conformité RGPD, durée de conservation et sécurité des échanges sur le site officiel Lonside Studio."
     },
     "privacy": {
       "title": "Politique de Confidentialité",
-      "description": "Protection des données personnelles, conformité RGPD et politique de sécurité Lonside."
+      "description": "Protection des données personnelles, conformité RGPD, durée de conservation et sécurité des échanges sur le site officiel Lonside Studio."
     },
     "cgv": {
       "title": "Conditions Générales de Vente (CGV)",
-      "description": "Conditions contractuelles, modalités d'intervention, forfaits et garantie de livraison Lonside."
+      "description": "Conditions générales de vente Lonside Studio : diagnostics à prix fixe, sprints de mise en production, propriété intellectuelle et facturation."
     },
     "cookies": {
       "title": "Charte des Cookies",
-      "description": "Gestion des traceurs, cookies techniques et mesures d'audience anonymisées."
+      "description": "Politique d'utilisation des cookies Lonside Studio : traceurs techniques essentiels, mesure d'audience anonymisée et gestion de votre consentement."
     }
   },
   "common": {
@@ -47,266 +47,177 @@
     "book15min": "Réserver 15 min"
   },
   "navbar": {
+    "prototype": "Prototype",
+    "ia": "Projet IA",
     "projects": "Projets",
     "method": "Méthode",
-    "pricing": "Tarifs",
-    "startProject": "Démarrer un projet",
-    "startProject15min": "Démarrer un projet (15 min)",
+    "bookDiagnostic": "Réserver",
+    "startProject": "Réserver",
+    "startProject15min": "Réserver",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "navigation": "Navigation",
     "copyright": "© {year} Lonside Studio"
   },
   "hero": {
-    "titleLine": "Votre produit digital en production,",
-    "titleHighlight": "dès 14 jours.",
-    "subtitle": "Nous concevons et développons des applications web et plateformes fiables pour les fondateurs et équipes qui veulent avancer vite.",
-    "ctaDiscuss": "Échanger sur votre projet (15 min)",
-    "ctaExplore": "Découvrir nos réalisations",
-    "metrics": {
-      "sprintDelay": "Dès 14j",
-      "sprintDelayLabel": "Délai garanti",
-      "fixedPrice": "Forfait fixe",
-      "fixedPriceLabel": "Zéro dépassement",
-      "codeOwnership": "100% à vous",
-      "codeOwnershipLabel": "Cession totale GitHub",
-      "warranty": "30 jours",
-      "warrantyLabel": "Garantie corrective"
-    }
+    "eyebrow": "Atelier logiciel · Prix fixe",
+    "h1": "Ce qui marche en démo, nous le faisons marcher en production.",
+    "subtitle": "Vous avez un prototype qui tourne en démo, ou un projet d'IA à intégrer dans vos outils ? Nous le sécurisons, nous le testons et nous le mettons en ligne, à prix fixe.",
+    "doorPrototype": "Mon prototype",
+    "doorIa": "Mon projet IA"
   },
-  "whyUs": {
-    "cartouche": "Lonside a été créé avec une conviction simple : permettre aux fondateurs et aux équipes ambitieuses de déployer des produits digitaux de premier plan à la vitesse de la pensée. Chez Lonside, nous n'employons aucun intermédiaire, aucun commercial et nous ne sous-traitons aucun travail. Chaque plateforme est conçue, architecturée et développée directement par un Lead Architect chevronné, dédié à un nombre strictement limité de clients à la fois.",
-    "label": "Notre engagement",
-    "titlePrefix": "Un modèle tellement plus direct que",
-    "titleQuote": "« vous ne reviendrez jamais en arrière »",
-    "description": "Lonside offre une vélocité sans précédent et une certitude totale : des sprints d'ingénierie au forfait scellé livrés dès 14 jours, avec 100% du code source cédé sur votre propre compte GitHub, exécutés si rapidement et proprement que vous ne voudrez plus concevoir de produit autrement."
-  },
-  "work": {
-    "label": "Réalisations choisies",
-    "title": "Des produits bien conçus,",
-    "titleHighlight": "faits pour durer.",
-    "description": "Voici quelques applications et plateformes que nous avons façonnées aux côtés de leurs fondateurs. De la première maquette jusqu'au lancement officiel, chaque projet résout un vrai besoin métier avec soin et clarté.",
-    "days": "jours",
-    "liveInProduction": "En production",
-    "details": "Détails →",
-    "projectDetails": "Détails du projet →"
-  },
-  "manifesto": {
-    "label": "Notre vision d'atelier",
-    "title": "Créer du logiciel,",
-    "titleHighlight": "dans la confiance.",
-    "description": "Lancer un nouveau produit demande du courage et de l'énergie. Travailler avec nous doit être une expérience stimulante et limpide, pas un tunnel anxiogène de devis flous et de retards répétés. Nous avons fondé Lonside sur trois engagements simples.",
-    "commitments": [
+  "homeV2": {
+    "diagnosticsCatalogName": "Diagnostics à prix fixe",
+    "doorsLabel": "Deux portes d'entrée",
+    "doorsTitle": "Choisissez votre cas",
+    "doorPrototype": {
+      "tag": "Porte 01",
+      "title": "J'ai un prototype",
+      "desc": "Votre app tourne sur Lovable, Bolt, Cursor ou Bubble. Vous voulez l'ouvrir à de vrais clients sans mauvaise surprise.",
+      "bullets": [
+        "Sécurité, accès & base de données",
+        "Paiements & déploiement vérifiés",
+        "Rapport priorisé + plan chiffré"
+      ],
+      "priceLine": "{price} HT · {days} jours ouvrés",
+      "note": "Déduit du sprint · Remboursé si rien appris",
+      "cta": "Voir le diagnostic",
+      "svgLeft": "DÉMO",
+      "svgMid": "AUDIT · {days}J",
+      "svgRight": "PROD ✓"
+    },
+    "doorIa": {
+      "tag": "Porte 02",
+      "title": "J'ai un projet IA",
+      "desc": "Vous avez un ERP, un CRM ou un back-end métier. Vous voulez y brancher une IA fiable, sécurisée et chiffrée.",
+      "bullets": [
+        "Cas d'usage & faisabilité sur votre SI",
+        "Protection des données sensibles",
+        "Chiffrage du sprint & coût mensuel"
+      ],
+      "priceLine": "{price} HT · {days} jours ouvrés",
+      "note": "Déduit du sprint · Zéro rétention IA",
+      "cta": "Voir le diagnostic",
+      "svgLeft": "VOTRE SI",
+      "svgMid": "IA · {days}J",
+      "svgRight": "PROD ✓"
+    },
+    "teamLabel": "Comment on travaille",
+    "teamText": "Un ingénieur senior pilote votre projet de bout en bout et s'entoure de développeurs de confiance quand le projet le demande.",
+    "aboutLink": "À propos",
+    "howItWorksLabel": "La cadence",
+    "howItWorksTitle": "Simple, écrit, vérifiable",
+    "methodLink": "Voir la méthode",
+    "steps": [
       {
         "num": "01",
-        "title": "La parole tenue sur les délais et le prix",
-        "subtitle": "Forfait ferme • Zéro surcoût surprise",
-        "desc": "Avant de poser la première ligne de code, nous cadrons ensemble ce qui compte réellement pour votre entreprise. Une fois le périmètre validé, notre engagement est total : le prix ne bouge pas d'un centime, et la date de livraison est scellée. Vous savez exactement où vous allez."
+        "artifact": "Rapport + Vidéo",
+        "title": "Diagnostic à prix fixe",
+        "desc": "On ouvre le capot en 3 à 5 jours ouvrés. Vous voyez clairement ce qui tient et ce qui bloque."
       },
       {
         "num": "02",
-        "title": "Un code 100% à vous, sans aucune captivité",
-        "subtitle": "Votre compte GitHub • Cession totale",
-        "desc": "Chaque ligne de code, chaque schéma de base de données et chaque composant d'interface sont poussés directement sur votre propre compte GitHub. Vous n'êtes jamais captif d'un outil propriétaire ni d'un abonnement forcé. Vous restez libre de grandir avec nous ou en totale autonomie."
+        "artifact": "Devis fixe · Déduit",
+        "title": "Plan chiffré pour votre cas",
+        "desc": "Un périmètre précis, un prix ferme. Le diagnostic est déduit si vous continuez avec nous."
       },
       {
         "num": "03",
-        "title": "Le soin de l'artisan, prêt pour la vraie vie",
-        "subtitle": "Tests rigoureux • Garantie 30 jours",
-        "desc": "Nous aimons sincèrement ce que nous fabriquons. Votre application n'est pas une maquette bancale : elle arrive testée, fluide, documentée, prête à accueillir de vrais utilisateurs et à encaisser des paiements. Et si le moindre ajustement est nécessaire, notre garantie 30 jours prend le relais sans frais."
-      }
-    ]
-  },
-  "method": {
-    "label": "Notre façon de faire",
-    "title": "Du premier échange,",
-    "titleHighlight": "à la mise en ligne.",
-    "description": "Pas de jargon obscur ni de mauvaise surprise. Chaque étape a un objectif limpide, et vous suivez l'avancement de votre produit en direct.",
-    "deliverableLabel": "Ce que vous recevez",
-    "fullProtocolLink": "Découvrir notre protocole complet, garanties & comparatif →",
-    "phases": [
-      {
-        "timing": "Jours 1 — 2",
-        "title": "Cadrage, Architecture & Priorités",
-        "deliverable": "Cahier des Charges Scellé & Modèle de Données",
-        "bullets": [
-          "Alignement précis sur vos objectifs et vos utilisateurs cibles",
-          "Modélisation de la base de données et des flux essentiels",
-          "Validation conjointe du périmètre pour éviter tout flou",
-          "Ouverture de votre canal direct Slack ou WhatsApp"
-        ]
-      },
-      {
-        "timing": "Jours 3 — 11",
-        "title": "Sprint d'Ingénierie & Assemblage Continu",
-        "deliverable": "Version Fonctionnelle & Démo Intermédiaire",
-        "bullets": [
-          "Développement soigné de l'interface et de la logique métier",
-          "Intégration fluide de Stripe et de vos outils externes",
-          "Batterie de tests automatisés pour éviter toute régression",
-          "Lien de prévisualisation actif pour tester au fil de l'eau"
-        ]
-      },
-      {
-        "timing": "Jours 12 — 14",
-        "title": "Mise en Ligne, Prise en Main & Suivi",
-        "deliverable": "Plateforme en Ligne + 30 Jours d'Assistance",
-        "bullets": [
-          "Vérifications complètes de fluidité, sécurité et responsive",
-          "Transfert intégral du code source sur votre propre GitHub",
-          "Visite guidée personnalisée en vidéo (Loom) de l'architecture",
-          "Garantie 30 jours : nous restons à vos côtés après la mise en ligne"
-        ]
-      }
-    ]
-  },
-  "pricing": {
-    "label": "Forfaits transparents",
-    "title": "Des forfaits simples,",
-    "titleHighlight": "zéro mauvaise surprise.",
-    "description": "Chaque formule comprend le cadrage complet, le développement soigné, la cession du code sur votre compte et un mois d'assistance sereine.",
-    "recommended": "Recommandé",
-    "tierDetailLink": "Voir le détail du forfait →",
-    "nextjsLink": "Applications web Next.js & TypeScript →",
-    "shopifyLink": "Boutique Shopify D2C sur-mesure (dès 4 900 € HT) →",
-    "estimatorLink": "Estimer votre budget & délai en 30 secondes →",
-    "tiers": [
-      {
-        "name": "Sprint Launch",
-        "tagline": "Votre première version en ligne, prête pour vos premiers clients",
-        "price": "Dès 6 900 €",
-        "period": "forfait ferme après cadrage • 14 jours ouvrés",
-        "popular": false,
-        "features": [
-          "Application web fluide, rapide et responsive sur mobile",
-          "Comptes utilisateurs et authentification sécurisée",
-          "Paiements Stripe configurés (abonnements ou achats uniques)",
-          "Connexion avec vos outils métiers et services essentiels",
-          "Code 100% à vous sur votre propre compte GitHub",
-          "30 jours d'assistance et garantie corrective inclus"
-        ],
-        "cta": "Choisir le sprint 14j"
-      },
-      {
-        "name": "Sprint Scale",
-        "tagline": "Pour les plateformes multi-rôles et flux métier avancés",
-        "price": "Dès 13 900 €",
-        "period": "forfait ferme après cadrage • 30 jours ouvrés",
-        "popular": true,
-        "features": [
-          "Tout le contenu du Sprint Launch, augmenté de :",
-          "Espaces multi-rôles (ex: acheteur, vendeur, administrateur)",
-          "Calculs automatisés et traitement intelligent des données",
-          "Notifications en temps réel et flux d'automatisation",
-          "Tests rigoureux pour garantir une stabilité irréprochable",
-          "Visite guidée en vidéo (Loom) et documentation complète"
-        ],
-        "cta": "Choisir le sprint 30j"
-      },
-      {
-        "name": "Régie d'Immersion",
-        "tagline": "Un ingénieur senior intégré directement à vos côtés",
-        "price": "Dès 5 500 €",
-        "period": "/ mois • flexibilité sans engagement",
-        "popular": false,
-        "features": [
-          "Ingénieur senior dédié (1 à 3 profils selon vos besoins)",
-          "Collaboration directe dans votre Slack et vos rituels",
-          "Sortie rapide de nouvelles fonctionnalités au quotidien",
-          "Semaine d'essai de 5 jours pour tester la collaboration",
-          "Ajustement libre du volume chaque mois selon vos priorités"
-        ],
-        "cta": "Échanger sur une squad"
+        "artifact": "Code sur votre GitHub",
+        "title": "Mise en production",
+        "desc": "On sécurise, on teste et on déploie. Tout le code source est livré sur votre dépôt GitHub."
       }
     ],
-    "enterprise": {
-      "eyebrow": "Sur devis // Grands Comptes, Systèmes Critiques & Appels d’Offres",
-      "title": "Architecture Sur-Mesure & Programme Multi-Sprints",
-      "description": "Pour les projets d’envergure dépassant un sprint standard (refontes métier complètes, moteurs multi-entités, intégrations ERP/SI ou réponses aux appels d’offres) : nous démarrons par une Phase 0 de cadrage d’architecture, puis livrons par jalons fermes de 30 jours en production.",
-      "highlights": [
-        "Phase 0 : Cadrage & Blueprint (5–10j)",
-        "Livraison par jalons fermes de 30j",
-        "Compatible appels d’offres & COMEX"
+    "projectsLabel": "Projets Lonside",
+    "projectsTitle": "Conçus pour tourner en vrai",
+    "allProjectsLink": "Tous les projets",
+    "lonsideProjectBadge": "Projet Lonside",
+    "viewProject": "Voir le projet",
+    "atelierCaption": "Atelier // Lumière de côté",
+    "atelierImageAlt": "Photographie monochrome minimaliste de l’atelier Lonside éclairé par une lumière latérale",
+    "atelierPoints": [
+      "Un seul interlocuteur technique, du diagnostic à la mise en ligne",
+      "Un prix fixe écrit avant la première ligne de code",
+      "Tout le code source livré sur votre dépôt GitHub"
+    ],
+    "stepPreviews": {
+      "s1Rows": [
+        "Accès & RLS",
+        "Webhooks paiement",
+        "Tests critiques"
       ],
-      "cta": "Discuter d’un projet complexe"
+      "s2Header": "PLAN SPRINT",
+      "s2Deducted": "Diagnostic déduit",
+      "s3Branch": "github.com/vous · main",
+      "s3Status": "EN PROD"
     }
-  },
-  "faq": {
-    "label": "Réponses sans détour",
-    "title": "Tout ce que vous devez savoir,",
-    "titleHighlight": "en toute transparence.",
-    "description": "Une question sur notre garantie, nos méthodes de développement ou notre façon de travailler ? Voici les réponses directes."
   },
   "contact": {
-    "label": "Parlons de votre projet",
-    "title": "Démarrons votre prochain",
-    "titleHighlight": "produit ensemble.",
-    "description": "Que vous ayez un cahier des charges précis ou une idée à structurer, échangeons en direct avec un Lead Architecte.",
+    "label": "Contact",
+    "title": "Parlons-en.",
+    "description": "15 minutes en visio ou un message court. Réponse directe sous 24 h ouvrées.",
     "scopingCall": {
-      "title": "Échange de cadrage (15 min)",
-      "host": "Direct avec Kevin T. (Fondateur & Lead Architecte)",
-      "desc": "15 minutes pour évaluer la faisabilité technique de votre projet, définir le format idéal (Launch ou Scale) et sceller votre date cible.",
-      "cta": "Choisir un créneau sur l'agenda →",
-      "benefit1": "Échange direct et sans pression commerciale",
-      "benefit2": "Conseils techniques actionnables dès le premier échange"
+      "title": "Appel de 15 minutes",
+      "desc": "On regarde votre prototype ou votre système et on confirme le bon diagnostic.",
+      "cta": "Choisir un créneau"
+    },
+    "subjectDays": "{days} j",
+    "subjects": {
+      "diagnostic-prototype": "Diagnostic prototype ({price} HT)",
+      "diagnostic-ia": "Diagnostic IA ({price} HT)",
+      "launch": "Projet sans prototype existant",
+      "embarque": "Ingénieur IA dans notre équipe",
+      "general": "Autre question"
+    },
+    "subjectHints": {
+      "diagnostic-prototype": "{price} HT · {days} jours ouvrés · Déduit du sprint, remboursé si le rapport ne vous apprend rien.",
+      "diagnostic-ia": "{price} HT · {days} jours ouvrés · Déduit du sprint · Architecture, chiffrage et coût mensuel estimé.",
+      "launch": "Nous cadrons d'abord le périmètre et le budget en 15 min avant de vous proposer un plan ferme.",
+      "embarque": "Intervention ciblée aux côtés de votre équipe technique, sur un périmètre et un rythme définis par écrit.",
+      "general": "Réponse directe par l'ingénieur qui suit votre dossier, sous 24 h ouvrées."
     },
     "form": {
-      "title": "Ou transmettez votre besoin par écrit",
-      "nameLabel": "Nom ou entreprise *",
-      "namePlaceholder": "ex: Sarah Connor / Cyberdyne",
-      "emailLabel": "Email professionnel *",
-      "emailPlaceholder": "sarah@cyberdyne.com",
-      "projectLabel": "Description du projet & échéance cible *",
-      "projectPlaceholder": "Décrivez votre produit en quelques lignes (utilisateurs cibles, fonctionnalités clés, date de lancement souhaitée...)",
-      "submit": "Transmettre ma demande",
+      "subjectLabel": "Sujet",
+      "nameLabel": "Nom *",
+      "namePlaceholder": "Votre nom",
+      "emailLabel": "E-mail *",
+      "emailPlaceholder": "vous@entreprise.fr",
+      "companyLabel": "Entreprise",
+      "companyPlaceholder": "Nom de votre entreprise",
+      "contextLabel": "Lien vers le prototype ou description du système",
+      "contextPlaceholder": "URL du prototype, outil utilisé (Lovable, Bubble…) ou stack existante",
+      "messageLabel": "Message *",
+      "messagePlaceholder": "Expliquez votre contexte et ce que vous souhaitez mettre en production.",
+      "gdprLabel": "J'accepte que Lonside traite ces informations uniquement pour répondre à ma demande, conformément à la",
+      "privacyLink": "politique de confidentialité",
+      "submit": "Envoyer",
       "submitting": "Envoi en cours...",
-      "sentTitle": "Demande bien reçue.",
-      "sentDesc": "Un Lead Architecte étudie votre brief et vous répondra sous 24h ouvrées avec un premier avis technique.",
+      "sentTitle": "Message reçu.",
+      "sentDesc": "Nous étudions votre demande et vous répondons sous 24 h ouvrées.",
       "sendAnother": "Envoyer un autre message",
-      "validationError": "Veuillez renseigner correctement tous les champs obligatoires.",
-      "networkError": "Une erreur réseau est survenue. Veuillez réessayer ou nous écrire à {email}.",
-      "defaultSubject": "Demande de cadrage d'ingénierie (Studio Lonside)"
+      "validationError": "Veuillez renseigner votre nom, votre e-mail et votre message.",
+      "gdprError": "Veuillez cocher la case de consentement avant d'envoyer.",
+      "networkError": "Une erreur réseau est survenue. Réessayez ou écrivez à {email}."
     }
   },
-  "dossier": {
-    "days": "jours",
-    "liveSite": "Site en ligne",
-    "visitLiveSite": "Visiter le site en ligne",
-    "visitClientSite": "Visiter le site client",
-    "close": "Fermer le dossier",
-    "keyResults": "Résultats obtenus",
-    "contextNeed": "Le contexte & le besoin",
-    "whatWeDelivered": "Ce que nous avons livré",
-    "clientFeedback": "Retour du client",
-    "privatePlatform": "Plateforme privée",
-    "discussSimilar": "Échanger sur votre projet",
-    "fullDossier": "Dossier complet",
-    "dialogAria": "Dossier {client}"
-  },
   "footer": {
-    "tagline": "Studio de développement web & produits digitaux. Livraison dès 14 jours, 100% de cession de code source sur votre propre compte GitHub.",
+    "tagline": "Lonside — Atelier de développement sur mesure.",
     "navigation": "Navigation",
-    "commitment": "• Engagement",
-    "projects": "• Réalisations",
-    "philosophy": "• Philosophie",
-    "method": "• Méthode",
-    "pricing": "• Tarifs",
-    "faq": "• F.A.Q.",
-    "contact": "• Contact",
+    "prototype": "Prototype",
+    "ia": "Projet IA",
+    "commitment": "Engagement",
+    "projects": "Projets",
+    "philosophy": "Philosophie",
+    "method": "Méthode",
+    "faq": "F.A.Q.",
+    "contact": "Contact",
     "directAccess": "Accès direct",
-    "responseDelay": "Réponse directe par un lead architecte sous 24h ouvrées.",
+    "responseDelay": "Réponse sous 24 h ouvrées.",
     "legalNotice": "Mentions légales",
     "privacyPolicy": "Confidentialité",
     "termsOfService": "CGV",
     "copyright": "Tous droits réservés.",
-    "about": "• À propos",
-    "estimator": "• Simulateur",
-    "capabilities": "Expertises",
-    "mvpSprint": "Sprint MVP 14 jours",
-    "nextjsApps": "Apps Web Next.js",
-    "saasPlatforms": "Plateformes SaaS",
-    "seniorSquad": "Régie Tech Senior",
-    "shopifyStores": "Boutiques Shopify",
+    "about": "À propos",
     "cookies": "Cookies",
     "headquartersLine": "{locality} ({postalCode}), France · SIRET {siret}",
     "socialAria": {
@@ -395,7 +306,7 @@
     },
     "cookies": {
       "title": "Charte d'utilisation des cookies",
-      "buttonLabel": "Modifier mes préférences de cookies",
+      "buttonLabel": "Gérer mes cookies",
       "sections": [
         {
           "title": "Principe de transparence",
@@ -411,10 +322,10 @@
   "cookieConsent": {
     "title": "Gestion des cookies",
     "description": "Nous respectons votre vie privée. Seuls les traceurs techniques nécessaires au fonctionnement sont actifs par défaut. Vous pouvez choisir d'activer la mesure d'audience anonymisée.",
-    "acceptAll": "Tout accepter",
-    "declineAll": "Tout refuser",
+    "acceptAll": "Accepter",
+    "declineAll": "Refuser",
     "customize": "Personnaliser",
-    "save": "Enregistrer mes choix",
+    "save": "Enregistrer",
     "essentialTitle": "Strictement nécessaires",
     "essentialDesc": "Indispensables au fonctionnement du site (session, sécurité, langue). Ne peuvent pas être désactivés.",
     "analyticsTitle": "Mesure d'audience anonyme",
@@ -431,116 +342,29 @@
   "legalCookies": {
     "boxTitle": "Préférences de consentement",
     "boxDescription": "Vous pouvez mettre à jour vos choix de confidentialité à tout moment.",
-    "fallbackButton": "Modifier mes préférences"
+    "fallbackButton": "Gérer mes cookies"
   },
   "about": {
-    "metaTitle": "À Propos de Lonside Studio — Ingénierie Logicielle Indépendante (Bordeaux)",
-    "metaDescription": "Découvrez Lonside Studio (Lonside Corp., SIRET 999 912 173 00013, Bouliac / Bordeaux). Studio indépendant d’ingénierie logicielle Next.js & SaaS au forfait ferme.",
-    "schemaName": "À Propos de Lonside Studio",
+    "metaTitle": "À propos — Lonside Studio",
+    "metaDescription": "Lonside Studio : un atelier indépendant de mise en production logicielle et d'intégration IA, piloté par un ingénieur senior et facturé en CAE.",
+    "schemaName": "À propos de Lonside",
     "breadcrumbLabel": "À propos",
-    "eyebrow": "Studio Indépendant d’Ingénierie",
-    "h1Prefix": "L’ingénierie logicielle,",
-    "h1Highlight": "sans aucun intermédiaire.",
-    "intro": "Établi à Bouliac (métropole de Bordeaux, France), Lonside Studio conçoit et déploie des applications web et plateformes SaaS en production pour les fondateurs et équipes exigeantes en France et à l’international — au forfait scellé, à délai contractuel et avec cession intégrale du code source.",
-    "leadershipLabel": "Direction Technique",
-    "leadershipTitle": "{founder} — Fondateur & Lead Architect",
-    "leadershipBio": "Chaque plateforme livrée par Lonside est architecturée, développée et revue directement à niveau Lead Architect. Nous limitons volontairement le nombre de sprints simultanés pour garantir zéro sous-traitance, zéro couche commerciale et une exécution irréprochable.",
-    "legalLabel": "Identité Légale Vérifiée",
-    "siretLabel": "SIRET",
-    "sirenLabel": "SIREN",
-    "officeLabel": "Siège",
+    "eyebrow": "À propos",
+    "h1": "Un atelier porté par un ingénieur senior.",
+    "intro": "Lonside est un studio de développement sur mesure dédié au passage en production : sécuriser ce qui tourne en démo et brancher l'IA sur des systèmes existants.",
+    "networkTitle": "Le réseau",
+    "networkText": "Des développeurs indépendants de confiance, choisis projet par projet, sous contrat de confidentialité et de cession de droits.",
+    "networkDetail": "Un seul interlocuteur technique pilote votre projet de bout en bout. Quand le périmètre demande un renfort ciblé (interface, intégration, tests), nous mobilisons des développeurs avec lesquels nous travaillons déjà, sous le même niveau d'exigence.",
+    "structureTitle": "La structure",
+    "structureConfigured": "Lonside facture via {caeName}, coopérative d'activité et d'emploi.",
+    "structureUnconfigured": "Lonside facture via une coopérative d'activité et d'emploi (CAE). Les informations complètes de la coopérative seront publiées ici dès finalisation.",
     "emailLabel": "Email",
-    "standardsTitle": "Nos standards d’ingénierie non-négociables",
-    "standards": [
-      {
-        "num": "01",
-        "title": "Délai contractuel & forfait fixe",
-        "desc": "Le périmètre est verrouillé avant la première ligne de code. Le budget ne bouge jamais et tout retard imputable au studio déclenche 10 % de pénalité par 48 h."
-      },
-      {
-        "num": "02",
-        "title": "Cession 100 % sur votre GitHub",
-        "desc": "Chaque commit, schéma SQL et composant d’interface est poussé dès le premier jour sur votre propre dépôt GitHub privé. Zéro dépendance."
-      },
-      {
-        "num": "03",
-        "title": "Sécurité, SEO & Core Web Vitals",
-        "desc": "TypeScript strict, PostgreSQL RLS, en-têtes CSP/HSTS, télémétrie RGPD et SEO technique intégrés nativement dans chaque livraison."
-      }
-    ],
-    "ctaTitle": "Échangez directement avec le Lead Architect",
-    "ctaDescription": "15 minutes pour cadrer l’architecture de votre produit, valider le délai et confirmer le forfait ferme.",
-    "ctaCaseStudies": "Études de cas"
-  },
-  "estimation": {
-    "metaTitle": "Simulateur de Prix & Délai MVP / Application Web — Lonside Studio",
-    "metaDescription": "Estimez le forfait ferme après cadrage (dès 4 900 € à 13 900 €+ HT ou sur devis) et le délai garanti (14 à 30 jours) de votre MVP SaaS, app Next.js ou boutique Shopify.",
-    "schemaName": "Simulateur de Périmètre & Forfait Lonside",
-    "breadcrumbLabel": "Estimation",
-    "eyebrow": "Simulateur de Périmètre & Forfait",
-    "h1Prefix": "Estimez votre sprint,",
-    "h1Highlight": "en 30 secondes.",
-    "intro": "Sélectionnez votre type de produit et les briques techniques nécessaires pour identifier le forfait ferme Lonside et le délai garanti adaptés.",
-    "step1Label": "01 // Sélectionnez votre objectif principal",
-    "step2Label": "02 // Briques techniques souhaitées",
-    "recommendedLabel": "Format recommandé",
-    "deliveryLabel": "Délai",
-    "warrantyLabel": "Garantie",
-    "ipLabel": "Propriété code",
-    "ipValue": "100 % GitHub",
-    "lockScopeCta": "Valider ce périmètre (15 min)",
-    "writtenBriefCta": "Envoyer mon brief écrit",
-    "projectOptions": {
-      "mvp": {
-        "title": "MVP SaaS / Première V1",
-        "subtitle": "Lancer vite et encaisser les premiers clients"
-      },
-      "webapp": {
-        "title": "Application Web Next.js",
-        "subtitle": "Portail client, marketplace ou outil métier"
-      },
-      "saas": {
-        "title": "Plateforme SaaS Multi-Rôles",
-        "subtitle": "Workflows avancés, data & multi-tenancy"
-      },
-      "squad": {
-        "title": "Régie Tech Senior",
-        "subtitle": "Renfort senior continu sur votre roadmap"
-      }
-    },
-    "moduleOptions": {
-      "auth": "Authentification & rôles sécurisés (RLS)",
-      "stripe": "Paiements & abonnements Stripe",
-      "api": "API tierces, webhooks & automatisations IA",
-      "seo": "SEO multi-langue & télémétrie PostHog"
-    },
-    "recommendations": {
-      "launch": {
-        "tier": "Sprint Launch",
-        "price": "Dès 6 900 € HT (Forfait ferme après cadrage)",
-        "timeline": "14 jours ouvrés garantis",
-        "warranty": "Garantie corrective 30 jours",
-        "summary": "Application web ou MVP SaaS complet en production avec authentification, Stripe, SEO technique et 100 % du code sur votre GitHub privé."
-      },
-      "scale": {
-        "tier": "Sprint Scale",
-        "price": "Dès 13 900 € HT (Forfait ferme après cadrage)",
-        "timeline": "30 jours ouvrés (2 jalons)",
-        "warranty": "Garantie corrective 45 jours",
-        "summary": "Plateforme multi-rôles, PostgreSQL RLS multi-tenant, moteurs métier & API temps réel, tests automatisés et cession 100 % GitHub."
-      },
-      "squad": {
-        "tier": "Régie d’Immersion",
-        "price": "Dès 5 500 € HT / mois",
-        "timeline": "Démarrage sous 5 jours ouvrés",
-        "warranty": "Allocation mensuelle flexible",
-        "summary": "Un Lead Architect / ingénieur senior intégré directement dans votre Slack et GitHub pour accélérer votre roadmap."
-      }
-    }
+    "heroImageAlt": "Photographie monochrome minimaliste de l’atelier Lonside sous une lumière latérale",
+    "heroImageCaption": "Atelier // Lumière de côté"
   },
   "portfolio": {
-    "hubMetaTitle": "Études de Cas & Produits Livrés — Lonside Studio",
-    "hubMetaDescription": "Applications web, plateformes SaaS et moteurs temps réel livrés en production par Lonside Studio en sprints fermes de 14 à 35 jours avec cession totale du code.",
+    "hubMetaTitle": "Projets & Produits en Production — Lonside Studio",
+    "hubMetaDescription": "Applications web, plateformes SaaS et systèmes métier livrés en production par Lonside Studio : architecture fiable, tests et cession du code sur GitHub.",
     "breadcrumbLabel": "Études de cas",
     "eyebrow": "Dossiers d’Ingénierie",
     "h1Prefix": "Études de cas en production,",
@@ -555,7 +379,7 @@
       "fallbackTitle": "{client} — Étude de cas {industry}",
       "allDossiers": "Tous les dossiers",
       "shippedInDays": "Livré en {days} jours",
-      "proprietaryBadge": "Produit Propriétaire Lonside",
+      "proprietaryBadge": "Projet Lonside",
       "visitLive": "Visiter la plateforme",
       "buildSimilar": "Concevoir un produit similaire",
       "videoHeading": "Démo Produit & Visite d’Architecture",
@@ -598,504 +422,75 @@
       "otherDossiersTitle": "Autres dossiers d’ingénierie"
     }
   },
-  "services": {
-    "ui": {
-      "estimateLink": "Estimer mon périmètre →",
-      "fixedInvestmentLabel": "Forfait Transparent",
-      "timelineLabel": "Délai Engagé",
-      "warrantyLabel": "Garantie",
-      "simulateCta": "Simuler périmètre & budget",
-      "idealForHeading": "Conçu spécifiquement pour",
-      "comparisonTitle": "Studio Lonside face aux alternatives",
-      "comparisonHeaders": {
-        "criterion": "Critère",
-        "lonside": "Lonside Studio",
-        "freelance": "Freelance isolé",
-        "traditional": "ESN / Prestataire classique"
-      },
-      "proofTitle": "Preuves livrées en production",
-      "allDossiers": "Tous les dossiers →",
-      "readArchDossier": "Lire le dossier d’architecture →",
-      "faqTitle": "Questions fréquentes",
-      "otherCapabilities": "Autres expertises du studio Lonside"
-    },
-    "items": {
-      "sprint-mvp-14-jours": {
-        "metaTitle": "Sprint MVP 14 Jours au Forfait Fixe — Lonside Studio",
-        "metaDescription": "Lancez votre MVP SaaS ou application web en production dès 14 jours ouvrés. Forfait ferme après cadrage dès 6 900 € HT, 100 % du code sur votre GitHub, garantie 30 jours.",
-        "eyebrow": "Sprint Launch // 14 Jours Ouvrés",
-        "h1": "Votre MVP SaaS en production,",
-        "h1Muted": "livré en 14 jours fermes.",
-        "intro": "Passez d’une idée validée à une application web réelle, sécurisée et prête à encaisser vos premiers clients Stripe en deux semaines. Zéro intermédiaire, zéro dépassement budgétaire, propriété intellectuelle intégrale dès le premier commit.",
-        "priceLabel": "Dès 6 900 € HT",
-        "timelineLabel": "14 jours ouvrés garantis",
-        "warrantyLabel": "30 jours de garantie corrective",
-        "idealFor": [
-          "Fondateurs qui veulent valider un marché avec un vrai produit, pas une maquette jetable",
-          "Startups pré-seed / seed préparant une démo investisseurs ou leurs 50 premiers clients payants",
-          "PME lançant un portail client ou un outil métier sans subir 6 mois de cycle classique"
-        ],
-        "deliverablesTitle": "Ce qui est livré clé en main en 14 jours",
-        "deliverables": [
-          {
-            "title": "Application web full-stack responsive",
-            "desc": "Interface Haute Horlogerie mobile-first en Next.js 16 + TypeScript strict, optimisée Core Web Vitals et SEO technique dès le premier jour."
-          },
-          {
-            "title": "Authentification, sessions & base de données sécurisée",
-            "desc": "Schéma PostgreSQL / Supabase avec politiques Row Level Security (RLS), gestion des comptes et cloisonnement strict des données utilisateurs."
-          },
-          {
-            "title": "Monétisation Stripe & emails transactionnels",
-            "desc": "Checkout Stripe, abonnements récurrents, portail de facturation client et emails automatisés Resend prêts à encaisser dès la mise en ligne."
-          },
-          {
-            "title": "Cession 100 % GitHub & Pack Handover",
-            "desc": "Tout le code est poussé directement sur votre dépôt privé GitHub avec documentation technique, variables chiffrées et visite guidée vidéo."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Délai de mise en production",
-            "lonside": "14 jours ouvrés contractuels",
-            "freelance": "4 à 10 semaines aléatoires",
-            "traditional": "3 à 6 mois (cycles lourds)"
-          },
-          {
-            "criterion": "Budget",
-            "lonside": "Dès 6 900 € HT ferme après cadrage",
-            "freelance": "TJM variable, risque de dérive",
-            "traditional": "25 000 € à 60 000 €+ HT"
-          },
-          {
-            "criterion": "Propriété du code source",
-            "lonside": "100 % sur votre GitHub dès J1",
-            "freelance": "Souvent livré en fin de mission",
-            "traditional": "Dépendance fréquente ou clauses lourdes"
-          },
-          {
-            "criterion": "Interlocuteur technique",
-            "lonside": "Directement le Lead Architect",
-            "freelance": "Profil parfois mono-compétence",
-            "traditional": "Commerciaux & chefs de projet intermédiaires"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Est-ce vraiment possible de livrer un MVP solide en 14 jours sans dette technique ?",
-            "a": "Oui, parce que nous ne perdons aucun jour en réunions inutiles ni en réinvention de brique standard. Notre socle Next.js 16 / TypeScript / PostgreSQL / Stripe est industrialisé, ce qui concentre 100 % du sprint sur votre logique métier différenciante."
-          },
-          {
-            "q": "Que se passe-t-il si le studio accuse du retard sur la date scellée ?",
-            "a": "Nos délais sont contractuels : une pénalité de 10 % est déduite par tranche de 48 heures de retard imputable au studio. En pratique, le cadrage amont verrouille le périmètre pour livrer à l’heure."
-          },
-          {
-            "q": "Pourrai-je faire évoluer le MVP avec mon propre développeur après le sprint ?",
-            "a": "Absolument. Le dépôt GitHub vous appartient à 100 %, sans framework propriétaire. N’importe quel ingénieur TypeScript / React senior peut reprendre la base de code en moins d’une heure grâce au Pack Handover."
-          }
-        ]
-      },
-      "application-web-nextjs": {
-        "metaTitle": "Développement Application Web Next.js & TypeScript — Lonside Studio",
-        "metaDescription": "Studio indépendant spécialisé Next.js 16, React et TypeScript. Applications web sur-mesure ultra-rapides, Core Web Vitals > 95, SEO technique et 100 % du code à vous.",
-        "eyebrow": "Ingénierie Frontend & Full-Stack // Next.js 16",
-        "h1": "Applications web Next.js,",
-        "h1Muted": "taillées pour la vitesse.",
-        "intro": "Nous concevons et développons des applications web sur-mesure sur Next.js 16 (App Router, Server Components, TypeScript strict). Des interfaces instantanées, parfaitement indexables par Google et maintenables par toute équipe d’ingénierie senior.",
-        "priceLabel": "Dès 6 900 € HT",
-        "timelineLabel": "14 à 30 jours ouvrés",
-        "warrantyLabel": "Score Lighthouse & SLA inclus",
-        "idealFor": [
-          "Entreprises dont le produit web doit performer autant en acquisition SEO qu’en fluidité applicative",
-          "Équipes souhaitant migrer un frontend lent ou une stack vieillissante vers Next.js 16 & TypeScript",
-          "Portails clients, marketplaces, simulateurs financiers et plateformes métier à fort trafic"
-        ],
-        "deliverablesTitle": "Standards d’ingénierie Next.js Lonside",
-        "deliverables": [
-          {
-            "title": "Architecture App Router, SSR & SSG hybride",
-            "desc": "Découpage chirurgical entre Server Components et interactivité client pour des temps de réponse sous les 120 ms et un HTML 100 % crawlable."
-          },
-          {
-            "title": "TypeScript strict & validation bout en bout",
-            "desc": "Contrats de données typés de la base PostgreSQL jusqu’aux formulaires Zod, réduisant drastiquement les régressions en production."
-          },
-          {
-            "title": "SEO technique, i18n & données structurées natifs",
-            "desc": "Canoniques propres, hreflang multi-langues, Schema.org JSON-LD, sitemaps dynamiques et Core Web Vitals au sommet dès le déploiement."
-          },
-          {
-            "title": "Sécurité HTTP & observabilité production",
-            "desc": "En-têtes CSP, HSTS, rate limiting sur les routes API, télémétrie PostHog conforme RGPD et suite de tests automatisés."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Performance mobile (LCP)",
-            "lonside": "Architecture RSC / Edge optimisée",
-            "freelance": "Souvent SPA lourde côté client",
-            "traditional": "Surcouches lourdes et plugins empilés"
-          },
-          {
-            "criterion": "Qualité du code TypeScript",
-            "lonside": "Mode strict + CI + revue Lead Architect",
-            "freelance": "Dépend fortement de l’individu",
-            "traditional": "Hétérogène selon les profils juniors assignés"
-          },
-          {
-            "criterion": "SEO & Indexation Google",
-            "lonside": "Intégré dès l’architecture (SSG/SSR)",
-            "freelance": "Souvent ajouté après coup",
-            "traditional": "Facturé en prestation SEO séparée"
-          },
-          {
-            "criterion": "Livraison & prévisibilité",
-            "lonside": "Sprints fermes de 14 à 30 jours",
-            "freelance": "Planning glissant",
-            "traditional": "Cycles trimestriels coûteux"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Pourquoi Lonside choisit Next.js 16 et TypeScript comme socle principal ?",
-            "a": "Next.js réunit le meilleur du rendu serveur (SEO, vitesse de premier affichage, sécurité des appels API) et de l’interactivité React moderne, tout en constituant le standard le plus facile à recruter et maintenir sur la durée."
-          },
-          {
-            "q": "Pouvez-vous reprendre ou migrer une application existante vers Next.js ?",
-            "a": "Oui. Nous réalisons des refontes progressives ou complètes (depuis SPA React, PHP/WordPress, no-code ou legacy) en sécurisant vos redirections 301 SEO et votre base de données."
-          },
-          {
-            "q": "L’hébergement est-il verrouillé chez Lonside ?",
-            "a": "Jamais. Nous déployons directement sur votre propre compte Vercel, AWS, Scaleway ou infrastructure Docker selon vos contraintes de souveraineté."
-          }
-        ]
-      },
-      "plateforme-saas-sur-mesure": {
-        "metaTitle": "Développement Plateforme SaaS Sur-Mesure (30 Jours) — Lonside Studio",
-        "metaDescription": "Plateformes SaaS B2B multi-rôles, portails multi-tenants, moteurs temps réel et Stripe livrés en 30 jours au forfait ferme après cadrage dès 13 900 € HT (ou multi-sprints).",
-        "eyebrow": "Sprint Scale // 30 Jours Ouvrés",
-        "h1": "Plateformes SaaS B2B,",
-        "h1Muted": "architecturées pour scaler.",
-        "intro": "Pour les produits ambitieux qui dépassent le simple MVP : portails multi-rôles (Admin, Client, Opérateur), isolation multi-tenant stricte, moteurs de calcul métier, synchronisation API temps réel et facturation automatisée, livrés en 30 jours ouvrés.",
-        "priceLabel": "Dès 13 900 € HT",
-        "timelineLabel": "30 jours ouvrés (2 jalons)",
-        "warrantyLabel": "45 jours de garantie corrective",
-        "idealFor": [
-          "Fondateurs B2B bâtissant un SaaS vertical (PropTech, Supply Chain, Mobilité, EventTech, FinTech)",
-          "Entreprises remplaçant des workflows Excel / no-code saturés par une plateforme propriétaire robuste",
-          "Équipes exigeant multi-tenancy étanche, rôles granulaires, webhooks temps réel et tests automatisés"
-        ],
-        "deliverablesTitle": "Architecture complète du Sprint Scale (30 jours)",
-        "deliverables": [
-          {
-            "title": "Multi-tenancy étanche & contrôle d’accès (RBAC)",
-            "desc": "Cloisonnement hermétique des organisations clientes via PostgreSQL RLS, rôles granulaires (Admin, Manager, Client) et journaux d’audit."
-          },
-          {
-            "title": "Moteurs métier, synchronisation API & tâches de fond",
-            "desc": "Pipelines de calcul prédictif, dispatch géospatial, webhooks idempotents, files de jobs asynchrones et notifications temps réel."
-          },
-          {
-            "title": "Facturation B2B Stripe & conformité documentaire",
-            "desc": "Plans par paliers, facturation consolidée, Stripe Connect ou signature électronique certifiée eIDAS intégrée au parcours."
-          },
-          {
-            "title": "Suite de tests automatisés & documentation complète",
-            "desc": "Tests unitaires et d’intégration sur les flux critiques, schémas d’architecture et passation vidéo complète sur votre dépôt GitHub."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Isolation sécurité multi-tenant",
-            "lonside": "PostgreSQL RLS + RBAC natifs",
-            "freelance": "Souvent filtrage applicatif fragile",
-            "traditional": "Long à spécifier et auditer"
-          },
-          {
-            "criterion": "Coût total d’une V1 complète",
-            "lonside": "Dès 13 900 € HT ferme (ou multi-sprints)",
-            "freelance": "20 000 € à 40 000 € étalés",
-            "traditional": "60 000 € à 150 000 € HT"
-          },
-          {
-            "criterion": "Tests & maintenabilité",
-            "lonside": "Tests automatisés + Pack Handover",
-            "freelance": "Rarement couverts par défaut",
-            "traditional": "Souvent coupés en fin de budget"
-          },
-          {
-            "criterion": "Garantie post-lancement",
-            "lonside": "45 jours de garantie corrective incluse",
-            "freelance": "Facturation au temps passé",
-            "traditional": "Contrat TMA mensuel obligatoire"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Comment est découpé un Sprint Scale de 30 jours ?",
-            "a": "Le sprint s’articule en deux jalons clairs : Jalon 1 (J1–J15) sur l’architecture de données, l’authentification multi-rôles et le cœur métier ; Jalon 2 (J16–J30) sur les automatisations, intégrations tierces, paiements, tests et mise en production."
-          },
-          {
-            "q": "Pouvez-vous intégrer des moteurs de calcul Python ou de l’IA prédictive ?",
-            "a": "Oui. Lorsque le métier l’exige (comme sur Michi 道 en prévision des stocks ou Bely en dispatch), nous couplons Next.js à des services PostgreSQL / Python FastAPI rapides et auditables."
-          },
-          {
-            "q": "Quelles preuves concrètes avez-vous sur des plateformes complexes ?",
-            "a": "Consultez nos dossiers d’ingénierie détaillés sur Welqo (PropTech temps réel + eIDAS), Bely (dispatch VTC < 5 ms) et Michi 道 (prévision supply chain omnicanale)."
-          }
-        ]
-      },
-      "regie-tech-senior": {
-        "metaTitle": "Régie Tech Senior & Squad d’Immersion Next.js — Lonside Studio",
-        "metaDescription": "Intégrez un Lead Architect / ingénieur senior full-stack TypeScript & Next.js dans votre Slack et GitHub dès 5 500 €/mois. Zéro délai d’onboarding, sans engagement long terme.",
-        "eyebrow": "Régie d’Immersion // Continuité Produit",
-        "h1": "Un ingénieur senior intégré,",
-        "h1Muted": "opérationnel dès le jour 1.",
-        "intro": "Accélérez votre roadmap produit sans subir 4 mois de recrutement ni le coût caché d’un mauvais profil. Un ingénieur senior Lonside rejoint directement votre Slack, votre Linear et votre GitHub avec un niveau d’exigence d’architecte.",
-        "priceLabel": "Dès 5 500 € HT / mois",
-        "timelineLabel": "Allocation mensuelle flexible",
-        "warrantyLabel": "Sans engagement long terme",
-        "idealFor": [
-          "Startups financées (Seed / Série A) devant accélérer la livraison de features critiques",
-          "Clients post-sprint Launch ou Scale souhaitant itérer chaque semaine sur les retours utilisateurs",
-          "CTO et dirigeants cherchant un renfort senior autonome capable de cadrer, coder et déployer en production"
-        ],
-        "deliverablesTitle": "Comment fonctionne la Régie d’Immersion",
-        "deliverables": [
-          {
-            "title": "Intégration directe dans vos rituels (Slack, GitHub, Linear)",
-            "desc": "Zéro couche de gestion intermédiaire. Pull requests quotidiennes, revues de code rigoureuses et déploiements continus dans votre CI."
-          },
-          {
-            "title": "Autonomie produit & architecture complète",
-            "desc": "Capacité à transformer un besoin business en spécification technique, schéma de données, interface soignée et tests en production."
-          },
-          {
-            "title": "Performance, SEO technique & dette zéro",
-            "desc": "Réduction progressive de votre dette technique, optimisation Core Web Vitals, sécurisation API et instrumentation PostHog."
-          },
-          {
-            "title": "Flexibilité mensuelle transparente",
-            "desc": "Forfait mensuel clair, renouvelable ou ajustable sans préavis punitif, avec transfert continu de connaissance vers votre équipe interne."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Délai de démarrage",
-            "lonside": "Immédiat (sous 5 jours)",
-            "freelance": "2 à 4 semaines de sourcing",
-            "traditional": "3 à 6 mois (recrutement CDI)"
-          },
-          {
-            "criterion": "Séniorité garantie",
-            "lonside": "Profil Lead Architect / Senior vérifié",
-            "freelance": "Qualité très variable",
-            "traditional": "Risque de profil junior placé"
-          },
-          {
-            "criterion": "Coût mensuel chargé",
-            "lonside": "Dès 5 500 € HT / mois",
-            "freelance": "10 000 € à 16 000 € / mois (TJM)",
-            "traditional": "7 500 €–10 000 €/mois + recrutement"
-          },
-          {
-            "criterion": "Engagement contractuel",
-            "lonside": "Mensuel flexible, zéro lock-in",
-            "freelance": "Souvent minimum 3 mois",
-            "traditional": "Contrat long terme / CDI rigide"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Quelle est la différence avec une ESN classique ?",
-            "a": "Aucune sous-traitance, aucun commercial, aucun remplacement par un profil junior en cours de route. Vous travaillez en direct avec l’ingénieur senior qui conçoit et pousse le code sur votre dépôt."
-          },
-          {
-            "q": "Peut-on démarrer la Régie d’Immersion sans avoir fait de Sprint Launch avant ?",
-            "a": "Oui, à condition que votre stack soit alignée (TypeScript, React / Next.js, Node.js, PostgreSQL / Supabase). Nous commençons par un audit rapide de votre dépôt lors de la première semaine."
-          },
-          {
-            "q": "Comment suivez-vous la vélocité chaque semaine ?",
-            "a": "Via vos propres outils (Linear, Jira, GitHub PRs) complétés par un point asynchrone hebdomadaire résumant ce qui est en production et les priorités de la semaine suivante."
-          }
-        ]
-      },
-      "boutique-shopify-sur-mesure": {
-        "metaTitle": "Création Boutique Shopify Sur-Mesure (14 Jours) — Lonside Studio",
-        "metaDescription": "Créez une boutique Shopify D2C haute conversion sur-mesure en 14 jours ouvrés (dès 4 900 € HT ferme après cadrage) : thème Liquid + Tailwind, panier tiroir AJAX et SEO natif.",
-        "eyebrow": "Sprint Shopify D2C // 14 Jours Ouvrés",
-        "h1": "Votre boutique Shopify sur-mesure,",
-        "h1Muted": "taillée pour convertir.",
-        "intro": "Oubliez les templates génériques ralentis par dix applications payantes. Nous concevons et codons votre maison e-commerce D2C sur Shopify en Liquid & Tailwind sur-mesure : identité éditoriale forte, panier tiroir AJAX intelligent, multi-marchés européens et vitesse mobile irréprochable en 14 jours fermes.",
-        "priceLabel": "Dès 4 900 € HT",
-        "timelineLabel": "14 jours ouvrés garantis",
-        "warrantyLabel": "30 jours de garantie corrective",
-        "idealFor": [
-          "Marques D2C (bien-être, cosmétique, nutrition, mode, artisanat premium) lançant ou refondant leur boutique flagship",
-          "E-commerçants qui veulent supprimer l’empilement d’applications payantes mensuelles et accélérer la conversion mobile",
-          "Fondateurs vendant à l’échelle européenne en multi-devises avec catalogue physique, bundles et produits digitaux"
-        ],
-        "deliverablesTitle": "Ce qui est livré clé en main en 14 jours",
-        "deliverables": [
-          {
-            "title": "Thème Shopify sur-mesure (Liquid + Tailwind CSS)",
-            "desc": "Direction artistique éditoriale dédiée à votre marque, sections modulaires éditables dans le Customizer Shopify et zéro surcharge JavaScript inutile."
-          },
-          {
-            "title": "Panier tiroir AJAX & leviers panier moyen (AOV)",
-            "desc": "Tiroir panier fluide sans rechargement, barre de progression dynamique vers la livraison offerte et recommandations produits ajoutables en un clic."
-          },
-          {
-            "title": "Multi-marchés UE, paiements & conformité légale",
-            "desc": "Configuration Shopify Payments, checkout accéléré (Apple Pay, Shop Pay), localisation multi-devises européenne et pages légales / RGPD complètes."
-          },
-          {
-            "title": "SEO e-commerce natif & passation autonome",
-            "desc": "Balisage Schema.org Product, recherche prédictive, filtres instantanés propres, sitemaps optimisés et vidéo Loom de prise en main pour votre équipe."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Design & différenciation",
-            "lonside": "Thème Liquid + Tailwind 100 % sur-mesure",
-            "freelance": "Thème générique légèrement retouché",
-            "traditional": "Cycles longs et budgets de 15 000 € à 40 000 €+"
-          },
-          {
-            "criterion": "Coût mensuel d’apps tierces",
-            "lonside": "Minimal (panier AJAX & upsells codés nativement)",
-            "freelance": "Empilement d’apps payantes (150–400 €/mois)",
-            "traditional": "Surcouches lourdes et maintenance facturée"
-          },
-          {
-            "criterion": "Vitesse mobile & conversion",
-            "lonside": "Optimisée Core Web Vitals & mobile-first",
-            "freelance": "Scripts tiers bloquants sur smartphone",
-            "traditional": "Optimisation facturée en option ultérieure"
-          },
-          {
-            "criterion": "Délai & budget",
-            "lonside": "14 jours ouvrés • Dès 4 900 € HT ferme",
-            "freelance": "Planning glissant et suppléments",
-            "traditional": "2 à 4 mois de tunnel commercial"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Serai-je totalement autonome pour modifier mes produits, prix et textes après la livraison ?",
-            "a": "Oui à 100 %. Toutes nos sections sur-mesure sont reliées au Shopify Theme Editor natif : vous ajoutez des produits, lancez des promotions et modifiez vos bandeaux sans jamais toucher au code."
-          },
-          {
-            "q": "Le code du thème Shopify m’appartient-il intégralement ?",
-            "a": "Absolument. Votre thème est installé sur votre propre boutique Shopify et sauvegardé sur votre dépôt GitHub privé, sans aucune licence propriétaire ni abonnement captif envers Lonside."
-          },
-          {
-            "q": "Pouvez-vous migrer ma boutique existante (WooCommerce, PrestaShop ou ancien thème Shopify) sans perdre mon SEO ?",
-            "a": "Oui. Nous gérons l’import propre de votre catalogue, le mapping des redirections 301 d’URLs et la conservation de vos métadonnées et avis clients."
-          }
-        ]
-      }
-    }
-  },
   "methodPage": {
-    "metaTitle": "Méthode Sprint 14–30 Jours, SLA & Cession GitHub — Lonside Studio",
-    "metaDescription": "Découvrez le protocole d’ingénierie Lonside : sprints fermes dès 14 jours, pénalités de retard contractuelles, 100 % propriété GitHub et comparatif Studio vs Freelance vs ESN.",
-    "breadcrumbLabel": "Méthode & SLA",
-    "eyebrow": "Protocole d’Ingénierie & Garanties",
-    "h1Prefix": "La méthode qui rend la livraison",
-    "h1Highlight": "mathématiquement prévisible.",
-    "intro": "La plupart des projets logiciels dérivent parce que le périmètre reste flou, les intermédiaires se multiplient et le code reste opaque jusqu’à la fin. Notre protocole d’atelier élimine structurellement chaque cause d’échec.",
-    "guaranteesTitle": "Quatre clauses contractuelles écrites noir sur blanc",
-    "guarantees": [
+    "metaTitle": "Méthode : du diagnostic au sprint — Lonside Studio",
+    "metaDescription": "Comment se déroule un diagnostic à prix fixe (3 à 5 jours ouvrés), puis un sprint de mise en production avec cession complète du code sur votre GitHub.",
+    "breadcrumbLabel": "Méthode",
+    "eyebrow": "Méthode",
+    "h1": "D'abord un diagnostic. Ensuite un plan chiffré.",
+    "intro": "Nous ne chiffrons pas à l'aveugle. Chaque mission commence par un diagnostic à prix fixe pour voir le code ou le système réel, puis débouche sur un plan précis et un sprint de mise en production.",
+    "diagnosticEyebrow": "Phase 01",
+    "diagnosticTitle": "Le diagnostic à prix fixe (3 à 5 jours ouvrés)",
+    "diagnosticIntro": "3 jours ouvrés pour un prototype, 5 jours ouvrés pour un projet d'IA sur un système existant. Son prix est déduit si vous continuez avec nous.",
+    "diagnosticSteps": [
       {
         "num": "01",
-        "title": "Pénalités de retard 10 % / 48 h",
-        "desc": "Chaque date de livraison est scellée par SLA. Si le studio accuse un retard imputable à son exécution, une réduction immédiate de 10 % s’applique par tranche de 48 heures."
+        "title": "Lancement et accès sécurisé",
+        "desc": "Point de démarrage de 30 minutes, signature d'un accord de confidentialité, accès en lecture seule au dépôt ou à l'environnement de test."
       },
       {
         "num": "02",
-        "title": "Cession totale sur votre GitHub dès J1",
-        "desc": "Nous poussons chaque commit, migration PostgreSQL et test directement sur votre organisation GitHub privée. Vous ne dépendez jamais d’un outil propriétaire."
+        "title": "Revue technique complète",
+        "desc": "Contrôle de la sécurité, des accès, des données, du paiement, des tests, du déploiement ou de l'intégration dans votre système existant."
       },
       {
         "num": "03",
-        "title": "Sécurité Zero Data Retention (ZDR)",
-        "desc": "Architecture PostgreSQL RLS, en-têtes CSP/HSTS stricts et gouvernance IA Zero Data Retention garantissant que votre code et vos données métier ne fuient jamais."
-      },
-      {
-        "num": "04",
-        "title": "Garantie corrective 30 à 45 jours",
-        "desc": "Après mise en production, toute anomalie vis-à-vis du périmètre validé est corrigée sans frais additionnels, accompagnée d’un Pack Handover complet et vidéo Loom."
+        "title": "Restitution et plan chiffré",
+        "desc": "Livraison d'un rapport priorisé, d'une vidéo d'explication et d'un plan chiffré précis. Vous êtes libre de continuer avec nous ou en interne."
       }
     ],
-    "protocolTitle": "Déroulement jour par jour d’un sprint Lonside",
-    "protocolSteps": [
+    "sprintEyebrow": "Phase 02",
+    "sprintTitle": "Le sprint de mise en production",
+    "sprintIntro": "Proposé uniquement après le diagnostic, sur la base du plan chiffré. Périmètre écrit, prix fixe, livrables vérifiables.",
+    "sprintSteps": [
       {
-        "window": "Jours 1–2",
-        "title": "Cadrage d’architecture & verrouillage du périmètre",
-        "desc": "Validation des parcours critiques, du modèle de données PostgreSQL RLS, des règles métier et des critères d’acceptation. Le forfait et la date de livraison sont définitivement scellés."
+        "num": "01",
+        "title": "Périmètre écrit et dépôt GitHub",
+        "desc": "Validation écrite des corrections, tests et intégrations inclus dans le sprint. Le travail est poussé directement sur votre dépôt GitHub dès le premier jour."
       },
       {
-        "window": "Jours 3–11",
-        "title": "Assemblage continu en production preview",
-        "desc": "Commits quotidiens sur votre dépôt GitHub et prévisualisations live sur URL privée. Vous testez l’application réelle chaque 48 heures au lieu d’attendre la fin du mois."
+        "num": "02",
+        "title": "Sécurisation, tests et prévisualisation",
+        "desc": "Corrections de sécurité, tests automatisés sur les parcours critiques, intégration sur votre infrastructure et points d'avancement réguliers."
       },
       {
-        "window": "Jours 12–14+",
-        "title": "Tests, sécurité HTTP, SEO technique & passation",
-        "desc": "Suite de tests automatisés, audit Core Web Vitals, en-têtes de sécurité, déploiement sur votre infrastructure, documentation d’architecture et passation vidéo complète."
+        "num": "03",
+        "title": "Mise en service et passation",
+        "desc": "Déploiement en production, documentation d'exploitation, variables d'environnement sur vos comptes et vidéo de passation complète."
       }
     ],
-    "scopeChangeTitle": "Gestion des évolutions hors cahier des charges",
-    "scopeChangeIntro": "Un produit vivant génère toujours de nouvelles idées en cours de route. Plutôt que de bloquer ou de facturer à l’aveugle, toute demande ajoutée après le verrouillage du périmètre suit un protocole limpide à deux options :",
+    "scopeChangeTitle": "Gestion des demandes hors périmètre",
+    "scopeChangeIntro": "Si un nouveau besoin apparaît pendant le sprint, nous appliquons une règle simple à deux options :",
     "scopeChangeOptions": [
       {
-        "badge": "Option A // Recommandée — Zéro décalage",
-        "title": "Inscription au Backlog Post-Lancement",
-        "desc": "La demande est documentée et priorisée pour le sprint suivant ou la Régie d’Immersion. Votre date de mise en production initiale et votre forfait scellé restent intacts au centime et au jour près."
+        "badge": "Option A // Sans décalage",
+        "title": "Inscription au backlog après mise en ligne",
+        "desc": "La demande est documentée pour une étape suivante. Le délai et le prix du sprint en cours ne bougent pas."
       },
       {
-        "badge": "Option B // Si critique avant mise en ligne",
-        "title": "Avenant Express chiffré sous 24 heures",
-        "desc": "Si la fonctionnalité est indispensable avant le lancement, nous émettons sous 24 h un mini-avenant écrit précisant le coût fixe additionnel et l’ajustement exact de calendrier, validé conjointement avant développement."
+        "badge": "Option B // Si indispensable avant lancement",
+        "title": "Avenant écrit sous 24 heures",
+        "desc": "Nous transmettons un avenant clair indiquant le coût fixe et le délai supplémentaire, validé par écrit avant tout développement."
       }
     ],
-    "comparisonTitle": "Comparatif chiffré : Studio Indépendant vs Freelance vs ESN",
-    "comparisonHeaders": {
-      "criterion": "Critère décisif",
-      "lonside": "Lonside Studio",
-      "freelance": "Freelance isolé",
-      "esn": "ESN / Prestataire classique"
-    },
-    "comparisonRows": [
-      {
-        "criterion": "Prévisibilité budgétaire",
-        "lonside": "Forfait ferme après cadrage (dès 4 900 € à 13 900 €+ HT ou sur devis multi-sprints)",
-        "freelance": "TJM ouvert, dérive fréquente +30 % à +80 %",
-        "esn": "Devis lourds + avenants de changement"
-      },
-      {
-        "criterion": "Vitesse vers les premiers revenus",
-        "lonside": "14 à 30 jours ouvrés contractuels",
-        "freelance": "1 à 3 mois selon disponibilité",
-        "esn": "4 à 9 mois (cycles de validation)"
-      },
-      {
-        "criterion": "Couverture Design + Produit + Infra",
-        "lonside": "Unifiée par un Lead Architect full-stack",
-        "freelance": "Souvent spécialisé front ou back uniquement",
-        "esn": "Silos multi-équipes et perte de contexte"
-      },
-      {
-        "criterion": "Propriété & portabilité GitHub",
-        "lonside": "100 % sur votre dépôt dès le premier commit",
-        "freelance": "Transfert tardif ou documentation absente",
-        "esn": "Dépendance fréquente pour la maintenance"
-      }
+    "exclusionsLabel": "Ce qui n'est pas inclus par défaut",
+    "exclusions": [
+      "L'hébergement, les licences tierces et la consommation mensuelle des API d'IA restent facturés directement sur vos comptes.",
+      "Les refontes visuelles complètes ou la rédaction marketing ne font pas partie d'un diagnostic technique.",
+      "Un suivi ou une maintenance récurrente peut être proposé après la mise en production, jamais imposé."
     ],
-    "ctaTitle": "Prêt à cadrer votre sprint en 15 minutes ?",
-    "ctaDescription": "Discutez directement avec le Lead Architect pour valider votre architecture et obtenir un forfait ferme.",
-    "ctaEstimator": "Estimer mon sprint"
+    "linkPrototype": "Voir le Diagnostic prototype",
+    "linkIa": "Voir le Diagnostic IA"
   },
   "status": {
     "metaTitle": "Supervision & Télémétrie — Lonside Studio",
@@ -1138,81 +533,14 @@
       "emptyHint": "Cliquez sur « Émettre un Événement » ou naviguez sur le site pour voir les déclenchements."
     }
   },
-  "bordeauxPage": {
-    "metaTitle": "Studio Développement Web, SaaS & Shopify à Bordeaux — Lonside Studio",
-    "metaDescription": "Studio indépendant d’ingénierie logicielle à Bouliac (Bordeaux Métropole, Gironde). Applications Next.js, MVP SaaS et boutiques Shopify livrés dès 14 jours au forfait ferme.",
-    "breadcrumbLabel": "Bordeaux & Nouvelle-Aquitaine",
-    "eyebrow": "Studio Indépendant // Bordeaux Métropole & Nouvelle-Aquitaine",
-    "h1Prefix": "Studio de développement web & SaaS,",
-    "h1Highlight": "ancré à Bordeaux.",
-    "intro": "Établi à Bouliac aux portes de Bordeaux, Lonside Studio accompagne les fondateurs, startups et PME de Gironde et de Nouvelle-Aquitaine pour concevoir et déployer des applications web Next.js, plateformes SaaS et boutiques Shopify sur-mesure en 14 à 30 jours fermes — avec 100 % du code cédé sur votre GitHub.",
-    "kpi1Label": "Ancrage Local",
-    "kpi1Value": "Bouliac · Bordeaux (33)",
-    "kpi2Label": "Sprints Fermes",
-    "kpi2Value": "14 à 30 jours garantis",
-    "kpi3Label": "Propriété Code",
-    "kpi3Value": "100 % sur votre GitHub",
-    "territoryLabel": "Zone d’Intervention",
-    "territoryTitle": "Bordeaux Métropole, Gironde & Nouvelle-Aquitaine",
-    "territoryDesc": "Nous intervenons en rendez-vous de cadrage sur toute la métropole bordelaise (Chartrons, Euratlantique, Mérignac, Pessac, Talence, Bègles, Bouliac) ainsi qu’à distance partout en Nouvelle-Aquitaine, en France et à l’international.",
-    "zones": [
-      "Bordeaux Centre",
-      "Bouliac (33270)",
-      "Euratlantique",
-      "Mérignac",
-      "Pessac",
-      "Talence",
-      "Bègles",
-      "Bassin d’Arcachon",
-      "Gironde (33)",
-      "Nouvelle-Aquitaine"
-    ],
-    "officeCardLabel": "Établissement Principal Vérifié",
-    "officeCardDesc": "Zéro sous-traitance offshore et zéro intermédiaire commercial : chaque produit livré à nos clients bordelais et nationaux est architecturé et codé directement par notre Lead Architect.",
-    "officeAddressLabel": "Implantation",
-    "officeEmailLabel": "Contact direct",
-    "servicesHeading": "Nos expertises livrées au forfait ferme à Bordeaux",
-    "advantagesTitle": "Pourquoi choisir un studio d’ingénierie indépendant en Gironde",
-    "advantages": [
-      {
-        "num": "01",
-        "title": "Forfait scellé & délai contractuel",
-        "desc": "Dès 4 900 € HT (Boutique Shopify 14j), dès 13 900 € HT (Plateforme SaaS 30j) ou sur devis multi-sprints pour les grands comptes : budget scellé après cadrage et pénalité de 10 % par 48 h de retard."
-      },
-      {
-        "num": "02",
-        "title": "Proximité bordelaise, standards internationaux",
-        "desc": "Possibilité d’ateliers de cadrage en présentiel sur Bordeaux Métropole couplée à une exécution asynchrone ultra-rapide sur Slack, Linear et votre dépôt GitHub privé."
-      },
-      {
-        "num": "03",
-        "title": "Zéro captivité technique",
-        "desc": "Contrairement aux prestataires qui verrouillent votre hébergement ou vos licences, 100 % du code source (Next.js, TypeScript, PostgreSQL ou Shopify Liquid) vous appartient dès le jour 1."
-      }
-    ],
-    "proofTitle": "Produits livrés en production",
-    "faqTitle": "Questions fréquentes — Bordeaux & Nouvelle-Aquitaine",
-    "faq": [
-      {
-        "q": "Peut-on organiser un rendez-vous de cadrage en présentiel à Bordeaux ?",
-        "a": "Oui. Après un premier échange de qualification de 15 minutes en visio, nous organisons volontiers les sessions de cadrage produit en présentiel sur Bordeaux Métropole (Bouliac, Bordeaux Centre, Euratlantique, Mérignac ou Pessac)."
-      },
-      {
-        "q": "Quels types de projets développez-vous pour les entreprises de Gironde et Nouvelle-Aquitaine ?",
-        "a": "Nous livrons principalement des MVP SaaS B2B (14 jours), des applications web Next.js & TypeScript haute performance, des plateformes métier multi-rôles (30 jours) et des boutiques Shopify D2C sur-mesure."
-      },
-      {
-        "q": "Travaillez-vous uniquement avec des clients situés à Bordeaux ?",
-        "a": "Non. Si notre siège est basé à Bouliac (33270) dans la métropole de Bordeaux, nos routines Slack/GitHub nous permettent d’accompagner des fondateurs et PME à Paris, Lyon, Nantes, partout en Europe et à l’international."
-      },
-      {
-        "q": "Comment démarrer un projet avec Lonside Studio à Bordeaux ?",
-        "a": "Simulez votre budget en 30 secondes sur notre page /estimation ou réservez directement un créneau de 15 minutes avec notre Lead Architect pour figer le périmètre et votre date de mise en ligne."
-      }
-    ],
-    "ctaTitle": "Un projet web, SaaS ou Shopify à lancer depuis Bordeaux ?",
-    "ctaDescription": "Échangez 15 minutes en direct avec notre Lead Architect pour valider la faisabilité, le forfait ferme et votre date de livraison.",
-    "ctaAbout": "Découvrir le studio"
+  "lillePage": {
+    "metaTitle": "Studio de développement sur mesure à Lille — Lonside",
+    "metaDescription": "Lonside à Lille et dans les Hauts-de-France : mise en production de prototypes IA/no-code et intégration IA sur systèmes existants à prix fixe.",
+    "eyebrow": "Lille & Hauts-de-France",
+    "h1": "De la démo à la production, à Lille et à distance.",
+    "intro": "Lonside accompagne les fondateurs et PME de la métropole lilloise et des Hauts-de-France pour sécuriser leurs prototypes et intégrer l'IA dans leurs systèmes existants.",
+    "ctaPrototype": "J'ai un prototype",
+    "ctaIa": "J'ai un projet d'IA"
   },
   "engagements": {
     "title": "Nos engagements contractuels",
@@ -1235,5 +563,254 @@
     "siretLabel": "SIRET",
     "addressLabel": "Adresse",
     "missing": "Bloc CAE masqué en production. Champs à remplir dans src/lib/cae.ts : {fields}."
+  },
+  "prototypePage": {
+    "metaTitle": "Diagnostic prototype IA & no-code — Lonside Studio",
+    "metaDescription": "Prototype Lovable, Bolt, Cursor ou Bubble : en {days} jours ouvrés ({price} HT), nous auditons sécurité, accès, paiements et déploiement.",
+    "eyebrow": "Porte 01 // Prototype",
+    "h1": "Votre app tourne en démo. Rendons-la sûre pour vos clients.",
+    "forWhomLabel": "Pour qui",
+    "forWhom": "Fondateurs et petites entreprises qui ont construit une app avec Lovable, Bolt, Cursor, Bubble ou un outil similaire, et qui hésitent à l'ouvrir à de vrais utilisateurs.",
+    "problemsLabel": "Constats fréquents",
+    "problemsTitle": "Ce qui bloque le passage en production",
+    "problems": [
+      "Données lisibles sans connexion",
+      "Connexion et rôles fragiles",
+      "Paiement qui échoue en silence",
+      "Pas de tests",
+      "Déploiement manuel",
+      "Personne pour maintenir le code"
+    ],
+    "offerLabel": "Offre unique",
+    "offerName": "Diagnostic prototype",
+    "launchPriceBadge": "Prix de lancement",
+    "priceSuffix": "HT",
+    "deliveryLabel": "Délai",
+    "deliveryValue": "{days} jours ouvrés",
+    "deliverablesLabel": "Ce que vous recevez",
+    "deliverables": [
+      "Revue de la sécurité, des accès, des données, du paiement et du déploiement",
+      "Rapport priorisé",
+      "Plan chiffré",
+      "Vidéo d'explication"
+    ],
+    "priceNote": "Le diagnostic se termine par un plan chiffré. Son prix est déduit si vous continuez avec nous, et remboursé si le rapport ne vous apprend rien.",
+    "cta": "Réserver le diagnostic",
+    "faqLabel": "Questions fréquentes",
+    "faqTitle": "Avant de réserver",
+    "faq": [
+      {
+        "q": "Faut-il me donner accès au code ?",
+        "a": "Oui, en lecture seule sur votre dépôt (ou votre espace no-code) et sur un environnement de test, jamais sur vos clés de production sans nécessité. Nous signons un accord de confidentialité avant toute revue."
+      },
+      {
+        "q": "Que se passe-t-il si vous trouvez beaucoup de problèmes ?",
+        "a": "Le rapport classe chaque point par gravité : ce qui bloque la mise en ligne, ce qui doit être corrigé rapidement, et ce qui peut attendre. Le plan chiffré vous laisse choisir librement la suite."
+      },
+      {
+        "q": "Le code m'appartient-il ?",
+        "a": "Oui. Le rapport et le plan chiffré vous appartiennent dès la livraison, et si vous poursuivez par un sprint, 100 % du code est livré directement sur votre compte GitHub."
+      },
+      {
+        "q": "Travaillez-vous avec Lovable, Bubble, Supabase, Firebase ?",
+        "a": "Oui. Nous intervenons aussi bien sur les applications générées avec Lovable, Bolt, Cursor ou Replit (souvent sur Supabase ou Firebase) que sur les prototypes no-code (Bubble, Airtable, Make) à sécuriser ou migrer."
+      }
+    ],
+    "fallbackPrompt": "Vous n'avez pas encore de prototype ?",
+    "fallbackLinkText": "Parlons-en."
+  },
+  "iaPage": {
+    "metaTitle": "Diagnostic IA entreprise : intégration SI — Lonside Studio",
+    "metaDescription": "Intégration IA sur votre ERP, CRM ou back-end : en {days} jours ouvrés ({price} HT), audit d'architecture, chiffrage ferme et coût mensuel.",
+    "eyebrow": "Porte 02 // Projet d'IA",
+    "h1": "Votre projet d'IA, branché sur votre système et en production.",
+    "forWhomLabel": "Pour qui",
+    "forWhom": "PME qui ont un système existant (ERP, CRM, application métier, back-end Java/Spring ou autre) et une idée d'usage de l'IA : assistant sur leurs documents, automatisation d'un traitement, agent connecté à leurs outils.",
+    "problemsLabel": "Constats fréquents",
+    "problemsTitle": "Pourquoi les pilotes IA restent en démo",
+    "problems": [
+      "Un pilote qui ne quitte jamais la démo",
+      "Des réponses impossibles à vérifier",
+      "Des données sensibles à protéger",
+      "Un coût mensuel inconnu",
+      "Personne en interne pour l'intégrer"
+    ],
+    "offerLabel": "Offre unique",
+    "offerName": "Diagnostic IA",
+    "launchPriceBadge": "Prix de lancement",
+    "priceSuffix": "HT",
+    "deliveryLabel": "Délai",
+    "deliveryValue": "{days} jours ouvrés",
+    "deliverablesLabel": "Ce que vous recevez",
+    "deliverables": [
+      "Cas d'usage priorisés",
+      "Revue de l'architecture et des données",
+      "Faisabilité dans votre système",
+      "Chiffrage du sprint",
+      "Estimation du coût mensuel des modèles"
+    ],
+    "priceNote": "Le diagnostic se termine par un plan chiffré. Son prix est déduit si vous continuez avec nous.",
+    "cta": "Réserver le diagnostic IA",
+    "faqLabel": "Questions fréquentes",
+    "faqTitle": "Avant de réserver",
+    "faq": [
+      {
+        "q": "Où sont hébergées nos données ?",
+        "a": "Sur votre infrastructure ou chez un hébergeur européen conforme au RGPD, selon vos contraintes. Les appels aux modèles sont configurés sans rétention de données pour l'entraînement."
+      },
+      {
+        "q": "Quels modèles utilisez-vous ?",
+        "a": "Nous choisissons le modèle adapté au cas d'usage et au budget : API européennes ou américaines (Mistral, Anthropic, OpenAI, Google) ou modèles auto-hébergés lorsque la confidentialité l'exige."
+      },
+      {
+        "q": "Travaillez-vous avec nos équipes ?",
+        "a": "Oui. Nous travaillons directement avec vos équipes métier et informatiques (back-end Java/Spring, API, ERP, CRM) pour que l'intégration s'insère dans votre système existant et reste maintenable en interne."
+      },
+      {
+        "q": "Que contient le chiffrage ?",
+        "a": "Un périmètre précis du premier sprint de mise en production, un prix fixe, un délai en jours ouvrés, les prérequis côté SI et une estimation du coût mensuel d'usage des modèles."
+      }
+    ],
+    "fallbackPrompt": "Besoin d'un ingénieur IA dans votre équipe ?",
+    "fallbackLinkText": "Parlons-en."
+  },
+  "errorPage": {
+    "status": "erreur // 500",
+    "title": "Une erreur est survenue",
+    "description": "La page n’a pas pu s’afficher correctement. Aucun détail technique n’est exposé. Vous pouvez réessayer ou revenir à l’accueil.",
+    "retry": "Réessayer",
+    "backHome": "Retour à l’accueil"
+  },
+  "diagrams": {
+    "demoToProd": {
+      "ariaLabel": "Schéma de passage de la démo à la production par Lonside",
+      "headerTag": "Schéma // Démo → Production",
+      "headerRight": "Diagnostic fixe · Code cédé sur GitHub",
+      "beforeTag": "Avant",
+      "beforeTitle": "En démo",
+      "beforeTools": "Lovable · Bolt · Bubble · Pilote IA",
+      "beforeItems": [
+        "Données accessibles sans compte",
+        "Clés ou rôles fragiles",
+        "Aucun test automatique",
+        "Coûts et déploiement flous"
+      ],
+      "bridgeSteps": [
+        {
+          "num": "01",
+          "label": "Diagnostic (3–5 j)"
+        },
+        {
+          "num": "02",
+          "label": "Plan chiffré"
+        },
+        {
+          "num": "03",
+          "label": "Sprint production"
+        }
+      ],
+      "afterTag": "Après",
+      "liveBadge": "En prod",
+      "afterTitle": "Prêt pour vos clients",
+      "afterSub": "Stable · Testé · Maintenable",
+      "afterItems": [
+        "Accès & données verrouillés",
+        "Paiements & flux vérifiés",
+        "Tests auto & déploiement continu",
+        "100 % sur votre GitHub"
+      ],
+      "stageHint": "Cliquez sur une étape pour voir le détail",
+      "stageDetails": {
+        "before": "Constat fréquent : l'interface convainc en démo, mais les droits d'accès, webhooks et coûts cachés bloquent l'ouverture à de vrais clients.",
+        "bridge": "Méthode Lonside : revue complète du code ou du système en 3 à 5 jours ouvrés, plan chiffré ferme, puis sprint de durcissement à prix fixe.",
+        "after": "Résultat livré : application testée, surveillée et déployée en continu, avec 100 % du code source sur votre dépôt GitHub."
+      }
+    },
+    "prototypeAudit": {
+      "ariaLabel": "Radiographie technique en {days} jours ouvrés",
+      "tag": "Radiographie // 5 couches vérifiées",
+      "duration": "{days} jours ouvrés · Prix fixe",
+      "layers": [
+        {
+          "num": "01",
+          "name": "Authentification & rôles",
+          "check": "Sessions, droits admin, failles d'accès"
+        },
+        {
+          "num": "02",
+          "name": "Base de données & secrets",
+          "check": "Règles RLS, clés exposées, sauvegardes"
+        },
+        {
+          "num": "03",
+          "name": "Paiement & logique métier",
+          "check": "Webhooks Stripe, erreurs silencieuses"
+        },
+        {
+          "num": "04",
+          "name": "Qualité & tests",
+          "check": "Parcours critiques, dette bloquante"
+        },
+        {
+          "num": "05",
+          "name": "Déploiement & reprise",
+          "check": "CI/CD, variables d'env, dépôt GitHub"
+        }
+      ],
+      "outputTag": "Vous repartez avec",
+      "outputs": [
+        "Rapport priorisé",
+        "Plan chiffré",
+        "Vidéo d'explication",
+        "Prix déduit du sprint"
+      ]
+    },
+    "aiIntegration": {
+      "ariaLabel": "Schéma d'intégration IA dans votre système existant",
+      "tag": "Architecture // IA sur votre système",
+      "duration": "{days} jours ouvrés · Prix fixe",
+      "nodes": [
+        {
+          "key": "si",
+          "tag": "01 // Source",
+          "title": "Votre SI",
+          "items": [
+            "ERP / CRM",
+            "Java / Spring",
+            "Documents internes"
+          ]
+        },
+        {
+          "key": "gateway",
+          "tag": "02 // Contrôle",
+          "title": "Couche Lonside",
+          "items": [
+            "Droits & filtres",
+            "Garde-fous",
+            "Plafond de coût"
+          ]
+        },
+        {
+          "key": "model",
+          "tag": "03 // Modèle",
+          "title": "IA maîtrisée",
+          "items": [
+            "Zéro rétention",
+            "Hébergement UE",
+            "Coût estimé / mois"
+          ]
+        },
+        {
+          "key": "team",
+          "tag": "04 // Usage",
+          "title": "Vos équipes",
+          "items": [
+            "Réponses vérifiables",
+            "Intégré aux outils",
+            "Maintenable"
+          ]
+        }
+      ]
+    }
   }
 }

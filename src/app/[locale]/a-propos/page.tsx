@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowLeft, ArrowUpRight, Calendar, MapPin, ShieldCheck, Code2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { Link } from '@/lib/i18n/navigation';
+import CaeBlock from '@/components/legal/CaeBlock';
+import Reveal from '@/components/ui/Reveal';
+import { cae, isCaeConfigured } from '@/lib/cae';
 import { siteConfig } from '@/lib/site-config';
 import type { Locale } from '@/lib/keystatic/reader';
 
@@ -37,6 +40,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
       url: canonical,
       siteName: 'Lonside Studio',
       locale: locale === 'en' ? 'en_US' : 'fr_FR',
+      alternateLocale: [locale === 'en' ? 'fr_FR' : 'en_US'],
       type: 'website',
       images: [
         {
@@ -66,9 +70,10 @@ export default async function AboutPage({ params }: AboutPageProps) {
     getTranslations({ locale: currentLocale, namespace: 'common' }),
   ]);
 
-  const standards = t.raw('standards') as Array<{ num: string; title: string; desc: string }>;
   const homeUrl = currentLocale === 'en' ? `${siteConfig.siteUrl}/en` : `${siteConfig.siteUrl}/`;
-  const canonicalUrl = currentLocale === 'en' ? `${siteConfig.siteUrl}/en/about` : `${siteConfig.siteUrl}/a-propos`;
+  const canonicalUrl =
+    currentLocale === 'en' ? `${siteConfig.siteUrl}/en/about` : `${siteConfig.siteUrl}/a-propos`;
+  const caeConfigured = isCaeConfigured();
 
   const aboutPageJsonLd = {
     '@context': 'https://schema.org',
@@ -76,26 +81,10 @@ export default async function AboutPage({ params }: AboutPageProps) {
     '@id': `${canonicalUrl}#webpage`,
     url: canonicalUrl,
     name: t('schemaName'),
+    description: t('metaDescription'),
     isPartOf: { '@id': `${siteConfig.siteUrl}/#website` },
     about: { '@id': `${siteConfig.siteUrl}/#organization` },
     inLanguage: currentLocale === 'en' ? 'en-US' : 'fr-FR',
-  };
-
-  const founderJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: siteConfig.legal.founderName,
-    jobTitle: 'Founder & Lead Architect',
-    worksFor: { '@id': `${siteConfig.siteUrl}/#organization` },
-    url: canonicalUrl,
-    sameAs: [siteConfig.githubUrl].filter(Boolean),
-    knowsAbout: [
-      'Next.js Architecture',
-      'TypeScript Engineering',
-      'PostgreSQL Multi-Tenant Systems',
-      'SaaS MVP Delivery',
-      'Technical SEO & Web Performance',
-    ],
   };
 
   const breadcrumbJsonLd = {
@@ -112,135 +101,106 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([aboutPageJsonLd, founderJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([aboutPageJsonLd, breadcrumbJsonLd]),
         }}
       />
       <Navbar />
       <main className="flex-1 bg-white text-black pt-28 sm:pt-36 pb-20 sm:pb-28">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-zinc-500 hover:text-black transition-colors min-h-[44px]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{tCommon('backToStudio')}</span>
-          </Link>
-
-          <header className="space-y-6 border-b border-black/[0.08] pb-12">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] text-zinc-500 uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-black" />
-              <span>{t('eyebrow')}</span>
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 space-y-14 sm:space-y-20">
+          <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] text-zinc-500 uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                <span>{t('eyebrow')}</span>
+              </div>
+              <h1 className="font-display uppercase text-3xl sm:text-5xl lg:text-[3.5rem] tracking-tight leading-[1.03] text-black font-normal">
+                {t('h1')}
+              </h1>
+              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">{t('intro')}</p>
             </div>
-            <h1 className="font-display uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-black font-normal">
-              {t('h1Prefix')}{' '}
-              <span className="text-zinc-500">{t('h1Highlight')}</span>
-            </h1>
-            <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-3xl">
-              {t('intro')}
-            </p>
+
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[16/10] lg:aspect-[4/3] w-full rounded-2xl overflow-hidden border border-black/[0.1] bg-zinc-950">
+                <Image
+                  src="/images/atelier-lumiere.jpg"
+                  alt={t('heroImageAlt')}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center grayscale"
+                />
+                <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/75 border border-white/15 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-200 select-none">
+                  {t('heroImageCaption')}
+                </span>
+              </div>
+            </div>
           </header>
 
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 sm:p-8 rounded-2xl border border-black/[0.1] bg-zinc-50/50 flex flex-col justify-start gap-4">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-500 border-b border-black/[0.06] pb-3">
-                <Code2 className="w-3.5 h-3.5 text-black" />
-                <span>{t('leadershipLabel')}</span>
-              </div>
-              <h2 className="font-display uppercase text-2xl sm:text-3xl text-black tracking-tight leading-[1.12] font-normal">
-                {t('leadershipTitle', { founder: siteConfig.legal.founderName })}
-              </h2>
-              <p className="text-sm text-zinc-600 leading-relaxed">
-                {t('leadershipBio')}
-              </p>
-            </div>
-
-            <div className="p-6 sm:p-8 rounded-2xl border border-black/[0.1] bg-white flex flex-col justify-start gap-4">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-500 border-b border-black/[0.06] pb-3">
-                <ShieldCheck className="w-3.5 h-3.5 text-black" />
-                <span>{t('legalLabel')}</span>
-              </div>
-              <h2 className="font-display uppercase text-2xl sm:text-3xl text-black tracking-tight leading-[1.12] font-normal">
-                {siteConfig.legal.tradeName}
-              </h2>
-              <dl className="space-y-2 text-xs sm:text-sm font-mono text-zinc-600">
-                <div className="flex justify-between gap-4 py-1 border-b border-black/[0.05]">
-                  <dt className="text-zinc-500">{t('siretLabel')}</dt>
-                  <dd className="text-black font-medium">{siteConfig.legal.siret}</dd>
-                </div>
-                <div className="flex justify-between gap-4 py-1 border-b border-black/[0.05]">
-                  <dt className="text-zinc-500">{t('sirenLabel')}</dt>
-                  <dd className="text-black font-medium">{siteConfig.legal.siren}</dd>
-                </div>
-                <div className="flex justify-between gap-4 py-1 border-b border-black/[0.05]">
-                  <dt className="text-zinc-500 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>{t('officeLabel')}</span>
-                  </dt>
-                  <dd className="text-black font-medium text-right">
-                    {siteConfig.legal.streetAddress}, {siteConfig.legal.postalCode} {siteConfig.legal.addressLocality}, France
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4 py-1">
-                  <dt className="text-zinc-500">{t('emailLabel')}</dt>
-                  <dd className="text-black font-medium">{siteConfig.contactEmail}</dd>
-                </div>
-              </dl>
-            </div>
-          </section>
-
-          <section className="space-y-6">
-            <h2 className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal">
-              {t('standardsTitle')}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-              {standards.map((pillar) => (
-                <div
-                  key={pillar.num}
-                  className="p-6 sm:p-7 rounded-xl border border-black/[0.1] bg-zinc-50/40 flex flex-col justify-start gap-4"
+          {/* Bloc 01 — Le réseau */}
+          <Reveal>
+            <section className="space-y-6" aria-labelledby="about-network-heading">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-sm text-zinc-500">01</span>
+                <h2
+                  id="about-network-heading"
+                  className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal"
                 >
-                  <div className="flex items-center justify-between border-b border-black/[0.06] pb-3">
-                    <span className="font-mono text-xl text-zinc-400 font-medium">{pillar.num}</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-black/30" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-display uppercase text-xl text-black tracking-tight leading-snug font-medium">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm text-zinc-600 leading-relaxed">{pillar.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+                  {t('networkTitle')}
+                </h2>
+              </div>
+              <div className="rounded-2xl border border-black/[0.08] bg-white p-7 sm:p-9 space-y-4 max-w-3xl">
+                <p className="text-base sm:text-lg text-black leading-relaxed">{t('networkText')}</p>
+                <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                  {t('networkDetail')}
+                </p>
+              </div>
+            </section>
+          </Reveal>
 
-          <section className="rounded-2xl border border-black/[0.08] bg-zinc-50/50 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <h2 className="font-display uppercase text-2xl sm:text-3xl tracking-tight text-black font-normal">
-                {t('ctaTitle')}
+          {/* Bloc 02 — La structure (CAE) */}
+          <Reveal delayMs={80}>
+            <section className="space-y-6" aria-labelledby="about-structure-heading">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-sm text-zinc-500">02</span>
+              <h2
+                id="about-structure-heading"
+                className="font-display uppercase text-2xl sm:text-4xl tracking-tight text-black font-normal"
+              >
+                {t('structureTitle')}
               </h2>
-              <p className="text-sm text-zinc-600 leading-relaxed">
-                {t('ctaDescription')}
+            </div>
+            <div className="rounded-2xl border border-black/[0.08] bg-zinc-50/40 p-7 sm:p-9 space-y-6 max-w-3xl">
+              <p className="text-base sm:text-lg text-zinc-800 leading-relaxed">
+                {caeConfigured
+                  ? t('structureConfigured', { caeName: cae.name })
+                  : t('structureUnconfigured')}
               </p>
+              <CaeBlock locale={currentLocale} />
+              <div className="pt-2 border-t border-black/[0.06] flex flex-wrap items-center gap-6 text-xs font-mono text-zinc-600">
+                <span>
+                  {t('emailLabel')} :{' '}
+                  <a
+                    href={`mailto:${siteConfig.contactEmail}`}
+                    className="text-black underline underline-offset-4 hover:text-zinc-600"
+                  >
+                    {siteConfig.contactEmail}
+                  </a>
+                </span>
+                {siteConfig.githubUrl && (
+                  <a
+                    href={siteConfig.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-black underline underline-offset-4 hover:text-zinc-600"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <a
-                href={siteConfig.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs uppercase tracking-[0.15em] transition-colors min-h-[48px] whitespace-nowrap"
-              >
-                <Calendar className="w-4 h-4 shrink-0" />
-                <span>{tCommon('book15min')}</span>
-              </a>
-              <Link
-                href="/portfolio"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-black/[0.15] hover:border-black bg-white text-black font-mono text-xs uppercase tracking-[0.15em] transition-colors min-h-[48px] whitespace-nowrap"
-              >
-                <span>{t('ctaCaseStudies')}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
-              </Link>
-            </div>
-          </section>
+            </section>
+          </Reveal>
         </div>
       </main>
       <Footer />

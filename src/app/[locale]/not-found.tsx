@@ -1,19 +1,25 @@
-"use client";
-
-import Link from "next/link";
-import { useTranslations } from "next-intl";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Terminal } from "lucide-react";
+import { Link } from "@/lib/i18n/navigation";
 
-export default function NotFound() {
-  const t = useTranslations("notFound");
+export const metadata: Metadata = {
+  title: { absolute: "404 — Lonside Studio" },
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default async function NotFound() {
+  const t = await getTranslations("notFound");
 
   return (
     <div className="relative min-h-screen bg-white text-black flex items-center justify-center overflow-hidden p-6">
       <div className="relative z-10 flex flex-col items-center text-center gap-8 max-w-md w-full">
-
         {/* Icon */}
         <div className="p-4 rounded-xl border border-black/[0.08] bg-zinc-50 text-black">
-          <Terminal className="w-8 h-8" />
+          <Terminal className="w-8 h-8" aria-hidden="true" />
         </div>
 
         {/* 404 */}
@@ -52,12 +58,11 @@ export default function NotFound() {
         {/* CTA */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-black hover:bg-zinc-800 text-xs font-mono uppercase tracking-[0.14em] text-white rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-none min-h-[44px]"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-black hover:bg-zinc-800 text-xs font-mono uppercase tracking-[0.14em] text-white rounded-xl transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{t("backHome")}</span>
         </Link>
-
       </div>
     </div>
   );

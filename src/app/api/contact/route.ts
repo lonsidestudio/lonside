@@ -5,7 +5,13 @@ import { z } from 'zod';
 // In-memory rate limiter — 3 requests per IP per minute, bounded to prevent memory exhaustion.
 // For multi-instance production, replace with Upstash Redis.
 const MAX_RATE_LIMIT_ENTRIES = 1000;
+const MAX_BODY_BYTES = 16_384;
+const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, max-age=0' };
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function jsonNoStore(data: unknown, status = 200) {
+  return NextResponse.json(data, { status, headers: NO_STORE_HEADERS });
+}
 
 function escapeHtml(input: string): string {
   return input
@@ -61,15 +67,23 @@ function checkRateLimit(ip: string): boolean {
 const contactSchema = z.object({
   name: z.string().min(2).max(100).trim(),
   email: z.string().email().max(255).trim(),
+  company: z.string().max(150).trim().optional().default(''),
+  contextLink: z.string().max(500).trim().optional().default(''),
   subject: z.string().max(200).trim().optional().default(''),
   message: z.string().min(10).max(5000).trim(),
+  gdprConsent: z.boolean().optional(),
   // Honeypot — bots fill this, humans don't
   _trap: z.string().max(0, 'Bot detected').optional().default(''),
 });
 
 export async function POST(request: NextRequest) {
   if (!isAllowedOrigin(request)) {
-    return NextResponse.json({ error: 'Origine non autorisée.' }, { status: 403 });
+    return jsonNoStore({ error: 'Origine non autorisée.' }, 403);
+  }
+
+  const contentLength = Number(request.headers.get('content-length') || '0');
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return jsonNoStore({ error: 'Requête trop volumineuse.' }, 413);
   }
 
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@lonside.com';
@@ -81,9 +95,9 @@ export async function POST(request: NextRequest) {
     'unknown';
 
   if (!checkRateLimit(ip)) {
-    return NextResponse.json(
+    return jsonNoStore(
       { error: 'Trop de requêtes. Réessayez dans une minute.' },
-      { status: 429 }
+      429
     );
   }
 
@@ -91,34 +105,36 @@ export async function POST(request: NextRequest) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: 'Corps de requête invalide.' }, { status: 400 });
+    return jsonNoStore({ error: 'Corps de requête invalide.' }, 400);
   }
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
+    return jsonNoStore(
       { error: 'Données invalides.', details: parsed.error.flatten().fieldErrors },
-      { status: 422 }
+      422
     );
   }
 
-  const { name, email, subject, message, _trap } = parsed.data;
+  const { name, email, company, contextLink, subject, message, _trap } = parsed.data;
 
   // Honeypot check
   if (_trap) {
-    return NextResponse.json({ success: true }); // Silent success to mislead bots
+    return jsonNoStore({ success: true }); // Silent success to mislead bots
   }
 
   if (!process.env.RESEND_API_KEY) {
     if (process.env.NODE_ENV === 'production') {
-      return NextResponse.json({ error: 'Service de contact indisponible.' }, { status: 503 });
+      return jsonNoStore({ error: 'Service de contact indisponible.' }, 503);
     }
     console.warn('[contact] RESEND_API_KEY not set — email skipped in dev.');
-    return NextResponse.json({ success: true, delivered: false });
+    return jsonNoStore({ success: true, delivered: false });
   }
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
+  const safeCompany = escapeHtml(company);
+  const safeContextLink = escapeHtml(contextLink);
   const safeSubject = escapeHtml(subject);
   const safeMessage = escapeHtml(message);
   const safeIp = escapeHtml(ip);
@@ -138,8 +154,10 @@ export async function POST(request: NextRequest) {
         </div>
         <h2 style="color:#a1a1aa;font-size:12px;text-transform:uppercase;letter-spacing:0.14em;margin:0 0 20px">Nouveau brief projet</h2>
         <table style="width:100%;border-collapse:collapse">
-          <tr><td style="padding:8px 0;color:#a1a1aa;font-size:12px;width:80px">Nom</td><td style="padding:8px 0;color:#fafafa;font-size:12px">${safeName}</td></tr>
+          <tr><td style="padding:8px 0;color:#a1a1aa;font-size:12px;width:110px">Nom</td><td style="padding:8px 0;color:#fafafa;font-size:12px">${safeName}</td></tr>
           <tr><td style="padding:8px 0;color:#a1a1aa;font-size:12px">Email</td><td style="padding:8px 0;font-size:12px"><a href="mailto:${safeEmail}" style="color:#ffffff">${safeEmail}</a></td></tr>
+          ${safeCompany ? `<tr><td style="padding:8px 0;color:#a1a1aa;font-size:12px">Entreprise</td><td style="padding:8px 0;color:#fafafa;font-size:12px">${safeCompany}</td></tr>` : ''}
+          ${safeContextLink ? `<tr><td style="padding:8px 0;color:#a1a1aa;font-size:12px">Prototype / SI</td><td style="padding:8px 0;color:#fafafa;font-size:12px">${safeContextLink}</td></tr>` : ''}
           ${safeSubject ? `<tr><td style="padding:8px 0;color:#a1a1aa;font-size:12px">Sujet</td><td style="padding:8px 0;color:#fafafa;font-size:12px">${safeSubject}</td></tr>` : ''}
         </table>
         <hr style="border:none;border-top:1px solid #27272a;margin:20px 0"/>
@@ -151,9 +169,8 @@ export async function POST(request: NextRequest) {
 
   if (error) {
     console.error('[contact] Resend error:', error);
-    return NextResponse.json({ error: 'Erreur lors de l\'envoi.' }, { status: 500 });
+    return jsonNoStore({ error: "Erreur lors de l'envoi." }, 500);
   }
 
-  return NextResponse.json({ success: true, delivered: true });
+  return jsonNoStore({ success: true, delivered: true });
 }
-
