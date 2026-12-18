@@ -184,8 +184,8 @@
       "emailPlaceholder": "vous@entreprise.fr",
       "companyLabel": "Entreprise",
       "companyPlaceholder": "Nom de votre entreprise",
-      "contextLabel": "Lien vers le prototype ou description du système",
-      "contextPlaceholder": "URL du prototype, outil utilisé (Lovable, Bubble…) ou stack existante",
+      "contextLabel": "Lien ou système",
+      "contextPlaceholder": "URL du prototype ou stack existante",
       "messageLabel": "Message *",
       "messagePlaceholder": "Expliquez votre contexte et ce que vous souhaitez mettre en production.",
       "gdprLabel": "J'accepte que Lonside traite ces informations uniquement pour répondre à ma demande, conformément à la",
@@ -719,7 +719,7 @@
         "Tests auto & déploiement continu",
         "100 % sur votre GitHub"
       ],
-      "stageHint": "Cliquez sur une étape pour voir le détail",
+      "stageHint": "Choisir une étape",
       "stageDetails": {
         "before": "Constat fréquent : l'interface convainc en démo, mais les droits d'accès, webhooks et coûts cachés bloquent l'ouverture à de vrais clients.",
         "bridge": "Méthode Lonside : revue complète du code ou du système en 3 à 5 jours ouvrés, plan chiffré ferme, puis sprint de durcissement à prix fixe.",

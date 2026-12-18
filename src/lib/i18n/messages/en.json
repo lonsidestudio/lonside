@@ -184,8 +184,8 @@
       "emailPlaceholder": "you@company.com",
       "companyLabel": "Company",
       "companyPlaceholder": "Your company name",
-      "contextLabel": "Link to prototype or system description",
-      "contextPlaceholder": "Prototype URL, tool used (Lovable, Bubble...) or existing stack",
+      "contextLabel": "Link or system",
+      "contextPlaceholder": "Prototype URL or existing stack",
       "messageLabel": "Message *",
       "messagePlaceholder": "Describe your context and what you want to ship to production.",
       "gdprLabel": "I agree that Lonside processes these details solely to answer my request, in accordance with the",
@@ -719,7 +719,7 @@
         "Automated tests & CI/CD",
         "100% on your GitHub"
       ],
-      "stageHint": "Select a stage to inspect details",
+      "stageHint": "Select a stage",
       "stageDetails": {
         "before": "Common situation: the interface shines in demo, while missing access rules, fragile webhooks, and hidden costs block real customers.",
         "bridge": "Lonside process: full code or stack inspection in 3 to 5 business days, written fixed-price plan, then a hardening sprint.",
