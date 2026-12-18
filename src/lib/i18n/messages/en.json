@@ -1,28 +1,28 @@
 {
   "metadata": {
-    "defaultTitle": "Lonside - Custom Web Apps & Digital Product Studio",
-    "titleTemplate": "%s | Lonside Studio",
-    "description": "Custom web applications and platforms engineered in as little as 14 days. Fixed scope, zero budget creep, and 100% source code on your GitHub.",
-    "keywords": "web development studio, custom web application, 14 day MVP sprint, production software, full IP ownership, senior tech squad",
+    "defaultTitle": "Lonside — From Demo to Production",
+    "titleTemplate": "%s — Lonside Studio",
+    "description": "AI or no-code prototype (Lovable, Bolt, Cursor, Bubble) or enterprise AI on your stack: Lonside audits, hardens, tests, and ships at a fixed price.",
+    "keywords": "bespoke software studio, AI prototype to production, Lovable Bolt Cursor security audit, enterprise AI integration ERP CRM Java Spring",
     "mentionsLegales": {
       "title": "Legal Notice",
-      "description": "Legal disclosures, company publisher and infrastructure hosting for Lonside engineering studio."
+      "description": "Official legal disclosures, publisher identity, SIRET registration, contact details, and cloud hosting information for Lonside Studio."
     },
     "politiqueConfidentialite": {
       "title": "Privacy Policy",
-      "description": "Personal data protection, GDPR compliance and security protocols at Lonside Studio."
+      "description": "Personal data protection, GDPR compliance, retention periods, and privacy safeguards applied across Lonside Studio services and contact forms."
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "Personal data protection, GDPR compliance and security protocols at Lonside Studio."
+      "description": "Personal data protection, GDPR compliance, retention periods, and privacy safeguards applied across Lonside Studio services and contact forms."
     },
     "cgv": {
-      "title": "Terms of Service",
-      "description": "Contractual framework, service level agreements (SLA), fixed pricing and delivery warranty."
+      "title": "Terms of Sale",
+      "description": "Lonside Studio terms of sale: fixed-price technical diagnostics, production sprints, full GitHub intellectual property transfer, and billing."
     },
     "cookies": {
       "title": "Cookie Policy",
-      "description": "Information on essential cookies and anonymized privacy-friendly analytics."
+      "description": "Lonside Studio cookie policy covering strictly necessary technical storage, opt-in anonymized analytics, and consent preference controls."
     }
   },
   "common": {
@@ -47,266 +47,177 @@
     "book15min": "Book 15 min"
   },
   "navbar": {
+    "prototype": "Prototype",
+    "ia": "AI Project",
     "projects": "Projects",
     "method": "Method",
-    "pricing": "Pricing",
-    "startProject": "Start a project",
-    "startProject15min": "Start a project (15 min)",
+    "bookDiagnostic": "Book a call",
+    "startProject": "Book a call",
+    "startProject15min": "Book a call",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "navigation": "Navigation",
     "copyright": "© {year} Lonside Studio"
   },
   "hero": {
-    "titleLine": "Your digital product live in production,",
-    "titleHighlight": "in as little as 14 days.",
-    "subtitle": "We design and build robust web applications and platforms for ambitious founders and teams who value extreme velocity.",
-    "ctaDiscuss": "Discuss your project (15 min)",
-    "ctaExplore": "Explore our work",
-    "metrics": {
-      "sprintDelay": "From 14d",
-      "sprintDelayLabel": "Guaranteed timeline",
-      "fixedPrice": "Fixed scope",
-      "fixedPriceLabel": "Zero budget creep",
-      "codeOwnership": "100% yours",
-      "codeOwnershipLabel": "Full GitHub transfer",
-      "warranty": "30 days",
-      "warrantyLabel": "Corrective warranty"
-    }
+    "eyebrow": "Software workshop · Fixed price",
+    "h1": "What works in a demo, we make work in production.",
+    "subtitle": "Have a prototype that works in a demo, or an AI project to connect to your tools? We secure it, test it, and ship it live at a fixed price.",
+    "doorPrototype": "My prototype",
+    "doorIa": "My AI project"
   },
-  "whyUs": {
-    "cartouche": "Lonside was created with a simple conviction: enable founders and ambitious teams to ship world-class digital products at the speed of thought. At Lonside, we employ zero account managers, zero salespeople, and we outsource no work. Every platform is designed, architected, and built directly by a seasoned Lead Architect dedicated to a strictly limited roster of clients at a time.",
-    "label": "Our commitment",
-    "titlePrefix": "A model so direct that",
-    "titleQuote": "“you will never go back”",
-    "description": "Lonside delivers unprecedented velocity and total certainty: fixed-price engineering sprints shipped in as little as 14 days, with 100% source code transferred to your own GitHub repository, executed so fast and cleanly you won't want to build software any other way."
-  },
-  "work": {
-    "label": "Selected work",
-    "title": "Thoughtfully crafted products,",
-    "titleHighlight": "built to last.",
-    "description": "Here are a few applications and platforms we have engineered alongside their founders. From the first wireframe to the official release, each project solves a concrete business need with precision and clarity.",
-    "days": "days",
-    "liveInProduction": "Live in production",
-    "details": "Details →",
-    "projectDetails": "Project details →"
-  },
-  "manifesto": {
-    "label": "Our studio vision",
-    "title": "Building software,",
-    "titleHighlight": "grounded in trust.",
-    "description": "Launching a new product demands courage and energy. Working with us should feel energizing and crystal clear, not like an anxiety-inducing loop of vague quotes and cascading delays. We founded Lonside on three simple commitments.",
-    "commitments": [
+  "homeV2": {
+    "diagnosticsCatalogName": "Fixed-price diagnostics",
+    "doorsLabel": "Two starting points",
+    "doorsTitle": "Pick your situation",
+    "doorPrototype": {
+      "tag": "Door 01",
+      "title": "I have a prototype",
+      "desc": "Your app runs on Lovable, Bolt, Cursor, or Bubble. You want to open it to real customers without surprises.",
+      "bullets": [
+        "Security, access & database rules",
+        "Payments & deployment verified",
+        "Prioritized report + fixed plan"
+      ],
+      "priceLine": "{price} excl. VAT · {days} business days",
+      "note": "Deducted from sprint · Refunded if nothing learned",
+      "cta": "See diagnostic",
+      "svgLeft": "DEMO",
+      "svgMid": "AUDIT · {days}D",
+      "svgRight": "PROD ✓"
+    },
+    "doorIa": {
+      "tag": "Door 02",
+      "title": "I have an AI project",
+      "desc": "You run an ERP, CRM, or core back-end. You want to plug in reliable, secure AI with predictable costs.",
+      "bullets": [
+        "Use cases & feasibility on your stack",
+        "Sensitive data protection",
+        "Sprint quote & monthly model cost"
+      ],
+      "priceLine": "{price} excl. VAT · {days} business days",
+      "note": "Deducted from sprint · Zero data retention",
+      "cta": "See diagnostic",
+      "svgLeft": "YOUR STACK",
+      "svgMid": "AI · {days}D",
+      "svgRight": "PROD ✓"
+    },
+    "teamLabel": "How we work",
+    "teamText": "A senior engineer leads your project end to end and brings in trusted developers whenever the project requires it.",
+    "aboutLink": "About us",
+    "howItWorksLabel": "The process",
+    "howItWorksTitle": "Clear, written, verifiable",
+    "methodLink": "See method",
+    "steps": [
       {
         "num": "01",
-        "title": "A promise kept on deadlines and budget",
-        "subtitle": "Fixed price • Zero hidden costs",
-        "desc": "Before typing a single line of code, we thoroughly define what truly moves the needle for your business. Once scope is sealed, our commitment is absolute: the price does not change by a single cent, and the delivery date is locked. You know exactly where you are heading."
+        "artifact": "Report + Video",
+        "title": "Fixed-price diagnostic",
+        "desc": "We inspect the real code or system in 3 to 5 business days. You see exactly what holds and what blocks."
       },
       {
         "num": "02",
-        "title": "100% code ownership, zero vendor lock-in",
-        "subtitle": "Your GitHub account • Full transfer",
-        "desc": "Every line of code, database schema, and UI component is committed directly to your private GitHub repository. You are never captive to a proprietary platform or forced subscription. You remain free to scale with us or in total autonomy."
+        "artifact": "Fixed quote · Deducted",
+        "title": "Clear plan for your case",
+        "desc": "Written scope, fixed price. The diagnostic fee is deducted if you continue with us."
       },
       {
         "num": "03",
-        "title": "Craftsman care, battle-tested for real users",
-        "subtitle": "Rigorous testing • 30-day warranty",
-        "desc": "We genuinely care about the craft. Your application is not a fragile prototype: it arrives tested, responsive, documented, ready to onboard real users and process live payments. And if any fine-tuning is needed, our 30-day corrective warranty has you covered with zero extra fees."
-      }
-    ]
-  },
-  "method": {
-    "label": "Our process",
-    "title": "From initial discovery,",
-    "titleHighlight": "to production launch.",
-    "description": "No obscure jargon or unpleasant surprises. Every phase has a crisp objective, and you follow your product's progress live.",
-    "deliverableLabel": "What you receive",
-    "fullProtocolLink": "Explore our full engineering protocol, SLA guarantees & comparison →",
-    "phases": [
-      {
-        "timing": "Days 1 — 2",
-        "title": "Discovery, Architecture & Priorities",
-        "deliverable": "Sealed Specification & Data Architecture",
-        "bullets": [
-          "Precise alignment on business objectives and core target personas",
-          "Data schema modeling and essential user flow mapping",
-          "Joint scope validation to eliminate all ambiguity",
-          "Direct Slack or WhatsApp channel setup"
-        ]
-      },
-      {
-        "timing": "Days 3 — 11",
-        "title": "Engineering Sprint & Continuous Assembly",
-        "deliverable": "Functional Build & Mid-Sprint Demo",
-        "bullets": [
-          "Pixel-perfect UI and rock-solid business logic development",
-          "Seamless Stripe payments and third-party API integration",
-          "Automated end-to-end testing suite to prevent any regression",
-          "Live staging preview URL updated with every push"
-        ]
-      },
-      {
-        "timing": "Days 12 — 14",
-        "title": "Production Launch, Handover & Support",
-        "deliverable": "Live Platform + 30 Days of Dedicated Support",
-        "bullets": [
-          "Comprehensive checks for performance, security, and responsive layout",
-          "Full source code handover to your private GitHub organization",
-          "Personalized Loom video walkthrough of the codebase and architecture",
-          "30-day warranty: we stay by your side after launch"
-        ]
-      }
-    ]
-  },
-  "pricing": {
-    "label": "Transparent pricing",
-    "title": "Straightforward packages,",
-    "titleHighlight": "zero surprise fees.",
-    "description": "Every package includes end-to-end discovery, polished development, complete code ownership on your account, and one month of post-launch warranty.",
-    "recommended": "Recommended",
-    "tierDetailLink": "View full package details →",
-    "nextjsLink": "Next.js & TypeScript Web Apps →",
-    "shopifyLink": "Bespoke Shopify D2C Store (from €4,900) →",
-    "estimatorLink": "Estimate your scope & timeline in 30 seconds →",
-    "tiers": [
-      {
-        "name": "Sprint Launch",
-        "tagline": "Your first production version, ready for paying customers",
-        "price": "From €6,900",
-        "period": "fixed fee post-scoping • 14 business days",
-        "popular": false,
-        "features": [
-          "Polished, lightning-fast web app fully responsive on mobile",
-          "User accounts and secure authentication",
-          "Stripe payment setup (subscriptions or one-off checkout)",
-          "Integration with your core business tools and services",
-          "100% code ownership on your private GitHub repository",
-          "30 days of included bug-fix warranty and support"
-        ],
-        "cta": "Choose 14d sprint"
-      },
-      {
-        "name": "Sprint Scale",
-        "tagline": "For multi-role platforms and advanced business workflows",
-        "price": "From €13,900",
-        "period": "fixed fee post-scoping • 30 business days",
-        "popular": true,
-        "features": [
-          "Everything in Sprint Launch, augmented by:",
-          "Multi-role user spaces (e.g. buyer, vendor, administrator)",
-          "Automated calculations and smart data processing",
-          "Real-time notifications and automated triggers",
-          "Rigorous test suite guaranteeing flawless stability",
-          "Recorded video walkthrough (Loom) and full documentation"
-        ],
-        "cta": "Choose 30d sprint"
-      },
-      {
-        "name": "Immersion Squad",
-        "tagline": "A senior engineer embedded directly alongside your team",
-        "price": "From €5,500",
-        "period": "/ month • cancel anytime",
-        "popular": false,
-        "features": [
-          "Dedicated senior software engineer (1 to 3 depending on needs)",
-          "Direct collaboration in your Slack and daily standups",
-          "Rapid shipping of continuous features day in, day out",
-          "5-day trial week to test fit and team chemistry",
-          "Flexible capacity adjustment every month based on priorities"
-        ],
-        "cta": "Discuss a squad"
+        "artifact": "Code on your GitHub",
+        "title": "Production launch",
+        "desc": "We harden, test, and deploy. Every line of code is delivered directly to your GitHub repo."
       }
     ],
-    "enterprise": {
-      "eyebrow": "Custom Quote // Enterprise, Critical Systems & RFPs",
-      "title": "Bespoke Architecture & Multi-Sprint Program",
-      "description": "For large-scale systems beyond a single sprint (full operational overhauls, multi-entity platforms, ERP integrations, or formal RFPs): we start with a dedicated Phase 0 Architecture Blueprint, then ship through sequential 30-day fixed-milestone sprints.",
-      "highlights": [
-        "Phase 0: Architecture Blueprint (5–10d)",
-        "Sequential 30-day fixed releases",
-        "RFP & executive-committee ready"
+    "projectsLabel": "Lonside projects",
+    "projectsTitle": "Built to run for real",
+    "allProjectsLink": "All projects",
+    "lonsideProjectBadge": "Lonside project",
+    "viewProject": "View project",
+    "atelierCaption": "Workshop // Side light",
+    "atelierImageAlt": "Minimalist monochrome photograph of the Lonside workshop lit by raking side light",
+    "atelierPoints": [
+      "One senior technical lead, from diagnostic to launch",
+      "A fixed price written before the first line of code",
+      "All source code delivered straight to your GitHub repo"
+    ],
+    "stepPreviews": {
+      "s1Rows": [
+        "Access & RLS",
+        "Payment webhooks",
+        "Critical tests"
       ],
-      "cta": "Discuss a complex scope"
+      "s2Header": "SPRINT PLAN",
+      "s2Deducted": "Diagnostic deducted",
+      "s3Branch": "github.com/you · main",
+      "s3Status": "LIVE"
     }
-  },
-  "faq": {
-    "label": "Straightforward answers",
-    "title": "Everything you need to know,",
-    "titleHighlight": "with full transparency.",
-    "description": "A question about our warranty, engineering methodology, or communication style? Here are the direct answers."
   },
   "contact": {
-    "label": "Let's discuss your project",
-    "title": "Let's build your next",
-    "titleHighlight": "product together.",
-    "description": "Whether you have detailed specifications or an idea to structure, talk directly with a Lead Architect.",
+    "label": "Contact",
+    "title": "Let's talk.",
+    "description": "15 minutes on a call or a short message. Direct reply within 24 business hours.",
     "scopingCall": {
-      "title": "Scoping call (15 min)",
-      "host": "Direct with Kevin T. (Founder & Lead Architect)",
-      "desc": "15 minutes to assess technical feasibility, pick the ideal format (Launch or Scale), and lock your target release date.",
-      "cta": "Pick a slot on the calendar →",
-      "benefit1": "Direct conversation, zero sales pitch",
-      "benefit2": "Actionable technical insights right from the call"
+      "title": "15-minute call",
+      "desc": "We look at your prototype or system and confirm the right diagnostic.",
+      "cta": "Pick a slot"
+    },
+    "subjectDays": "{days}d",
+    "subjects": {
+      "diagnostic-prototype": "Prototype Diagnostic ({price} excl. VAT)",
+      "diagnostic-ia": "AI Diagnostic ({price} excl. VAT)",
+      "launch": "Project without an existing prototype",
+      "embarque": "Embedded AI engineer in our team",
+      "general": "General inquiry"
+    },
+    "subjectHints": {
+      "diagnostic-prototype": "{price} excl. VAT · {days} business days · Deducted from the sprint, refunded if the report teaches you nothing new.",
+      "diagnostic-ia": "{price} excl. VAT · {days} business days · Deducted from the sprint · Architecture, fixed sprint quote, and monthly model cost.",
+      "launch": "We start with a 15-minute scoping call to align on scope and budget before proposing a fixed plan.",
+      "embarque": "Focused engineering support alongside your technical team, with a written scope and cadence.",
+      "general": "Direct reply from the engineer handling your case within 24 business hours."
     },
     "form": {
-      "title": "Or submit your project in writing",
-      "nameLabel": "Name or company *",
-      "namePlaceholder": "e.g. Sarah Connor / Cyberdyne",
-      "emailLabel": "Work email *",
-      "emailPlaceholder": "sarah@cyberdyne.com",
-      "projectLabel": "Project overview & target launch *",
-      "projectPlaceholder": "Describe your product in a few sentences (target users, core features, desired launch date...)",
-      "submit": "Send project request",
+      "subjectLabel": "Subject",
+      "nameLabel": "Name *",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email *",
+      "emailPlaceholder": "you@company.com",
+      "companyLabel": "Company",
+      "companyPlaceholder": "Your company name",
+      "contextLabel": "Link to prototype or system description",
+      "contextPlaceholder": "Prototype URL, tool used (Lovable, Bubble...) or existing stack",
+      "messageLabel": "Message *",
+      "messagePlaceholder": "Describe your context and what you want to ship to production.",
+      "gdprLabel": "I agree that Lonside processes these details solely to answer my request, in accordance with the",
+      "privacyLink": "privacy policy",
+      "submit": "Send",
       "submitting": "Sending...",
-      "sentTitle": "Request received.",
-      "sentDesc": "A Lead Architect is reviewing your brief and will respond within 24 business hours with an initial technical assessment.",
+      "sentTitle": "Message received.",
+      "sentDesc": "We are reviewing your request and will reply within 24 business hours.",
       "sendAnother": "Send another message",
-      "validationError": "Please fill in all required fields properly.",
-      "networkError": "A network error occurred. Please try again or reach out to {email}.",
-      "defaultSubject": "Engineering scoping inquiry (Lonside Studio)"
+      "validationError": "Please enter your name, email, and message.",
+      "gdprError": "Please check the consent box before sending.",
+      "networkError": "A network error occurred. Please try again or email {email}."
     }
   },
-  "dossier": {
-    "days": "days",
-    "liveSite": "Live site",
-    "visitLiveSite": "Visit live site",
-    "visitClientSite": "Visit client site",
-    "close": "Close dossier",
-    "keyResults": "Key results",
-    "contextNeed": "Context & challenge",
-    "whatWeDelivered": "What we delivered",
-    "clientFeedback": "Client feedback",
-    "privatePlatform": "Private platform",
-    "discussSimilar": "Discuss your project",
-    "fullDossier": "Full dossier",
-    "dialogAria": "{client} dossier"
-  },
   "footer": {
-    "tagline": "Web & digital product engineering studio. Shipped in as little as 14 days, 100% source code ownership on your own GitHub account.",
+    "tagline": "Lonside — Bespoke software engineering workshop.",
     "navigation": "Navigation",
-    "commitment": "• Commitment",
-    "projects": "• Projects",
-    "philosophy": "• Philosophy",
-    "method": "• Method",
-    "pricing": "• Pricing",
-    "faq": "• F.A.Q.",
-    "contact": "• Contact",
+    "prototype": "Prototype",
+    "ia": "AI Project",
+    "commitment": "Commitment",
+    "projects": "Projects",
+    "philosophy": "Philosophy",
+    "method": "Method",
+    "faq": "F.A.Q.",
+    "contact": "Contact",
     "directAccess": "Direct access",
-    "responseDelay": "Direct response from a lead architect within 24 business hours.",
+    "responseDelay": "Reply within 24 business hours.",
     "legalNotice": "Legal notice",
     "privacyPolicy": "Privacy policy",
     "termsOfService": "Terms of service",
     "copyright": "All rights reserved.",
-    "about": "• About",
-    "estimator": "• Estimator",
-    "capabilities": "Capabilities",
-    "mvpSprint": "14-Day MVP Sprint",
-    "nextjsApps": "Next.js Web Apps",
-    "saasPlatforms": "Custom SaaS Platforms",
-    "seniorSquad": "Senior Squad",
-    "shopifyStores": "Shopify D2C Stores",
+    "about": "About",
     "cookies": "Cookies",
     "headquartersLine": "{locality} ({postalCode}), France · SIRET {siret}",
     "socialAria": {
@@ -395,7 +306,7 @@
     },
     "cookies": {
       "title": "Cookie Policy",
-      "buttonLabel": "Modify cookie preferences",
+      "buttonLabel": "Cookie settings",
       "sections": [
         {
           "title": "Essential Only",
@@ -411,10 +322,10 @@
   "cookieConsent": {
     "title": "Cookie Management",
     "description": "We respect your digital privacy. Only strictly necessary operational cookies are active by default. You can opt in to anonymized analytics.",
-    "acceptAll": "Accept All",
-    "declineAll": "Decline All",
+    "acceptAll": "Accept",
+    "declineAll": "Decline",
     "customize": "Customize",
-    "save": "Save Preferences",
+    "save": "Save",
     "essentialTitle": "Strictly Necessary",
     "essentialDesc": "Required for website operation (session, security, locale). Cannot be disabled.",
     "analyticsTitle": "Anonymous Analytics",
@@ -431,116 +342,29 @@
   "legalCookies": {
     "boxTitle": "Consent preferences",
     "boxDescription": "You can update your privacy choices at any time.",
-    "fallbackButton": "Update my preferences"
+    "fallbackButton": "Cookie settings"
   },
   "about": {
-    "metaTitle": "About Lonside Studio — Independent Software Engineering (Bordeaux, France)",
-    "metaDescription": "Meet Lonside Studio (Lonside Corp., SIRET 999 912 173 00013, Bouliac/Bordeaux, France). Independent Lead Architect studio delivering Next.js & SaaS sprints.",
-    "schemaName": "About Lonside Studio",
+    "metaTitle": "About — Lonside Studio",
+    "metaDescription": "Lonside Studio: an independent software production and AI integration workshop led by a senior engineer with trusted developers and CAE billing.",
+    "schemaName": "About Lonside",
     "breadcrumbLabel": "About",
-    "eyebrow": "Independent Engineering Studio",
-    "h1Prefix": "Precision software engineering,",
-    "h1Highlight": "without middlemen.",
-    "intro": "Founded in Bouliac (Bordeaux area, France), Lonside Studio builds production web applications and SaaS platforms for founders and ambitious teams across Europe and North America—with sealed fixed pricing, contractual timelines, and 100% source code ownership.",
-    "leadershipLabel": "Leadership & Craft",
-    "leadershipTitle": "{founder} — Founder & Lead Architect",
-    "leadershipBio": "Every client platform at Lonside is architected, coded, and reviewed directly at Lead Architect level. We intentionally cap concurrent sprints so your product receives senior-only engineering, zero delegation, and direct Slack/GitHub communication.",
-    "legalLabel": "Verified Legal Identity",
-    "siretLabel": "SIRET",
-    "sirenLabel": "SIREN",
-    "officeLabel": "Office",
+    "eyebrow": "About",
+    "h1": "A workshop led by a senior engineer.",
+    "intro": "Lonside is a bespoke software studio focused on going to production: securing what runs in demo and connecting AI to existing enterprise systems.",
+    "networkTitle": "The network",
+    "networkText": "Trusted independent developers, selected project by project, under NDA and full IP assignment contracts.",
+    "networkDetail": "A single senior technical point of contact leads your project end to end. When the scope calls for targeted support (UI, integrations, testing), we bring in developers we already work with under the same engineering standards.",
+    "structureTitle": "The structure",
+    "structureConfigured": "Lonside invoices through {caeName}, a French business and employment cooperative (CAE).",
+    "structureUnconfigured": "Lonside invoices through a French business and employment cooperative (CAE). Full cooperative details will be published here once finalized.",
     "emailLabel": "Email",
-    "standardsTitle": "Non-negotiable engineering standards",
-    "standards": [
-      {
-        "num": "01",
-        "title": "Contractual delivery & fixed scope",
-        "desc": "Scope is locked before line one of code. Pricing never moves, and every 48h of studio delay triggers an automatic 10% fee penalty."
-      },
-      {
-        "num": "02",
-        "title": "100% private GitHub IP transfer",
-        "desc": "Every commit, SQL migration, and UI component lives on your private GitHub repository from day one. Zero proprietary lock-in."
-      },
-      {
-        "num": "03",
-        "title": "Production-grade security & SEO",
-        "desc": "Strict TypeScript, PostgreSQL RLS, CSP/HSTS headers, GDPR telemetry, and technical SEO baked into every shipped build."
-      }
-    ],
-    "ctaTitle": "Talk directly with the Lead Architect",
-    "ctaDescription": "15 minutes to scope your product architecture, lock your timeline, and confirm fixed pricing.",
-    "ctaCaseStudies": "Case studies"
-  },
-  "estimation": {
-    "metaTitle": "MVP & Web Application Scope Estimator — Lonside Studio",
-    "metaDescription": "Estimate your SaaS MVP, Next.js web app, or custom Shopify scope, fixed post-scoping budget (from €4,900 to €13,900+ or custom quote), and timeline in 30 seconds.",
-    "schemaName": "Lonside Sprint Scope & Pricing Estimator",
-    "breadcrumbLabel": "Estimator",
-    "eyebrow": "Interactive Scope Simulator",
-    "h1Prefix": "Estimate your sprint,",
-    "h1Highlight": "in 30 seconds.",
-    "intro": "Select your product type and required technical modules to identify the exact Lonside fixed-price sprint and guaranteed delivery window.",
-    "step1Label": "01 // Select your primary objective",
-    "step2Label": "02 // Core technical modules required",
-    "recommendedLabel": "Recommended format",
-    "deliveryLabel": "Delivery",
-    "warrantyLabel": "Warranty",
-    "ipLabel": "Code IP",
-    "ipValue": "100% GitHub",
-    "lockScopeCta": "Lock scope in 15 min",
-    "writtenBriefCta": "Send written brief",
-    "projectOptions": {
-      "mvp": {
-        "title": "SaaS MVP / First Launch",
-        "subtitle": "Validate fast with paying users"
-      },
-      "webapp": {
-        "title": "Custom Next.js Web App",
-        "subtitle": "Portal, marketplace, or business tool"
-      },
-      "saas": {
-        "title": "Multi-Role B2B SaaS",
-        "subtitle": "Complex workflows, data & multi-tenancy"
-      },
-      "squad": {
-        "title": "Senior Engineering Squad",
-        "subtitle": "Continuous monthly product velocity"
-      }
-    },
-    "moduleOptions": {
-      "auth": "Multi-role auth & permissions (RLS)",
-      "stripe": "Stripe billing & subscriptions",
-      "api": "Third-party APIs, webhooks & AI pipelines",
-      "seo": "Multi-language SEO & PostHog analytics"
-    },
-    "recommendations": {
-      "launch": {
-        "tier": "Sprint Launch",
-        "price": "From €6,900 excl. VAT (Fixed post-scoping)",
-        "timeline": "14 business days guaranteed",
-        "warranty": "30-day corrective warranty",
-        "summary": "Production-ready web application or SaaS MVP with auth, Stripe billing, technical SEO, and 100% private GitHub code ownership."
-      },
-      "scale": {
-        "tier": "Sprint Scale",
-        "price": "From €13,900 excl. VAT (Fixed post-scoping)",
-        "timeline": "30 business days (2 milestones)",
-        "warranty": "45-day corrective warranty",
-        "summary": "Multi-role platform, hardened multi-tenant PostgreSQL RLS, API & computation engines, automated tests, and 100% GitHub handover."
-      },
-      "squad": {
-        "tier": "Immersion Squad",
-        "price": "From €5,500 excl. VAT / mo",
-        "timeline": "Start within 5 business days",
-        "warranty": "Flexible monthly allocation",
-        "summary": "A dedicated senior Lead Architect embedded directly in your Slack & GitHub to accelerate your roadmap."
-      }
-    }
+    "heroImageAlt": "Minimalist monochrome photograph of the Lonside workshop under raking side light",
+    "heroImageCaption": "Workshop // Side light"
   },
   "portfolio": {
-    "hubMetaTitle": "Case Studies & Shipped Products — Lonside Studio",
-    "hubMetaDescription": "Production web applications, SaaS platforms, and data engines engineered by Lonside Studio in fixed 14 to 35-day sprints with 100% GitHub code ownership.",
+    "hubMetaTitle": "Projects & Production Software — Lonside Studio",
+    "hubMetaDescription": "Production web apps, SaaS platforms, and core business systems built by Lonside Studio with reliable architecture, automated tests, and full GitHub ownership.",
     "breadcrumbLabel": "Case Studies",
     "eyebrow": "Engineering Dossiers",
     "h1Prefix": "Production case studies,",
@@ -555,7 +379,7 @@
       "fallbackTitle": "{client} — {industry} Case Study",
       "allDossiers": "All dossiers",
       "shippedInDays": "Shipped in {days} days",
-      "proprietaryBadge": "Lonside Studio Venture",
+      "proprietaryBadge": "Lonside Project",
       "visitLive": "Visit live platform",
       "buildSimilar": "Build a similar product",
       "videoHeading": "Product Walkthrough & Architecture Teardown",
@@ -598,504 +422,75 @@
       "otherDossiersTitle": "Other engineering dossiers"
     }
   },
-  "services": {
-    "ui": {
-      "estimateLink": "Estimate my scope →",
-      "fixedInvestmentLabel": "Fixed Investment",
-      "timelineLabel": "Timeline",
-      "warrantyLabel": "Protection",
-      "simulateCta": "Simulate scope & budget",
-      "idealForHeading": "Designed specifically for",
-      "comparisonTitle": "Lonside Studio vs alternatives",
-      "comparisonHeaders": {
-        "criterion": "Criterion",
-        "lonside": "Lonside Studio",
-        "freelance": "Solo Freelancer",
-        "traditional": "Traditional Consultancy"
-      },
-      "proofTitle": "Shipped proof in production",
-      "allDossiers": "All dossiers →",
-      "readArchDossier": "Read architecture dossier →",
-      "faqTitle": "Frequently asked questions",
-      "otherCapabilities": "Other Lonside Studio capabilities"
-    },
-    "items": {
-      "sprint-mvp-14-jours": {
-        "metaTitle": "14-Day Fixed-Price MVP Sprint — Lonside Studio",
-        "metaDescription": "Ship your production SaaS MVP or custom web application in 14 business days. Fixed post-scoping fee from €6,900, 100% GitHub code ownership, and 30-day warranty.",
-        "eyebrow": "Sprint Launch // 14 Business Days",
-        "h1": "Your production SaaS MVP,",
-        "h1Muted": "shipped in 14 business days.",
-        "intro": "Turn a validated concept into a live, secure web application ready to onboard real users and collect Stripe revenue in two weeks. Zero account managers, zero budget creep, 100% IP transfer from commit one.",
-        "priceLabel": "From €6,900 excl. VAT",
-        "timelineLabel": "14 guaranteed business days",
-        "warrantyLabel": "30-day corrective warranty",
-        "idealFor": [
-          "Founders validating demand with production software instead of throwaway prototypes",
-          "Pre-seed and seed teams preparing investor demos or onboarding their first 50 paying users",
-          "SMBs launching a customer portal or internal tool without enduring a 6-month build cycle"
-        ],
-        "deliverablesTitle": "Everything shipped live in 14 days",
-        "deliverables": [
-          {
-            "title": "Responsive full-stack web application",
-            "desc": "Precision mobile-first interface built on Next.js 16 and strict TypeScript, engineered for Core Web Vitals and clean technical SEO from day one."
-          },
-          {
-            "title": "Authentication, sessions & hardened database",
-            "desc": "PostgreSQL / Supabase schema with Row Level Security (RLS), session management, and strict tenant data isolation."
-          },
-          {
-            "title": "Stripe billing & transactional email stack",
-            "desc": "Stripe Checkout, recurring subscriptions, customer billing portal, and Resend transactional notifications ready to generate revenue at launch."
-          },
-          {
-            "title": "100% GitHub transfer & Handover Pack",
-            "desc": "Every commit lands directly in your private GitHub repository alongside architecture documentation and a Loom code walkthrough."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Time to production",
-            "lonside": "14 contractual business days",
-            "freelance": "4–10 unpredictable weeks",
-            "traditional": "3–6 months (heavy committees)"
-          },
-          {
-            "criterion": "Pricing certainty",
-            "lonside": "From €6,900 fixed post-scoping",
-            "freelance": "Open-ended day rates",
-            "traditional": "€25,000–€60,000+ with change orders"
-          },
-          {
-            "criterion": "Source code ownership",
-            "lonside": "100% in your GitHub from day 1",
-            "freelance": "Often transferred at the end",
-            "traditional": "Frequent vendor lock-in"
-          },
-          {
-            "criterion": "Who builds it",
-            "lonside": "Directly the Lead Architect",
-            "freelance": "Single-track skill set",
-            "traditional": "Sales & project manager layers"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Can a 14-day MVP really be production-grade with zero technical debt?",
-            "a": "Yes. We eliminate discovery bloat and build on our battle-tested Next.js 16, TypeScript, PostgreSQL, and Stripe foundation—dedicating 100% of sprint bandwidth to your core differentiating workflow."
-          },
-          {
-            "q": "What happens if the studio misses the locked delivery date?",
-            "a": "Delivery dates are backed by a contractual SLA: a 10% fee refund applies for every 48 hours of studio-attributable delay."
-          },
-          {
-            "q": "Can our internal engineers take over immediately after launch?",
-            "a": "Yes. You hold 100% ownership of the private GitHub repo built on standard TypeScript and React conventions, backed by our complete Handover Pack."
-          }
-        ]
-      },
-      "application-web-nextjs": {
-        "metaTitle": "Custom Next.js & TypeScript Web Application Studio — Lonside Studio",
-        "metaDescription": "Independent studio specializing in Next.js 16, React, and strict TypeScript web applications. Sub-120ms speed, Core Web Vitals > 95, clean SEO, and 100% code ownership.",
-        "eyebrow": "Frontend & Full-Stack Engineering // Next.js 16",
-        "h1": "Next.js web applications,",
-        "h1Muted": "engineered for speed.",
-        "intro": "We architect and ship custom web applications on Next.js 16 (App Router, Server Components, strict TypeScript). Instant user interfaces, rock-solid technical SEO, and clean codebases any senior team can maintain.",
-        "priceLabel": "From €6,900 excl. VAT",
-        "timelineLabel": "14 to 30 business days",
-        "warrantyLabel": "Core Web Vitals & SLA included",
-        "idealFor": [
-          "Companies whose web product must excel at both organic SEO acquisition and interactive speed",
-          "Teams migrating a sluggish SPA or legacy stack to Next.js 16 and TypeScript",
-          "Client portals, marketplaces, interactive calculators, and high-traffic B2B platforms"
-        ],
-        "deliverablesTitle": "Lonside Next.js engineering standards",
-        "deliverables": [
-          {
-            "title": "Hybrid App Router, SSR & SSG architecture",
-            "desc": "Disciplined separation between Server Components and client interactivity for sub-120ms TTFB and 100% crawlable HTML."
-          },
-          {
-            "title": "Strict TypeScript & end-to-end validation",
-            "desc": "Typed data contracts from PostgreSQL schemas to Zod API routes, eliminating entire classes of production regressions."
-          },
-          {
-            "title": "Built-in technical SEO, i18n & structured data",
-            "desc": "Canonical URL hygiene, bidirectional hreflang, Schema.org JSON-LD, dynamic sitemaps, and top-tier Core Web Vitals out of the box."
-          },
-          {
-            "title": "Hardened HTTP security & telemetry",
-            "desc": "Strict CSP, HSTS, API rate limiting, GDPR-compliant PostHog analytics, and automated regression tests."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Mobile LCP performance",
-            "lonside": "RSC / Edge-first architecture",
-            "freelance": "Often heavy client-side SPA",
-            "traditional": "Bloated boilerplate & plugins"
-          },
-          {
-            "criterion": "TypeScript code quality",
-            "lonside": "Strict mode + CI + Lead Architect",
-            "freelance": "Varies widely per contractor",
-            "traditional": "Mixed junior/mid turnover"
-          },
-          {
-            "criterion": "Technical SEO readiness",
-            "lonside": "Built into routing & SSG from day 1",
-            "freelance": "Often an afterthought",
-            "traditional": "Billed as a separate add-on"
-          },
-          {
-            "criterion": "Delivery predictability",
-            "lonside": "Fixed 14–30 day sprints",
-            "freelance": "Rolling timelines",
-            "traditional": "Quarterly waterfall delays"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Why does Lonside standardize on Next.js 16 and TypeScript?",
-            "a": "Next.js unifies server-rendered speed, technical SEO, and modern React interactivity on the industry’s most maintainable and hireable web engineering stack."
-          },
-          {
-            "q": "Can you migrate an existing web app or no-code prototype to Next.js?",
-            "a": "Yes. We handle clean migrations from legacy stacks or no-code tools while preserving SEO equity with zero-hop 301 redirects and safe database migrations."
-          },
-          {
-            "q": "Is hosting locked to Lonside?",
-            "a": "Never. We deploy directly into your own Vercel, AWS, Scaleway, or Docker infrastructure so you retain 100% operational sovereignty."
-          }
-        ]
-      },
-      "plateforme-saas-sur-mesure": {
-        "metaTitle": "Custom B2B SaaS Platform Engineering (30 Days) — Lonside Studio",
-        "metaDescription": "Multi-tenant B2B SaaS platforms, role-based portals, real-time engines, and Stripe billing shipped in 30 days from €13,900 fixed post-scoping (or multi-sprint quote).",
-        "eyebrow": "Sprint Scale // 30 Business Days",
-        "h1": "Custom B2B SaaS platforms,",
-        "h1Muted": "architected to scale.",
-        "intro": "Built for ambitious software products beyond a basic MVP: multi-role portals (Admin, Operator, Customer), hermetic multi-tenant isolation, real-time engines, API integrations, and automated billing—shipped live in 30 business days.",
-        "priceLabel": "From €13,900 excl. VAT",
-        "timelineLabel": "30 business days (2 milestones)",
-        "warrantyLabel": "45-day corrective warranty",
-        "idealFor": [
-          "B2B founders launching vertical SaaS in PropTech, Supply Chain, Mobility, EventTech, or FinTech",
-          "Companies replacing brittle spreadsheets or saturated no-code tools with proprietary software",
-          "Teams requiring strict multi-tenant security, granular RBAC, real-time webhooks, and automated test suites"
-        ],
-        "deliverablesTitle": "Complete Sprint Scale blueprint (30 days)",
-        "deliverables": [
-          {
-            "title": "Hermetic multi-tenancy & granular RBAC",
-            "desc": "Database-level tenant isolation with PostgreSQL RLS, multi-role permissions, and audit trails built in from commit one."
-          },
-          {
-            "title": "Business computation engines & real-time sync",
-            "desc": "Predictive pipelines, geospatial dispatch, idempotent webhooks, background jobs, and live operational dashboards."
-          },
-          {
-            "title": "B2B Stripe billing & compliance workflows",
-            "desc": "Tiered subscriptions, consolidated enterprise invoicing, Stripe Connect, or eIDAS-certified digital signing."
-          },
-          {
-            "title": "Automated test suite & full handover",
-            "desc": "Unit and integration coverage on critical flows, architecture documentation, and Loom walkthrough pushed to your private GitHub."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Multi-tenant data security",
-            "lonside": "Native PostgreSQL RLS + RBAC",
-            "freelance": "Often fragile app-level filters",
-            "traditional": "Slow specification overhead"
-          },
-          {
-            "criterion": "Total V1 investment",
-            "lonside": "From €13,900 fixed (or multi-sprint quote)",
-            "freelance": "€20k–€40k unpredictable",
-            "traditional": "€60k–€150k+ enterprise quotes"
-          },
-          {
-            "criterion": "Testing & maintainability",
-            "lonside": "Automated tests + Handover Pack",
-            "freelance": "Seldom included by default",
-            "traditional": "Often dropped when over budget"
-          },
-          {
-            "criterion": "Post-launch protection",
-            "lonside": "45-day corrective warranty included",
-            "freelance": "Billed hourly for fixes",
-            "traditional": "Mandatory monthly retainer"
-          }
-        ],
-        "faq": [
-          {
-            "q": "How are the 30 business days structured?",
-            "a": "Across two crisp milestones: Milestone 1 (Days 1–15) ships data architecture, multi-role auth, and core business logic; Milestone 2 (Days 16–30) delivers integrations, billing, automated tests, and production rollout."
-          },
-          {
-            "q": "Can you integrate Python computation services or predictive models?",
-            "a": "Yes. When workloads require dedicated compute (such as inventory forecasting on Michi or sub-5ms dispatch on Bely), we pair Next.js with optimized PostgreSQL and Python FastAPI pipelines."
-          },
-          {
-            "q": "Where can we inspect real platforms you have shipped?",
-            "a": "Review our full architectural dossiers for Welqo (real-time PropTech + eIDAS), Bely (executive mobility dispatch), and Michi (supply chain forecasting)."
-          }
-        ]
-      },
-      "regie-tech-senior": {
-        "metaTitle": "Embedded Senior Next.js & TypeScript Engineering Squad — Lonside Studio",
-        "metaDescription": "Embed a senior full-stack Lead Architect directly into your Slack and GitHub from €5,500/month. Zero onboarding drag, flexible monthly cadence, zero long-term lock-in.",
-        "eyebrow": "Immersion Squad // Continuous Velocity",
-        "h1": "A senior embedded engineer,",
-        "h1Muted": "shipping from day one.",
-        "intro": "Accelerate your product roadmap without enduring 4-month hiring cycles or risky contractor roulette. A Lonside senior engineer plugs straight into your Slack, Linear, and GitHub with Lead Architect rigor.",
-        "priceLabel": "From €5,500 excl. VAT / mo",
-        "timelineLabel": "Flexible monthly allocation",
-        "warrantyLabel": "No long-term lock-in",
-        "idealFor": [
-          "Funded startups (Seed / Series A) needing immediate senior velocity on core roadmap milestones",
-          "Post-Launch or Scale clients iterating weekly on live customer feedback",
-          "CTOs and founders looking for an autonomous builder who architects, codes, and deploys cleanly"
-        ],
-        "deliverablesTitle": "How the Immersion Squad operates",
-        "deliverables": [
-          {
-            "title": "Native integration in Slack, GitHub & Linear",
-            "desc": "Zero account manager friction. Daily pull requests, thorough code reviews, and continuous shipping inside your CI/CD."
-          },
-          {
-            "title": "End-to-end product & system autonomy",
-            "desc": "Turns raw business requirements into clean data schemas, crisp UI, automated tests, and production releases."
-          },
-          {
-            "title": "Performance, technical SEO & debt elimination",
-            "desc": "Continuous codebase hardening, Core Web Vitals optimization, API security, and PostHog funnel instrumentation."
-          },
-          {
-            "title": "Transparent monthly flexibility",
-            "desc": "Predictable monthly allocation that scales up or pauses cleanly, with continuous knowledge transfer to your team."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Time to first PR",
-            "lonside": "Under 5 business days",
-            "freelance": "2–4 weeks of vetting",
-            "traditional": "3–6 months full-time hiring"
-          },
-          {
-            "criterion": "Guaranteed seniority",
-            "lonside": "Verified Lead Architect / Senior",
-            "freelance": "Inconsistent delivery quality",
-            "traditional": "Bait-and-switch junior staffing"
-          },
-          {
-            "criterion": "Monthly investment",
-            "lonside": "From €5,500 excl. VAT / mo",
-            "freelance": "€10k–€16k/mo full-time day rates",
-            "traditional": "€8k–€11k/mo loaded + recruiter fees"
-          },
-          {
-            "criterion": "Commitment",
-            "lonside": "Flexible monthly, zero lock-in",
-            "freelance": "Often 3-month minimum",
-            "traditional": "Rigid multi-quarter contracts"
-          }
-        ],
-        "faq": [
-          {
-            "q": "How is this different from traditional IT staffing firms?",
-            "a": "Zero outsourcing, zero sales layer, and zero junior handoffs. You collaborate directly with the senior engineer architecting and pushing production code into your repo."
-          },
-          {
-            "q": "Can we start an Immersion Squad on an existing codebase?",
-            "a": "Yes, provided your stack aligns with TypeScript, React / Next.js, Node.js, and PostgreSQL / Supabase. Week one includes a focused technical baseline audit."
-          },
-          {
-            "q": "How is weekly output tracked?",
-            "a": "Directly inside your Linear/GitHub pull requests, paired with a crisp weekly async summary of shipped features and upcoming priorities."
-          }
-        ]
-      },
-      "boutique-shopify-sur-mesure": {
-        "metaTitle": "Custom Shopify Store Development (14 Days) — Lonside Studio",
-        "metaDescription": "Launch a bespoke high-conversion Shopify D2C store in 14 business days (from €4,900 fixed post-scoping): custom Liquid + Tailwind theme, AJAX cart drawer & native SEO.",
-        "eyebrow": "Shopify D2C Sprint // 14 Business Days",
-        "h1": "Your custom Shopify flagship,",
-        "h1Muted": "engineered to convert.",
-        "intro": "Skip bloated templates weighed down by ten paid apps. We design and engineer your bespoke D2C Shopify storefront in custom Liquid & Tailwind: unmistakable editorial identity, smart AJAX cart drawer, European multi-currency setup, and crisp mobile speed shipped in 14 fixed business days.",
-        "priceLabel": "From €4,900 excl. VAT",
-        "timelineLabel": "14 guaranteed business days",
-        "warrantyLabel": "30-day corrective warranty",
-        "idealFor": [
-          "D2C brands (wellness, skincare, nutrition, fashion, premium craft) launching or upgrading their flagship store",
-          "Merchants looking to eliminate monthly third-party app bloat and unlock faster mobile checkout conversion",
-          "Founders selling across European multi-currency markets with physical goods, bundles, and digital downloads"
-        ],
-        "deliverablesTitle": "Delivered turnkey in 14 business days",
-        "deliverables": [
-          {
-            "title": "Bespoke Shopify Theme (Liquid + Tailwind CSS)",
-            "desc": "Editorial art direction tailored to your brand, modular sections editable in the native Shopify Customizer, and zero unnecessary JavaScript overhead."
-          },
-          {
-            "title": "Smart AJAX Cart Drawer & AOV Boosters",
-            "desc": "Zero-reload slide-over cart, live free-shipping progress bar, and one-tap contextual product upsells engineered natively in your theme."
-          },
-          {
-            "title": "EU Multi-Market, Payments & Legal Compliance",
-            "desc": "Shopify Payments, accelerated checkout (Apple Pay, Shop Pay), multi-currency localization across Europe, and full GDPR & legal store policies."
-          },
-          {
-            "title": "Native E-Commerce SEO & Autonomous Handover",
-            "desc": "Product Schema.org markup, live predictive search, clean instant collection filters, optimized sitemaps, and a Loom walkthrough for your team."
-          }
-        ],
-        "comparisonRows": [
-          {
-            "criterion": "Design & brand distinction",
-            "lonside": "100% custom Liquid + Tailwind theme",
-            "freelance": "Lightly tweaked off-the-shelf theme",
-            "traditional": "Slow cycles & €15,000–€40,000+ budgets"
-          },
-          {
-            "criterion": "Recurring third-party app fees",
-            "lonside": "Minimal (AJAX cart & upsells coded natively)",
-            "freelance": "Heavy app stack (€150–€400/month)",
-            "traditional": "Bloated plugins & paid retainers"
-          },
-          {
-            "criterion": "Mobile speed & conversion",
-            "lonside": "Core Web Vitals tuned & mobile-first",
-            "freelance": "Render-blocking third-party scripts",
-            "traditional": "Speed optimization billed separately"
-          },
-          {
-            "criterion": "Timeline & pricing",
-            "lonside": "14 business days • From €4,900 fixed",
-            "freelance": "Slipping schedule & add-on fees",
-            "traditional": "2–4 months of discovery overhead"
-          }
-        ],
-        "faq": [
-          {
-            "q": "Will my team be able to edit products, prices, and banners without a developer?",
-            "a": "100% yes. Every custom section connects cleanly to the native Shopify Theme Editor so you can launch drops, update pricing, and manage collections autonomously."
-          },
-          {
-            "q": "Do we own 100% of our custom Shopify theme code?",
-            "a": "Absolutely. Your custom theme lives directly inside your Shopify store and your private GitHub repository with zero proprietary licenses or ongoing vendor lock-in."
-          },
-          {
-            "q": "Can you migrate an existing WooCommerce, PrestaShop, or legacy Shopify store without losing SEO?",
-            "a": "Yes. We handle clean catalog imports, 301 URL redirect mapping, metadata preservation, and customer review migration so your search rankings stay protected."
-          }
-        ]
-      }
-    }
-  },
   "methodPage": {
-    "metaTitle": "14–30 Day Sprint Method, SLA & GitHub Handover — Lonside Studio",
-    "metaDescription": "Explore Lonside’s engineering protocol: fixed 14–30 day sprints, contractual delay penalties, 100% GitHub IP ownership, and Studio vs Freelance vs Consultancy comparison.",
-    "breadcrumbLabel": "Method & SLA",
-    "eyebrow": "Engineering Protocol & Guarantees",
-    "h1Prefix": "The method that makes shipping",
-    "h1Highlight": "mathematically predictable.",
-    "intro": "Most software projects slip because scope stays ambiguous, middlemen dilute context, and code remains hidden until launch week. Our studio protocol systematically removes every root cause of failure.",
-    "guaranteesTitle": "Four contractual clauses written in plain sight",
-    "guarantees": [
+    "metaTitle": "Method: from diagnostic to sprint — Lonside Studio",
+    "metaDescription": "How a fixed-price diagnostic works (3 to 5 business days), followed by a production sprint with 100% source code delivered to your GitHub.",
+    "breadcrumbLabel": "Method",
+    "eyebrow": "Method",
+    "h1": "First a diagnostic. Then a fixed-price plan.",
+    "intro": "We do not quote blindly. Every engagement starts with a fixed-price diagnostic on your actual code or system, then leads to a clear plan and a production sprint.",
+    "diagnosticEyebrow": "Phase 01",
+    "diagnosticTitle": "The fixed-price diagnostic (3 to 5 business days)",
+    "diagnosticIntro": "3 business days for a prototype, 5 business days for an enterprise AI project. Its fee is deducted if you continue with us.",
+    "diagnosticSteps": [
       {
         "num": "01",
-        "title": "10% / 48h delivery delay penalty",
-        "desc": "Every launch date is backed by a binding SLA. If the studio misses a deadline due to studio-side execution, a 10% fee refund applies per 48 hours of delay."
+        "title": "Kickoff and read-only access",
+        "desc": "30-minute kickoff call, NDA signed, and read-only access to your repository or test environment."
       },
       {
         "num": "02",
-        "title": "100% private GitHub IP from Day 1",
-        "desc": "Every commit, PostgreSQL migration, and automated test lands directly inside your private GitHub organization. Zero vendor lock-in."
+        "title": "Full technical review",
+        "desc": "Audit of security, access control, data, payments, tests, deployment, or integration with your existing system."
       },
       {
         "num": "03",
-        "title": "Zero Data Retention (ZDR) security",
-        "desc": "PostgreSQL RLS tenant isolation, strict CSP/HSTS headers, and Zero Data Retention AI governance ensuring your code and data remain strictly confidential."
-      },
-      {
-        "num": "04",
-        "title": "30 to 45-day corrective warranty",
-        "desc": "Post-launch, any deviation from the agreed scope is fixed at zero extra cost, backed by a full technical Handover Pack and Loom code walkthrough."
+        "title": "Handover and fixed-price plan",
+        "desc": "Delivery of a prioritized report, a walkthrough video, and a clear action plan. You are free to continue with us or in-house."
       }
     ],
-    "protocolTitle": "Day-by-day execution of a Lonside sprint",
-    "protocolSteps": [
+    "sprintEyebrow": "Phase 02",
+    "sprintTitle": "The production sprint",
+    "sprintIntro": "Proposed only after the diagnostic, based on the action plan. Written scope, fixed price, verifiable deliverables.",
+    "sprintSteps": [
       {
-        "window": "Days 1–2",
-        "title": "Architecture scoping & scope lock",
-        "desc": "Finalizing critical user journeys, PostgreSQL RLS data model, business rules, and acceptance criteria. Fixed price and launch date are locked in."
+        "num": "01",
+        "title": "Written scope and GitHub repository",
+        "desc": "Written sign-off on fixes, tests, and integrations included in the sprint. Code is pushed directly to your GitHub repository from day one."
       },
       {
-        "window": "Days 3–11",
-        "title": "Continuous assembly on live previews",
-        "desc": "Daily commits to your GitHub repo and live staging previews. You test real working software every 48 hours instead of waiting until month-end."
+        "num": "02",
+        "title": "Hardening, tests, and staging previews",
+        "desc": "Security fixes, automated tests on critical flows, integration with your infrastructure, and regular progress updates."
       },
       {
-        "window": "Days 12–14+",
-        "title": "Automated tests, security, SEO & handover",
-        "desc": "Regression test suite, Core Web Vitals tuning, HTTP security headers, production deployment on your cloud account, and complete architecture handover."
+        "num": "03",
+        "title": "Go-live and handover",
+        "desc": "Production deployment, operational documentation, environment variables on your own accounts, and complete handover video."
       }
     ],
-    "scopeChangeTitle": "Out-of-scope change request protocol",
-    "scopeChangeIntro": "Real products evolve as you test live previews. Rather than saying no or billing blindly, every new requirement added after scope lock follows a crisp two-option protocol:",
+    "scopeChangeTitle": "Handling out-of-scope requests",
+    "scopeChangeIntro": "If a new need appears during the sprint, we follow a simple two-option rule:",
     "scopeChangeOptions": [
       {
-        "badge": "Option A // Recommended — Zero delay",
-        "title": "Logged to Post-Launch Backlog",
-        "desc": "The new feature is documented and prioritized for Sprint 2 or Immersion Squad continuity. Your initial launch date and sealed fixed fee stay untouched down to the day and euro."
+        "badge": "Option A // Zero delay",
+        "title": "Added to the post-launch backlog",
+        "desc": "The request is documented for a next step. Your current sprint deadline and fixed fee stay untouched."
       },
       {
-        "badge": "Option B // If launch-critical",
-        "title": "24-Hour Express Addendum",
-        "desc": "If the addition is required prior to go-live, we issue a written mini-addendum within 24 hours specifying the exact fixed cost and added days, approved jointly before any code is written."
+        "badge": "Option B // If required before launch",
+        "title": "Written addendum within 24 hours",
+        "desc": "We send a clear written addendum stating the fixed cost and added days, approved before any development begins."
       }
     ],
-    "comparisonTitle": "Cost & Risk Comparison: Independent Studio vs Freelancer vs Consultancy",
-    "comparisonHeaders": {
-      "criterion": "Key criterion",
-      "lonside": "Lonside Studio",
-      "freelance": "Solo Freelancer",
-      "esn": "Traditional Consultancy"
-    },
-    "comparisonRows": [
-      {
-        "criterion": "Budget predictability",
-        "lonside": "Fixed post-scoping (from €4,900 to €13,900+ excl. VAT or multi-sprint quote)",
-        "freelance": "Open day rates, frequent +30% to +80% drift",
-        "esn": "Heavy quotes + paid change orders"
-      },
-      {
-        "criterion": "Speed to live revenue",
-        "lonside": "14–30 contractual business days",
-        "freelance": "1–3 months depending on availability",
-        "esn": "4–9 months of committee cycles"
-      },
-      {
-        "criterion": "Design + Product + Infra unity",
-        "lonside": "Unified under a full-stack Lead Architect",
-        "freelance": "Usually frontend-only or backend-only",
-        "esn": "Siloed teams with context loss"
-      },
-      {
-        "criterion": "GitHub ownership & handover",
-        "lonside": "100% in your repo from commit one",
-        "freelance": "Late handover or sparse docs",
-        "esn": "Ongoing maintenance lock-in"
-      }
+    "exclusionsLabel": "What is excluded by default",
+    "exclusions": [
+      "Hosting, third-party licenses, and monthly AI API usage remain billed directly on your own accounts.",
+      "Full visual rebrands or marketing copywriting are not part of a technical diagnostic.",
+      "Ongoing maintenance can be proposed after go-live, never imposed."
     ],
-    "ctaTitle": "Ready to scope your sprint in 15 minutes?",
-    "ctaDescription": "Speak directly with the Lead Architect to validate architecture and lock a fixed-price sprint.",
-    "ctaEstimator": "Estimate my sprint"
+    "linkPrototype": "See the Prototype Diagnostic",
+    "linkIa": "See the AI Diagnostic"
   },
   "status": {
     "metaTitle": "Supervision & Telemetry — Lonside Studio",
@@ -1138,80 +533,284 @@
       "emptyHint": "Click \"Emit Test Event\" or interact with the site to see real-time triggers."
     }
   },
-  "bordeauxPage": {
-    "metaTitle": "Software Engineering, Next.js & Shopify Studio in Bordeaux — Lonside Studio",
-    "metaDescription": "Independent software studio based in Bouliac (Bordeaux, Nouvelle-Aquitaine, France). Custom Next.js apps, SaaS MVPs & Shopify D2C stores shipped in 14–30 days at fixed price.",
-    "breadcrumbLabel": "Bordeaux & Nouvelle-Aquitaine",
-    "eyebrow": "Independent Studio // Bordeaux & Nouvelle-Aquitaine, France",
-    "h1Prefix": "Software, SaaS & Shopify studio,",
-    "h1Highlight": "rooted in Bordeaux.",
-    "intro": "Headquartered in Bouliac on the doorstep of Bordeaux, Lonside Studio partners with founders, startups, and SMBs across Gironde, Nouvelle-Aquitaine, and international markets to design and ship custom Next.js applications, B2B SaaS platforms, and Shopify D2C stores in 14–30 guaranteed business days—with 100% GitHub IP handover.",
-    "kpi1Label": "Headquarters",
-    "kpi1Value": "Bouliac · Bordeaux, FR",
-    "kpi2Label": "Fixed Sprints",
-    "kpi2Value": "14–30 guaranteed days",
-    "kpi3Label": "Code Ownership",
-    "kpi3Value": "100% on your GitHub",
-    "territoryLabel": "Service Area",
-    "territoryTitle": "Bordeaux Métropole, Gironde & Nouvelle-Aquitaine",
-    "territoryDesc": "Available for in-person scoping workshops across Bordeaux Métropole (Bouliac, Central Bordeaux, Euratlantique, Mérignac, Pessac, Talence, Bègles) alongside seamless remote delivery across France, Europe, and North America.",
-    "zones": [
-      "Bordeaux Center",
-      "Bouliac (33270)",
-      "Euratlantique",
-      "Mérignac",
-      "Pessac",
-      "Talence",
-      "Bègles",
-      "Arcachon Bay",
-      "Gironde (33)",
-      "Nouvelle-Aquitaine"
-    ],
-    "officeCardLabel": "Verified French Headquarters",
-    "officeCardDesc": "Zero offshore outsourcing and zero sales layers: every product delivered for our Bordeaux and international clients is architected and engineered directly by our Lead Architect.",
-    "officeAddressLabel": "Location",
-    "officeEmailLabel": "Direct email",
-    "servicesHeading": "Fixed-price engineering capabilities from Bordeaux",
-    "advantagesTitle": "Why partner with an independent Bordeaux engineering studio",
-    "advantages": [
+  "lillePage": {
+    "metaTitle": "Bespoke software studio in Lille — Lonside",
+    "metaDescription": "Lonside in Lille and Hauts-de-France: production hardening for AI/no-code prototypes and enterprise AI integration at a fixed price.",
+    "eyebrow": "Lille & Hauts-de-France",
+    "h1": "From demo to production, in Lille and remotely.",
+    "intro": "Lonside helps founders and SMBs across Lille and Hauts-de-France harden their prototypes and integrate AI into their existing systems.",
+    "ctaPrototype": "I have a prototype",
+    "ctaIa": "I have an AI project"
+  },
+  "engagements": {
+    "title": "Our contractual commitments",
+    "items": [
       {
-        "num": "01",
-        "title": "Sealed budget & contractual deadline",
-        "desc": "From €4,900 (14-day Shopify D2C store), from €13,900 (30-day SaaS), or custom multi-sprint enterprise programs: fixed post-scoping fee backed by a 10% delay penalty per 48h."
+        "label": "Deadlines",
+        "title": "Late delivery penalty: 10% per 48 hours",
+        "desc": "Every delivery date is written into the contract. If a delay is our fault, a 10% reduction applies for each 48-hour period."
       },
       {
-        "num": "02",
-        "title": "Local presence, global engineering standards",
-        "desc": "In-person kickoff workshops across Bordeaux Métropole combined with async high-velocity shipping directly inside your Slack, Linear, and private GitHub."
-      },
-      {
-        "num": "03",
-        "title": "Zero vendor lock-in",
-        "desc": "Unlike traditional vendors that keep your infrastructure hostage, 100% of your Next.js, TypeScript, PostgreSQL, or Shopify Liquid codebase belongs to you from day one."
+        "label": "After delivery",
+        "title": "30-day corrective warranty",
+        "desc": "For 30 days after going live, any defect against the agreed scope is fixed at no extra cost."
       }
+    ]
+  },
+  "caeBlock": {
+    "nameLabel": "Cooperative",
+    "legalFormLabel": "Legal form",
+    "siretLabel": "SIRET",
+    "addressLabel": "Address",
+    "missing": "CAE block hidden in production. Fields to fill in src/lib/cae.ts: {fields}."
+  },
+  "prototypePage": {
+    "metaTitle": "AI & No-Code Prototype Diagnostic — Lonside Studio",
+    "metaDescription": "Lovable, Bolt, Cursor, or Bubble prototype: in {days} business days ({price} excl. VAT), we audit security, access, payments, and deployment.",
+    "eyebrow": "Door 01 // Prototype",
+    "h1": "Your app runs in demo. Let's make it safe for your customers.",
+    "forWhomLabel": "Who it's for",
+    "forWhom": "Founders and small businesses who built an app with Lovable, Bolt, Cursor, Bubble, or a similar tool, and hesitate to open it to real users.",
+    "problemsLabel": "Common findings",
+    "problemsTitle": "What blocks going to production",
+    "problems": [
+      "Data readable without signing in",
+      "Fragile authentication and roles",
+      "Payments failing silently",
+      "No automated tests",
+      "Manual deployment",
+      "Nobody to maintain the code"
     ],
-    "proofTitle": "Products shipped to production",
-    "faqTitle": "Frequently asked questions — Bordeaux & Nouvelle-Aquitaine",
+    "offerLabel": "Single offer",
+    "offerName": "Prototype Diagnostic",
+    "launchPriceBadge": "Launch price",
+    "priceSuffix": "excl. VAT",
+    "deliveryLabel": "Turnaround",
+    "deliveryValue": "{days} business days",
+    "deliverablesLabel": "What you receive",
+    "deliverables": [
+      "Review of security, access control, data, payments, and deployment",
+      "Prioritized report",
+      "Fixed-price action plan",
+      "Walkthrough video"
+    ],
+    "priceNote": "The diagnostic ends with a fixed-price plan. Its fee is deducted if you continue with us, and refunded if the report teaches you nothing new.",
+    "cta": "Book the diagnostic",
+    "faqLabel": "Frequently asked questions",
+    "faqTitle": "Before booking",
     "faq": [
       {
-        "q": "Can we meet in person in Bordeaux to scope our project?",
-        "a": "Yes. Following a quick 15-minute video qualification call, we gladly host in-person product scoping workshops across Bordeaux Métropole (Bouliac, Central Bordeaux, Euratlantique, Mérignac, or Pessac)."
+        "q": "Do I need to share access to the code?",
+        "a": "Yes, read-only access to your repository (or no-code workspace) and a test environment—never production secrets unless strictly needed. We sign an NDA before any review."
       },
       {
-        "q": "What types of software do you build for companies in Bordeaux & Nouvelle-Aquitaine?",
-        "a": "We specialize in 14-day B2B SaaS MVPs, high-speed Next.js & TypeScript web applications, 30-day multi-role operational platforms, and bespoke high-conversion Shopify D2C stores."
+        "q": "What happens if you find many issues?",
+        "a": "The report ranks every finding by severity: what blocks launch, what should be fixed soon, and what can wait. The fixed-price plan leaves you completely free to decide the next step."
       },
       {
-        "q": "Do you only work with clients located in Bordeaux?",
-        "a": "Not at all. While headquartered in Bouliac (Bordeaux area, France), our Slack/GitHub delivery model serves founders and companies across Paris, France, Europe, and North America."
+        "q": "Do I own the code?",
+        "a": "Yes. The report and action plan are yours upon delivery, and if you proceed with a sprint, 100% of the code is delivered directly to your GitHub account."
       },
       {
-        "q": "How do we kick off a sprint with Lonside Studio?",
-        "a": "Run our 30-second scope estimator on /en/estimate or book a direct 15-minute call with our Lead Architect to lock scope, fixed budget, and your production go-live date."
+        "q": "Do you work with Lovable, Bubble, Supabase, Firebase?",
+        "a": "Yes. We work on both AI-generated apps built with Lovable, Bolt, Cursor, or Replit (often backed by Supabase or Firebase) and no-code prototypes (Bubble, Airtable, Make) that need hardening or migration."
       }
     ],
-    "ctaTitle": "Launching a web app, SaaS, or Shopify store from Bordeaux?",
-    "ctaDescription": "Book 15 minutes directly with our Lead Architect to validate feasibility, confirm your fixed price, and lock your delivery date.",
-    "ctaAbout": "Meet the studio"
+    "fallbackPrompt": "Don't have a prototype yet?",
+    "fallbackLinkText": "Let's talk."
+  },
+  "iaPage": {
+    "metaTitle": "Enterprise AI Diagnostic: Stack Integration — Lonside Studio",
+    "metaDescription": "AI integration on your ERP, CRM, or back-end: in {days} business days ({price} excl. VAT), architecture review, fixed sprint quote, and model costs.",
+    "eyebrow": "Door 02 // AI project",
+    "h1": "Your AI project, connected to your system and in production.",
+    "forWhomLabel": "Who it's for",
+    "forWhom": "SMBs with an existing system (ERP, CRM, line-of-business app, Java/Spring back-end or other) and an AI use case in mind: document assistant, workflow automation, or an agent connected to their tools.",
+    "problemsLabel": "Common findings",
+    "problemsTitle": "Why AI pilots stay stuck in demo",
+    "problems": [
+      "A pilot that never leaves demo stage",
+      "Answers that cannot be verified",
+      "Sensitive data that must stay protected",
+      "Unknown monthly operating cost",
+      "No one in-house to integrate it"
+    ],
+    "offerLabel": "Single offer",
+    "offerName": "AI Diagnostic",
+    "launchPriceBadge": "Launch price",
+    "priceSuffix": "excl. VAT",
+    "deliveryLabel": "Turnaround",
+    "deliveryValue": "{days} business days",
+    "deliverablesLabel": "What you receive",
+    "deliverables": [
+      "Prioritized use cases",
+      "Architecture and data review",
+      "Feasibility within your existing system",
+      "Sprint fixed-price quote",
+      "Estimated monthly model cost"
+    ],
+    "priceNote": "The diagnostic ends with a fixed-price plan. Its fee is deducted if you continue with us.",
+    "cta": "Book the AI diagnostic",
+    "faqLabel": "Frequently asked questions",
+    "faqTitle": "Before booking",
+    "faq": [
+      {
+        "q": "Where is our data hosted?",
+        "a": "On your own infrastructure or with a GDPR-compliant European host, depending on your constraints. Model calls are configured with zero data retention for training."
+      },
+      {
+        "q": "Which models do you use?",
+        "a": "We pick the model that fits the use case and budget: European or US APIs (Mistral, Anthropic, OpenAI, Google) or self-hosted models when confidentiality requires it."
+      },
+      {
+        "q": "Do you work with our internal teams?",
+        "a": "Yes. We work directly with your business and engineering teams (Java/Spring back-end, APIs, ERP, CRM) so the integration fits your existing system and stays maintainable in-house."
+      },
+      {
+        "q": "What is included in the quote?",
+        "a": "A clear scope for the first production sprint, a fixed price, a turnaround in business days, IT prerequisites, and an estimate of monthly model usage costs."
+      }
+    ],
+    "fallbackPrompt": "Need an AI engineer embedded in your team?",
+    "fallbackLinkText": "Let's talk."
+  },
+  "errorPage": {
+    "status": "error // 500",
+    "title": "Something went wrong",
+    "description": "This page could not be rendered properly. No internal details are exposed. You can retry or return to the home page.",
+    "retry": "Try again",
+    "backHome": "Back to home"
+  },
+  "diagrams": {
+    "demoToProd": {
+      "ariaLabel": "Diagram showing transition from demo to production with Lonside",
+      "headerTag": "Blueprint // Demo → Production",
+      "headerRight": "Fixed diagnostic · Code on your GitHub",
+      "beforeTag": "Before",
+      "beforeTitle": "In demo",
+      "beforeTools": "Lovable · Bolt · Bubble · AI pilot",
+      "beforeItems": [
+        "Data readable without login",
+        "Fragile auth and roles",
+        "Zero automated tests",
+        "Unclear costs & manual deploy"
+      ],
+      "bridgeSteps": [
+        {
+          "num": "01",
+          "label": "Diagnostic (3–5d)"
+        },
+        {
+          "num": "02",
+          "label": "Fixed-price plan"
+        },
+        {
+          "num": "03",
+          "label": "Production sprint"
+        }
+      ],
+      "afterTag": "After",
+      "liveBadge": "Live",
+      "afterTitle": "Ready for customers",
+      "afterSub": "Hardened · Tested · Maintainable",
+      "afterItems": [
+        "Access & data locked down",
+        "Payments & flows verified",
+        "Automated tests & CI/CD",
+        "100% on your GitHub"
+      ],
+      "stageHint": "Select a stage to inspect details",
+      "stageDetails": {
+        "before": "Common situation: the interface shines in demo, while missing access rules, fragile webhooks, and hidden costs block real customers.",
+        "bridge": "Lonside process: full code or stack inspection in 3 to 5 business days, written fixed-price plan, then a hardening sprint.",
+        "after": "Delivered outcome: tested, monitored software shipped with CI/CD and 100% of source code on your GitHub repository."
+      }
+    },
+    "prototypeAudit": {
+      "ariaLabel": "{days}-day technical audit schematic",
+      "tag": "Audit map // 5 layers inspected",
+      "duration": "{days} business days · Fixed price",
+      "layers": [
+        {
+          "num": "01",
+          "name": "Auth & permissions",
+          "check": "Sessions, admin roles, access leaks"
+        },
+        {
+          "num": "02",
+          "name": "Database & secrets",
+          "check": "RLS rules, exposed keys, backups"
+        },
+        {
+          "num": "03",
+          "name": "Payments & logic",
+          "check": "Stripe webhooks, silent failures"
+        },
+        {
+          "num": "04",
+          "name": "Quality & tests",
+          "check": "Critical paths, blocking debt"
+        },
+        {
+          "num": "05",
+          "name": "Deploy & handover",
+          "check": "CI/CD, env vars, GitHub repo"
+        }
+      ],
+      "outputTag": "What you get",
+      "outputs": [
+        "Prioritized report",
+        "Fixed-price plan",
+        "Walkthrough video",
+        "Fee deducted from sprint"
+      ]
+    },
+    "aiIntegration": {
+      "ariaLabel": "Enterprise AI integration architecture schematic",
+      "tag": "Architecture // AI on your stack",
+      "duration": "{days} business days · Fixed price",
+      "nodes": [
+        {
+          "key": "si",
+          "tag": "01 // Source",
+          "title": "Your stack",
+          "items": [
+            "ERP / CRM",
+            "Java / Spring",
+            "Internal docs"
+          ]
+        },
+        {
+          "key": "gateway",
+          "tag": "02 // Control",
+          "title": "Lonside layer",
+          "items": [
+            "Access & filters",
+            "Guardrails",
+            "Cost caps"
+          ]
+        },
+        {
+          "key": "model",
+          "tag": "03 // Model",
+          "title": "Controlled AI",
+          "items": [
+            "Zero retention",
+            "EU hosting",
+            "Monthly cost estimate"
+          ]
+        },
+        {
+          "key": "team",
+          "tag": "04 // Usage",
+          "title": "Your teams",
+          "items": [
+            "Verifiable outputs",
+            "Inside your tools",
+            "Maintainable"
+          ]
+        }
+      ]
+    }
   }
 }

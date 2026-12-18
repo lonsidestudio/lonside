@@ -33,7 +33,10 @@ Ce document constitue la **spécification obligatoire et permanente** pour tout 
    - Typographies officielles :
      - **Titres & Display :** `Antonio` (majuscules, tracking serré, élégance horlogère).
      - **Corps de texte :** `Inter` (lisibilité optimale, rendu net).
-     - **Données, métriques & code :** `Geist Mono` (précision technique).
+     - **Repères (numéros d'étape, durées, prix, étiquettes) & code :** `JetBrains Mono` (précision technique). Geist est proscrit.
+     - **Citations :** serif italique `Instrument Serif` (classes `font-serif italic`), réservée aux citations.
+   - Toutes les polices sont déclarées une seule fois dans `src/lib/fonts.ts`.
+   - **Signature visuelle — La Ligne :** composant `src/components/ui/Ligne.tsx`, trait de 1 px qui se dessine en 350 ms à l'apparition d'une section ; aucune animation si `prefers-reduced-motion` est actif.
    - Les modifications UI ne doivent JAMAIS régresser le style graphique ou ajouter des couleurs non conformes.
 
 ---

@@ -1,8 +1,6 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import yaml from 'yaml';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../../keystatic.config';
+import { DEFAULT_OFFERS_CONFIG, type OffersConfig } from '@/lib/offers';
 
 export const reader = createReader(process.cwd(), keystaticConfig);
 
@@ -46,14 +44,6 @@ export interface LocalizedProject {
   productFaq: Array<{ question: string; answer: string }>;
   seoTitle: string;
   seoDescription: string;
-}
-
-export interface LocalizedFaqItem {
-  slug: string;
-  order: number;
-  question: string;
-  answer: string;
-  category: 'pricing' | 'ip' | 'tech' | 'guarantee' | 'handover' | 'quality';
 }
 
 /**
@@ -166,67 +156,6 @@ export async function getProjectBySlug(
 }
 
 /**
- * Récupère les questions/réponses de la FAQ ordonnées
- */
-export async function getFaqItems(locale: Locale = 'fr'): Promise<LocalizedFaqItem[]> {
-  const isEn = locale === 'en';
-  const faqDir = path.join(process.cwd(), 'content', 'faq');
-
-  let slugs: string[] = [];
-  try {
-    slugs = await reader.collections.faq.list();
-  } catch {
-    if (fs.existsSync(faqDir)) {
-      slugs = fs
-        .readdirSync(faqDir)
-        .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
-        .map((f) => f.replace(/\.ya?ml$/, ''));
-    }
-  }
-
-  const rawItems = await Promise.all(
-    slugs.map(async (slug) => {
-      let data: Record<string, unknown> | null = null;
-      try {
-        data = (await reader.collections.faq.read(slug)) as Record<string, unknown> | null;
-      } catch {}
-
-      // Si data est incomplet ou que questionFr est nul (problème de slugField Keystatic)
-      if (!data || !data.questionFr) {
-        try {
-          const filePath = path.join(faqDir, `${slug}.yaml`);
-          if (fs.existsSync(filePath)) {
-            const rawContent = fs.readFileSync(filePath, 'utf8');
-            data = yaml.parse(rawContent) as Record<string, unknown>;
-          }
-        } catch {}
-      }
-
-      return data ? { slug, data } : null;
-    })
-  );
-
-  return rawItems
-    .filter((item): item is NonNullable<typeof item> => item !== null)
-    .map(({ slug, data }) => {
-      const qFr = String(data.questionFr || '');
-      const qEn = String(data.questionEn || '');
-      const aFr = String(data.answerFr || '');
-      const aEn = String(data.answerEn || '');
-
-      return {
-        slug,
-        order: Number(data.order) || 99,
-        question: (isEn ? qEn : qFr) || qFr || qEn || '',
-        answer: (isEn ? aEn : aFr) || aFr || aEn || '',
-        category: (data.category as LocalizedFaqItem['category']) || 'pricing',
-      };
-    })
-    .filter((item) => Boolean(item.question && item.answer))
-    .sort((a, b) => a.order - b.order);
-}
-
-/**
  * Récupère un document légal
  */
 export async function getLegalDocument(
@@ -241,4 +170,77 @@ export async function getLegalDocument(
     title: (isEn ? data.titleEn : data.titleFr) || data.titleFr,
     sections: isEn ? data.sectionsEn : data.sectionsFr,
   };
+}
+
+/**
+ * Récupère la configuration tarifaire des diagnostics, sprints et suivis depuis Keystatic
+ * (`content/offers/config.yaml`) avec repli sûr vers DEFAULT_OFFERS_CONFIG.
+ */
+export async function getOffersConfig(): Promise<OffersConfig> {
+  try {
+    const data = await reader.singletons.offersConfig.read();
+    if (!data) return DEFAULT_OFFERS_CONFIG;
+
+    return {
+      diagnosticPrototype: {
+        priceHt:
+          typeof data.diagnosticPrototype?.priceHt === 'number'
+            ? data.diagnosticPrototype.priceHt
+            : DEFAULT_OFFERS_CONFIG.diagnosticPrototype.priceHt,
+        launchPriceHt:
+          typeof data.diagnosticPrototype?.launchPriceHt === 'number'
+            ? data.diagnosticPrototype.launchPriceHt
+            : DEFAULT_OFFERS_CONFIG.diagnosticPrototype.launchPriceHt,
+        launchPriceActive: Boolean(data.diagnosticPrototype?.launchPriceActive),
+        deliveryBusinessDays:
+          typeof data.diagnosticPrototype?.deliveryBusinessDays === 'number'
+            ? data.diagnosticPrototype.deliveryBusinessDays
+            : DEFAULT_OFFERS_CONFIG.diagnosticPrototype.deliveryBusinessDays,
+        stripePaymentLink: (data.diagnosticPrototype?.stripePaymentLink || '').trim(),
+      },
+      diagnosticIa: {
+        priceHt:
+          typeof data.diagnosticIa?.priceHt === 'number'
+            ? data.diagnosticIa.priceHt
+            : DEFAULT_OFFERS_CONFIG.diagnosticIa.priceHt,
+        deliveryBusinessDays:
+          typeof data.diagnosticIa?.deliveryBusinessDays === 'number'
+            ? data.diagnosticIa.deliveryBusinessDays
+            : DEFAULT_OFFERS_CONFIG.diagnosticIa.deliveryBusinessDays,
+        stripePaymentLink: (data.diagnosticIa?.stripePaymentLink || '').trim(),
+      },
+      sprintProduction: {
+        startingPriceHt:
+          typeof data.sprintProduction?.startingPriceHt === 'number'
+            ? data.sprintProduction.startingPriceHt
+            : DEFAULT_OFFERS_CONFIG.sprintProduction.startingPriceHt,
+        deliveryBusinessDays:
+          typeof data.sprintProduction?.deliveryBusinessDays === 'number'
+            ? data.sprintProduction.deliveryBusinessDays
+            : DEFAULT_OFFERS_CONFIG.sprintProduction.deliveryBusinessDays,
+      },
+      sprintIa: {
+        startingPriceHt:
+          typeof data.sprintIa?.startingPriceHt === 'number'
+            ? data.sprintIa.startingPriceHt
+            : DEFAULT_OFFERS_CONFIG.sprintIa.startingPriceHt,
+        deliveryBusinessDays:
+          typeof data.sprintIa?.deliveryBusinessDays === 'number'
+            ? data.sprintIa.deliveryBusinessDays
+            : DEFAULT_OFFERS_CONFIG.sprintIa.deliveryBusinessDays,
+      },
+      followUp: {
+        maintenanceMonthlyHt:
+          typeof data.followUp?.maintenanceMonthlyHt === 'number'
+            ? data.followUp.maintenanceMonthlyHt
+            : DEFAULT_OFFERS_CONFIG.followUp.maintenanceMonthlyHt,
+        retainerMonthlyHt:
+          typeof data.followUp?.retainerMonthlyHt === 'number'
+            ? data.followUp.retainerMonthlyHt
+            : DEFAULT_OFFERS_CONFIG.followUp.retainerMonthlyHt,
+      },
+    };
+  } catch {
+    return DEFAULT_OFFERS_CONFIG;
+  }
 }

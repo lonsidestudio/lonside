@@ -1,27 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/i18n/navigation";
-import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const locale = useLocale();
   const t = useTranslations("navbar");
   const pathname = usePathname();
   const isHome = pathname === "/";
-
-  const getSectionHref = (id: string) => {
-    const hash = id.startsWith("#") ? id.slice(1) : id;
-    if (isHome) {
-      return `#${hash}`;
-    }
-    return locale === "en" ? `/en#${hash}` : `/#${hash}`;
-  };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isHome) {
@@ -76,10 +66,11 @@ export default function Navbar() {
     };
   }, [mounted]);
 
-  const navLinks = [
-    { label: t("projects"), id: "projets" },
-    { label: t("method"), id: "methode" },
-    { label: t("pricing"), id: "tarifs" },
+  const navLinks: Array<{ label: string; href: '/prototype' | '/ia' | '/methode' | '/projets' }> = [
+    { label: t("prototype"), href: "/prototype" },
+    { label: t("ia"), href: "/ia" },
+    { label: t("method"), href: "/methode" },
+    { label: t("projects"), href: "/projets" },
   ];
 
   return (
@@ -87,7 +78,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-black/[0.08] py-3 sm:py-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
+            ? "bg-white/95 backdrop-blur-md border-b border-black/[0.08] py-3 sm:py-3.5"
             : "bg-transparent border-b border-transparent py-4 sm:py-6"
         }`}
       >
@@ -105,32 +96,39 @@ export default function Navbar() {
           </Link>
 
           {/* Navigation Centrale Épurée Desktop */}
-          <nav className="hidden md:flex items-center space-x-8 lg:space-x-10">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={getSectionHref(link.id)}
-                className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 hover:text-black transition-colors duration-150 py-2 whitespace-nowrap"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-9">
+            {navLinks.map((link) => {
+              const isActive =
+                pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative text-xs font-mono uppercase tracking-[0.16em] transition-colors duration-150 py-2 whitespace-nowrap after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0.5 after:h-px after:bg-black after:origin-left after:transition-transform after:duration-200 ${
+                    isActive
+                      ? "text-black after:scale-x-100"
+                      : "text-zinc-600 hover:text-black after:scale-x-0 hover:after:scale-x-100"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Actions Desktop */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-6">
-            <LocaleSwitcher />
-            <a
-              href={getSectionHref("contact")}
-              className="inline-flex items-center px-6 py-2.5 rounded-xl bg-black text-white text-xs font-mono uppercase tracking-[0.16em] hover:bg-zinc-800 transition-all cursor-pointer min-h-[40px] whitespace-nowrap"
+          <div className="hidden lg:flex items-center">
+            <Link
+              href={{ pathname: '/', hash: 'contact' }}
+              className="inline-flex items-center px-5 py-2.5 rounded-xl bg-black text-white text-xs font-mono uppercase tracking-[0.14em] hover:bg-zinc-800 transition-all cursor-pointer min-h-[44px] whitespace-nowrap"
             >
-              <span>{t("startProject")}</span>
-            </a>
+              <span>{t("bookDiagnostic")}</span>
+            </Link>
           </div>
 
           {/* Navigation Mobile Actions */}
-          <div className="flex md:hidden items-center space-x-1">
-            <LocaleSwitcher />
+          <div className="flex lg:hidden items-center">
             <button
               type="button"
               onClick={() => setIsMobileOpen((prev) => !prev)}
@@ -178,14 +176,14 @@ export default function Navbar() {
               {t("navigation")}
             </div>
             {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={getSectionHref(link.id)}
+              <Link
+                key={link.href}
+                href={link.href}
                 onClick={() => setIsMobileOpen(false)}
                 className="font-display uppercase text-2xl sm:text-3xl text-black hover:text-zinc-600 transition-colors tracking-tight whitespace-nowrap"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -194,13 +192,13 @@ export default function Navbar() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            <a
-              href={getSectionHref("contact")}
+            <Link
+              href={{ pathname: '/', hash: 'contact' }}
               onClick={() => setIsMobileOpen(false)}
               className="w-full flex items-center justify-center py-4 rounded-xl bg-black text-white font-mono text-xs uppercase tracking-[0.18em] min-h-[48px] whitespace-nowrap hover:bg-zinc-800 transition-colors"
             >
-              <span>{t("startProject15min")}</span>
-            </a>
+              <span>{t("bookDiagnostic")}</span>
+            </Link>
             <p className="text-center text-[11px] font-mono uppercase text-zinc-400">
               {t("copyright", { year: new Date().getFullYear() })}
             </p>

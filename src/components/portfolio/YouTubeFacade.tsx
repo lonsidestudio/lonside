@@ -45,7 +45,7 @@ export default function YouTubeFacade({ videoId, title }: YouTubeFacadeProps) {
         alt={title}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-[1.01] transition-all duration-300"
+        className="w-full h-full object-cover opacity-75 group-hover:opacity-90 transition-opacity duration-300"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-between p-5 sm:p-8">
         <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-xl bg-black/70 border border-white/15 text-[10px] font-mono uppercase tracking-[0.18em] text-white">

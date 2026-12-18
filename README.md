@@ -53,7 +53,7 @@ Lonside rompt avec les dérives traditionnelles du marché (agences lentes factu
 
 * **Framework :** [Next.js 16 (App Router)](https://nextjs.org/) avec compilateur **Turbopack** natif.
 * **Moteur UI :** [React 19](https://react.dev/) + [TypeScript 5](https://www.typescriptlang.org/) (typage strict).
-* **Styling & Design System :** [Tailwind CSS v4](https://tailwindcss.com/) avec typographie suisse (*Inter*, *Antonio* variable display, *Geist Mono*).
+* **Styling & Design System :** [Tailwind CSS v4](https://tailwindcss.com/) avec typographie suisse (*Inter*, *Antonio* variable display, *JetBrains Mono*, *Instrument Serif* italique pour les citations).
 * **Internationalisation :** [next-intl v4](https://next-intl-docs.vercel.app/) avec routage bilingue étanche (`/fr` et `/en`) et support de `x-default`.
 * **CMS & Études de Cas :** [Keystatic CMS](https://keystatic.com/) (stockage Git/YAML local & synchronisé).
 * **Formulaires & Validation :** [Zod](https://zod.dev/) pour la validation stricte des entrées API.

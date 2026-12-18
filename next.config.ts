@@ -34,15 +34,18 @@ const securityHeaders = [
       // API calls: self, Vercel vitals/speed-insights, PostHog EU and Google Analytics / GTM
       "connect-src 'self' vitals.vercel-insights.com https://vercel.com https://vercel-insights.com https://eu.i.posthog.com https://eu-assets.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com",
       "frame-src 'self' https://www.youtube-nocookie.com https://www.googletagmanager.com",
+      "object-src 'none'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
+      ...(!isDev ? ['upgrade-insecure-requests'] : []),
     ]
       .join('; '),
   },
 ];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   headers: async () => [
     {
       source: '/(.*)',
@@ -54,6 +57,7 @@ const nextConfig: NextConfig = {
   // Optimize images
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [75, 95],
   },
   // Requis pour le reverse proxy PostHog (/ingest/e/) ; les trailing slashes publics sont normalisés dans src/proxy.ts
   skipTrailingSlashRedirect: true,
@@ -67,30 +71,6 @@ const nextConfig: NextConfig = {
       source: '/ingest/:path*',
       destination: 'https://eu.i.posthog.com/:path*',
     },
-  ],
-  // 301 Permanent Redirects consolidating legacy routes with 0 redirect hops
-  redirects: async () => [
-    { source: '/services', destination: '/#tarifs', permanent: true },
-    { source: '/fr/services', destination: '/#tarifs', permanent: true },
-    { source: '/en/services', destination: '/en#tarifs', permanent: true },
-    { source: '/services/site-vitrine', destination: '/services/sprint-mvp-14-jours', permanent: true },
-    { source: '/services/automatisation', destination: '/services/plateforme-saas-sur-mesure', permanent: true },
-    { source: '/services/design', destination: '/services/application-web-nextjs', permanent: true },
-    { source: '/services/application-web', destination: '/services/application-web-nextjs', permanent: true },
-    { source: '/services/regie', destination: '/services/regie-tech-senior', permanent: true },
-    { source: '/fr/services/:path*', destination: '/#tarifs', permanent: true },
-    { source: '/fr/methode', destination: '/methode', permanent: true },
-    { source: '/en/methode', destination: '/en/method', permanent: true },
-    { source: '/fr/estimation', destination: '/estimation', permanent: true },
-    { source: '/en/estimation', destination: '/en/estimate', permanent: true },
-    { source: '/fr/a-propos', destination: '/a-propos', permanent: true },
-    { source: '/en/a-propos', destination: '/en/about', permanent: true },
-    { source: '/contact', destination: '/#contact', permanent: true },
-    { source: '/fr/contact', destination: '/#contact', permanent: true },
-    { source: '/en/contact', destination: '/en#contact', permanent: true },
-    { source: '/blog/:path*', destination: '/portfolio', permanent: true },
-    { source: '/fr/blog/:path*', destination: '/portfolio', permanent: true },
-    { source: '/en/blog/:path*', destination: '/en/portfolio', permanent: true },
   ],
 };
 

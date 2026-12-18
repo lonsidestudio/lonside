@@ -77,8 +77,8 @@ techStack:
 metrics:
   - labelFr: "Ruptures de stock"
     labelEn: "Stockout reduction"
-    valueFr: "-42%"
-    valueEn: "-42%"
+    valueFr: "Prédictif"
+    valueEn: "Predictive"
     deltaFr: "Dès le 1er trimestre"
     deltaEn: "In first quarter"
   - labelFr: "Calcul prédictif catalogue"
@@ -152,8 +152,8 @@ beforeAfter:
     dimensionEn: "Working capital efficiency"
     beforeFr: "Commandes uniformes immobilisant le cash sur des références peu rentables."
     beforeEn: "Uniform restocking trapping cash inside low-margin slow movers."
-    afterFr: "Matrice ABC de marge brute orientant le cash sur les SKU à ROI maximal (-42 % de ruptures)."
-    afterEn: "Gross-margin ABC matrix focusing capital on top ROI SKUs (-42% stockouts)."
+    afterFr: "Matrice ABC de marge brute orientant la trésorerie sur les références prioritaires."
+    afterEn: "Gross-margin ABC matrix focusing capital on priority SKUs."
 storyTurningPointFr: |-
   Dès le cadrage de Michi 道, nous avons refusé deux pièges classiques des outils Supply Chain. Premier refus : construire une « boîte noire IA » opaque dont les dirigeants financiers refusent de suivre les recommandations parce qu'ils ne peuvent pas vérifier le calcul. Chaque recommandation d'achat dans Michi affiche explicitement la vélocité corrigée, le délai usine, le stock en transit et la marge générée.
 
@@ -171,9 +171,9 @@ storyWalkthroughEn: |-
 
   Clicking the SKU overlays real historical orders against mathematically reconstructed demand from last quarter's twelve-day stockout, confirming that last autumn's flash sale spike was properly filtered out. She verifies working-capital impact against gross margin contribution and exports the supplier purchase order in under two minutes.
 storyOutcomeFr: |-
-  Déployé en 30 jours ouvrés, Michi 道 a ramené les ruptures de stock de -42 % sur les références clés tout en libérant la trésorerie auparavant gelée dans les surstocks. Les équipes e-commerce ne subissent plus leurs approvisionnements : elles pilotent leur croissance omnicanale avec la rigueur financière d'un grand groupe retail.
+  Déployé en 30 jours ouvrés, Michi 道 permet aux équipes e-commerce d'anticiper les ruptures de stock sur les références clés et d'éviter la trésorerie gelée dans les surstocks. Les équipes pilotent leurs approvisionnements omnicanaux avec des prévisions explicables.
 storyOutcomeEn: |-
-  Deployed in 30 business days, Michi cut hero-SKU stockouts by 42% while unlocking working capital previously trapped in overstocked slow movers. E-commerce teams stop fighting inventory fires and manage omnichannel growth with enterprise-grade financial precision.
+  Deployed in 30 business days, Michi helps e-commerce teams anticipate hero-SKU stockouts and avoid capital trapped in overstocked slow movers, with explainable omnichannel replenishment forecasts.
 productRoles:
   - roleFr: "Directeur Supply Chain & Achats"
     roleEn: "Head of Supply Chain & Ops"
@@ -219,7 +219,7 @@ productFaq:
     questionEn: "How fast does Michi recalculate forecasts across hundreds of SKUs?"
     answerFr: "Le moteur analytique découplé recalcule l'ensemble de la chaîne prédictive (imputation, lissage, point de commande et classification ABC) en moins d'une seconde."
     answerEn: "The decoupled analytical engine recomputes the entire forecasting pipeline—imputation, outlier smoothing, reorder triggers, and ABC ranking—in under one second."
-seoTitleFr: "Michi 道 — Plateforme SaaS de Prévision des Ventes & Supply Chain | Projet Lonside"
-seoTitleEn: "Michi — Sales Forecasting & Supply Chain SaaS Platform | Lonside Project"
-seoDescriptionFr: "Découvrez comment Lonside a conçu Michi 道 : IA prédictive des stocks, réapprovisionnement omnicanal Shopify/Amazon et -42% de ruptures de stock en 30 jours."
-seoDescriptionEn: "Discover how Lonside engineered Michi: Predictive inventory intelligence, Shopify/Amazon replenishment, and a 42% stockout drop in 30 days."
+seoTitleFr: "Michi : prévision des ventes & stocks SaaS — Lonside Studio"
+seoTitleEn: "Michi: Sales Forecasting & Inventory SaaS — Lonside Studio"
+seoDescriptionFr: "Étude de cas Michi par Lonside Studio : moteur prédictif de stocks, alertes de réapprovisionnement omnicanal et architecture analytique fiable."
+seoDescriptionEn: "Michi case study by Lonside Studio: predictive inventory forecasting engine, omnichannel restocking alerts, and production-grade analytics."

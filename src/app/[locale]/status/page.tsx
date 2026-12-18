@@ -97,7 +97,7 @@ export default async function StatusPage({ params }: StatusPageProps) {
               return (
                 <div
                   key={service.name}
-                  className="p-5 sm:p-6 rounded-xl border border-black/[0.08] bg-white hover:border-black/30 transition-all space-y-4"
+                  className="p-5 sm:p-6 rounded-xl border border-black/[0.08] bg-white space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">

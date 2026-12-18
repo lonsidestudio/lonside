@@ -101,6 +101,14 @@ export async function syncPostHogConsent(production: boolean): Promise<void> {
 }
 
 export type LeadEvent =
+  // Conversions v2 (brief §8)
+  | 'porte_prototype_clic'
+  | 'porte_ia_clic'
+  | 'diagnostic_prototype_reserver'
+  | 'diagnostic_ia_reserver'
+  | 'guide_telecharge'
+  | 'contact_envoye'
+  // Événements historiques
   | 'contact_form_started'
   | 'contact_form_submitted'
   | 'contact_form_failed'

@@ -16,9 +16,9 @@ export default config({
       }
     : { kind: 'local' },
   ui: {
-    brand: { name: 'Lonside — Studio Haute Vélocité' },
+    brand: { name: 'Lonside Studio' },
     navigation: {
-      'Contenu Studio': ['portfolio', 'faq'],
+      'Contenu Studio': ['portfolio', 'offersConfig'],
       'Conformité Légale': ['mentionsLegales', 'politiqueConfidentialite', 'cgv', 'cookies'],
     },
   },
@@ -189,34 +189,105 @@ export default config({
         seoDescriptionEn: fields.text({ label: 'SEO Meta Description (EN)', multiline: true }),
       },
     }),
-
-    faq: collection({
-      label: 'Questions Fréquentes (FAQ)',
-      slugField: 'questionFr',
-      path: 'content/faq/*',
-      format: { data: 'yaml' },
-      schema: {
-        order: fields.number({ label: 'Ordre d’affichage (1, 2, 3...)', defaultValue: 1 }),
-        questionFr: fields.text({ label: 'Question (FR)', validation: { isRequired: true } }),
-        questionEn: fields.text({ label: 'Question (EN)', validation: { isRequired: true } }),
-        answerFr: fields.text({ label: 'Réponse (FR)', multiline: true, validation: { isRequired: true } }),
-        answerEn: fields.text({ label: 'Réponse (EN)', multiline: true, validation: { isRequired: true } }),
-        category: fields.select({
-          label: 'Catégorie',
-          options: [
-            { label: 'Tarifs & Délais', value: 'pricing' },
-            { label: 'Propriété Intellectuelle (IP)', value: 'ip' },
-            { label: 'Stack Technique', value: 'tech' },
-            { label: 'Garanties & SLA', value: 'guarantee' },
-            { label: 'Handover & Suivi', value: 'handover' },
-            { label: 'Qualité & IA', value: 'quality' },
-          ],
-          defaultValue: 'pricing',
-        }),
-      },
-    }),
   },
   singletons: {
+    offersConfig: singleton({
+      label: 'Tarifs & Packages',
+      path: 'content/offers/config',
+      format: { data: 'yaml' },
+      schema: {
+        diagnosticPrototype: fields.object(
+          {
+            priceHt: fields.integer({
+              label: 'Prix public HT (€)',
+              defaultValue: 1290,
+              validation: { isRequired: true, min: 0 },
+            }),
+            launchPriceHt: fields.integer({
+              label: 'Prix de lancement HT (€)',
+              defaultValue: 490,
+              validation: { min: 0 },
+            }),
+            launchPriceActive: fields.checkbox({
+              label: 'Activer le prix de lancement',
+              defaultValue: false,
+            }),
+            deliveryBusinessDays: fields.integer({
+              label: 'Délai (jours ouvrés)',
+              defaultValue: 3,
+              validation: { isRequired: true, min: 1 },
+            }),
+            stripePaymentLink: fields.text({
+              label: 'Lien Stripe Payment Link (https://..., optionnel)',
+            }),
+          },
+          { label: 'Diagnostic prototype' }
+        ),
+        diagnosticIa: fields.object(
+          {
+            priceHt: fields.integer({
+              label: 'Prix public HT (€)',
+              defaultValue: 4900,
+              validation: { isRequired: true, min: 0 },
+            }),
+            deliveryBusinessDays: fields.integer({
+              label: 'Délai (jours ouvrés)',
+              defaultValue: 5,
+              validation: { isRequired: true, min: 1 },
+            }),
+            stripePaymentLink: fields.text({
+              label: 'Lien Stripe Payment Link (https://..., optionnel)',
+            }),
+          },
+          { label: 'Diagnostic IA' }
+        ),
+        sprintProduction: fields.object(
+          {
+            startingPriceHt: fields.integer({
+              label: 'Prix dès HT (€)',
+              defaultValue: 7900,
+              validation: { isRequired: true, min: 0 },
+            }),
+            deliveryBusinessDays: fields.integer({
+              label: 'Durée indicative (jours ouvrés)',
+              defaultValue: 10,
+              validation: { isRequired: true, min: 1 },
+            }),
+          },
+          { label: 'Sprint production (après diagnostic prototype)' }
+        ),
+        sprintIa: fields.object(
+          {
+            startingPriceHt: fields.integer({
+              label: 'Prix dès HT (€)',
+              defaultValue: 14900,
+              validation: { isRequired: true, min: 0 },
+            }),
+            deliveryBusinessDays: fields.integer({
+              label: 'Durée indicative (jours ouvrés)',
+              defaultValue: 20,
+              validation: { isRequired: true, min: 1 },
+            }),
+          },
+          { label: 'Sprint IA (après diagnostic IA)' }
+        ),
+        followUp: fields.object(
+          {
+            maintenanceMonthlyHt: fields.integer({
+              label: 'Maintenance mensuelle HT (€/mois)',
+              defaultValue: 190,
+              validation: { isRequired: true, min: 0 },
+            }),
+            retainerMonthlyHt: fields.integer({
+              label: 'Suivi continu — une demande à la fois HT (€/mois)',
+              defaultValue: 1900,
+              validation: { isRequired: true, min: 0 },
+            }),
+          },
+          { label: 'Suivi post-livraison' }
+        ),
+      },
+    }),
     mentionsLegales: singleton({
       label: 'Mentions Légales',
       path: 'content/legal/mentions-legales',
@@ -293,8 +364,8 @@ export default config({
       schema: {
         titleFr: fields.text({ label: 'Titre (FR)', validation: { isRequired: true } }),
         titleEn: fields.text({ label: 'Titre (EN)', validation: { isRequired: true } }),
-        buttonLabelFr: fields.text({ label: 'Label du bouton (FR)', defaultValue: 'Modifier mes préférences de cookies' }),
-        buttonLabelEn: fields.text({ label: 'Label du bouton (EN)', defaultValue: 'Modify my cookie settings' }),
+        buttonLabelFr: fields.text({ label: 'Label du bouton (FR)', defaultValue: 'Gérer mes cookies' }),
+        buttonLabelEn: fields.text({ label: 'Label du bouton (EN)', defaultValue: 'Cookie settings' }),
         sectionsFr: fields.array(
           fields.object({
             title: fields.text({ label: 'Titre de la section (FR)', validation: { isRequired: true } }),

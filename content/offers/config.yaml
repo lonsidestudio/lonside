@@ -1,0 +1,19 @@
+diagnosticPrototype:
+  priceHt: 1290
+  launchPriceHt: 1000
+  launchPriceActive: false
+  deliveryBusinessDays: 3
+  stripePaymentLink: ''
+diagnosticIa:
+  priceHt: 4900
+  deliveryBusinessDays: 5
+  stripePaymentLink: ''
+sprintProduction:
+  startingPriceHt: 7900
+  deliveryBusinessDays: 10
+sprintIa:
+  startingPriceHt: 14900
+  deliveryBusinessDays: 20
+followUp:
+  maintenanceMonthlyHt: 190
+  retainerMonthlyHt: 1900
